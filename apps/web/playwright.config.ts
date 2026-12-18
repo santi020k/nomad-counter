@@ -2,19 +2,26 @@ import { defineConfig, devices } from '@playwright/test'
 
 const port = process.env.PLAYWRIGHT_PORT ?? '4322'
 const baseURL = `http://127.0.0.1:${port}`
+const isCi = Boolean(process.env.CI)
 
 export default defineConfig({
   testDir: './tests',
   timeout: 30_000,
   fullyParallel: true,
-  reporter: [['html', { open: 'never' }]],
+  forbidOnly: isCi,
+  retries: isCi ? 2 : 0,
+  workers: isCi ? 1 : '50%',
+  reporter: isCi ? [['github'], ['line']] : [['html', { open: 'never' }]],
   use: {
     baseURL,
     trace: 'on-first-retry'
   },
   webServer: {
-    env: { ASTRO_DEV_BACKGROUND: '0' },
     command: `pnpm run dev --host 127.0.0.1 --port ${port}`,
+    env: {
+      ...process.env,
+      ASTRO_DEV_BACKGROUND: '0'
+    },
     url: baseURL,
     reuseExistingServer: false,
     timeout: 120_000
