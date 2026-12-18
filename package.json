@@ -9,6 +9,7 @@
     "accesslint": "pnpm --filter @nomad-counter/web test tests/accessibility.spec.ts",
     "build": "turbo run build",
     "check": "turbo run check",
+    "commit": "commitprompt",
     "deploy": "pnpm run deploy:web",
     "deploy:api": "pnpm --filter @nomad-counter/api run deploy",
     "deploy:web": "turbo run deploy --filter=@nomad-counter/web",
@@ -34,6 +35,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@commitlint/config-conventional": "21.3.0",
+    "@santi020k/commitprompt": "2.0.0",
     "@santi020k/pawl": "1.0.0",
     "@santi020k/pawl-policy": "1.0.0",
     "@santi020k/tilde": "1.1.0",

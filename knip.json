@@ -1,6 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
+    ".": {
+      "commitlint": true,
+      "ignoreDependencies": ["@santi020k/pawl-policy"]
+    },
     "apps/api": {
       "entry": ["wrangler.toml"]
     },
