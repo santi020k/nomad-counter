@@ -70,7 +70,6 @@
     },
     "apps/web/src/components/home/useCounterWorkspace.ts": {
       "no-nested-ternary": 1,
-      "pawl/format": 1,
       "unicorn/catch-error-name": 1
     },
     "apps/web/src/components/SEO.astro": {

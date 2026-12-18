@@ -9,7 +9,13 @@
       "entry": ["wrangler.toml"]
     },
     "apps/web": {
-      "entry": ["src/pages/**/*.astro", "lighthouserc.cjs", "lighthouserc.mobile.cjs"]
+      "entry": [
+        "src/pages/**/*.astro",
+        "og.config.mjs",
+        "og.audit.config.mjs",
+        "lighthouserc.cjs",
+        "lighthouserc.mobile.cjs"
+      ]
     },
     "packages/db": {
       "entry": []

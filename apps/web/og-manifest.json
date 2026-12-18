@@ -1,0 +1,24 @@
+{
+  "entries": {
+    "og-image.png": {
+      "baseDirectory": "public",
+      "digest": "a8c12f25356b45746f3cd1c4f2759f1a06302eb0fab1e33b0d53fd204ef82b4b",
+      "fingerprint": "d46a5e11ab7a53196937c3f4433ad3ea60419b7ab030c245c073cebc98dce5d1",
+      "output": "og-image.png"
+    },
+    "og-stats.png": {
+      "baseDirectory": "public",
+      "digest": "2e3e9a7b4dd3942b613393eda9db7accc17ecfd097c702a0c0a55dee5fc266ad",
+      "fingerprint": "59b3da84f46e505c1170e62ffd6dd6f394e39098fd8c5efcf03dba824d303b2b",
+      "output": "og-stats.png"
+    },
+    "og-legal.png": {
+      "baseDirectory": "public",
+      "digest": "039415dbaaabe9f3dd1f7b61e0a8d45cadf379d97840424c5edafb1124bd345f",
+      "fingerprint": "33dc9bfbca4e9172b7573093cff12c3054eb6a796bea6eac88ad7f878cf22b5d",
+      "output": "og-legal.png"
+    }
+  },
+  "generatorVersion": "2.0.1",
+  "version": 3
+}
