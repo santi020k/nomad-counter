@@ -1,0 +1,247 @@
+{
+  "extends": ["@santi020k/pawl/biome", "@santi020k/pawl/biome/turbo"],
+  "files": {
+    "includes": ["!apps/web/scratch"]
+  },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "javascript": {
+    "globals": ["HTMLRewriter", "WebSocketPair"]
+  },
+  "linter": {
+    "rules": {
+      "complexity": {
+        "noBannedTypes": "error"
+      },
+      "correctness": {
+        "noConstantCondition": "error",
+        "noUnresolvedImports": "error",
+        "noUnusedImports": "error",
+        "noUnusedInstantiation": "error",
+        "useValidTypeof": "error"
+      },
+      "nursery": {
+        "noDynamicDelete": "warn",
+        "noExcessiveNestedBlocks": "warn",
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "noSelfImport": "error",
+        "noUnsafeReturn": "error",
+        "noUselessAssignment": "error",
+        "noUselessSpread": "warn",
+        "noUselessTypeAssertion": "error",
+        "noYamlEmptySequenceEntries": "error",
+        "useAwaitThenable": "error",
+        "useCatchErrorName": "warn",
+        "useConsistentHeadingLevel": "error",
+        "useFencedCodeLanguage": "error",
+        "useIncludes": "warn",
+        "useNullishCoalescing": {
+          "level": "warn",
+          "options": {
+            "ignorePrimitives": {
+              "string": true
+            }
+          }
+        },
+        "usePromiseRejectErrors": "error",
+        "useStringStartsEndsWith": "warn"
+      },
+      "performance": {
+        "noAwaitInLoops": "warn"
+      },
+      "style": {
+        "noNonNullAssertion": "error",
+        "noParameterAssign": "error",
+        "useImportType": {
+          "level": "error",
+          "options": {
+            "style": "auto"
+          }
+        },
+        "useThrowNewError": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {},
+            "patterns": [
+              {
+                "group": [
+                  "hono/dist/*",
+                  "hono/dist/**",
+                  "hono/src/*",
+                  "hono/src/**",
+                  "@hono/*/dist/*",
+                  "@hono/*/dist/**",
+                  "@hono/*/src/*",
+                  "@hono/*/src/**"
+                ],
+                "message": "Import Hono APIs from documented entry points such as \"hono/cors\", not from package internals."
+              }
+            ]
+          }
+        }
+      },
+      "suspicious": {
+        "noConfusingVoidType": "error",
+        "noConstantBinaryExpressions": "error",
+        "noEmptyBlockStatements": "error",
+        "noExplicitAny": "error",
+        "noFallthroughSwitchClause": "error",
+        "noImportCycles": "error",
+        "noShadow": "error",
+        "noSkippedTests": "error",
+        "noTsIgnore": "error",
+        "useAwait": "warn",
+        "useIterableCallbackReturn": "error"
+      }
+    }
+  },
+  "plugins": ["./.pawl/rules/hono.grit", "./.pawl/rules/zod.grit"],
+  "overrides": [
+    {
+      "includes": ["apps/api/**"],
+      "linter": {
+        "domains": {
+          "drizzle": "recommended"
+        },
+        "rules": {}
+      }
+    },
+    {
+      "includes": ["apps/web/**"],
+      "linter": {
+        "domains": {
+          "react": "recommended"
+        },
+        "rules": {
+          "a11y": {
+            "noAccessKey": "error",
+            "noAriaUnsupportedElements": "error",
+            "noAutofocus": "error",
+            "noDistractingElements": "error",
+            "noHeaderScope": "error",
+            "noInteractiveElementToNoninteractiveRole": "error",
+            "noLabelWithoutControl": "error",
+            "noNoninteractiveElementInteractions": "error",
+            "noNoninteractiveElementToInteractiveRole": "error",
+            "noNoninteractiveTabindex": "error",
+            "noPositiveTabindex": "error",
+            "noRedundantAlt": "error",
+            "noRedundantRoles": "error",
+            "noStaticElementInteractions": "error",
+            "useAltText": "error",
+            "useAnchorContent": "error",
+            "useAriaActivedescendantWithTabindex": "error",
+            "useAriaPropsForRole": "error",
+            "useAriaPropsSupportedByRole": "error",
+            "useButtonType": "warn",
+            "useFocusableInteractive": "error",
+            "useHeadingContent": "error",
+            "useHtmlLang": "error",
+            "useIframeTitle": "error",
+            "useKeyWithClickEvents": "error",
+            "useKeyWithMouseEvents": "error",
+            "useMediaCaption": "error",
+            "useValidAriaProps": "error",
+            "useValidAriaRole": "error",
+            "useValidAriaValues": "error",
+            "useValidAutocomplete": "error"
+          },
+          "complexity": {
+            "noUselessFragments": "warn"
+          },
+          "correctness": {
+            "noChildrenProp": "error",
+            "useExhaustiveDependencies": "warn",
+            "useHookAtTopLevel": "error",
+            "useJsxKeyInIterable": "error"
+          },
+          "nursery": {
+            "noReactObjectTypeAsDefaultProp": "warn"
+          },
+          "security": {
+            "noBlankTarget": "warn",
+            "noDangerouslySetInnerHtml": "warn"
+          },
+          "style": {
+            "useComponentExportOnlyModules": "warn",
+            "useSelfClosingElements": "warn"
+          },
+          "suspicious": {
+            "noArrayIndexKey": "warn",
+            "noCommentText": "error",
+            "noDuplicateJsxProps": "error"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/**"],
+      "linter": {
+        "domains": {
+          "astro": "recommended"
+        },
+        "rules": {}
+      }
+    },
+    {
+      "css": {
+        "parser": {
+          "tailwindDirectives": true
+        }
+      },
+      "includes": ["apps/web/**"],
+      "linter": {
+        "domains": {
+          "tailwind": "recommended"
+        },
+        "rules": {}
+      }
+    },
+    {
+      "includes": ["apps/web/**"],
+      "linter": {
+        "domains": {
+          "playwright": "recommended"
+        },
+        "rules": {}
+      }
+    },
+    {
+      "includes": ["packages/db/**"],
+      "linter": {
+        "domains": {
+          "drizzle": "recommended"
+        },
+        "rules": {}
+      }
+    },
+    {
+      "includes": ["**/*.vue", "**/*.svelte", "**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off"
+          },
+          "style": {
+            "useImportType": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["scripts/**", "**/scripts/**", "**/bin/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    }
+  ]
+}

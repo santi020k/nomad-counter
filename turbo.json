@@ -11,9 +11,6 @@
       "cache": false,
       "persistent": true
     },
-    "lint": {
-      "inputs": ["**/*.{ts,tsx,js,mjs,cjs,astro}", "eslint.config.js", "tsconfig.json"]
-    },
     "check": {
       "dependsOn": ["^build"],
       "inputs": ["**/*.{ts,tsx,js,mjs,cjs,astro,json}", "tsconfig.json"]

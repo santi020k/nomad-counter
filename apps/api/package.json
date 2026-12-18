@@ -1,23 +1,18 @@
 {
   "name": "@nomad-counter/api",
   "version": "1.0.0",
-  "description": "Nomad Counter HTTP API (Hono on Cloudflare Workers, D1, Drizzle).",
   "private": true,
+  "description": "Nomad Counter HTTP API (Hono on Cloudflare Workers, D1, Drizzle).",
   "license": "MIT",
   "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
   "scripts": {
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "check": "tsc --noEmit",
     "db:migrate": "wrangler d1 migrations apply nomad-counter-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply nomad-counter-db --remote",
-    "dev": "wrangler dev",
-    "build": "wrangler deploy --dry-run --outdir dist",
     "deploy": "pnpm run db:migrate:remote && pnpm run deploy:worker",
     "deploy:worker": "pnpm --filter @nomad-counter/db run build && wrangler deploy",
-    "lint": "eslint . --quiet",
-    "lint:fix": "eslint . --fix --quiet",
-    "check": "tsc --noEmit",
+    "dev": "wrangler dev",
     "test": "pnpm run check"
   },
   "dependencies": {
@@ -30,9 +25,10 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260702.1",
-    "@santi020k/eslint-config-basic": "^1.6.0",
-    "@santi020k/eslint-config-hono": "^1.6.0",
     "typescript": "^6.0.3",
     "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
