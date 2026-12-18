@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const port = process.env.PLAYWRIGHT_PORT ?? '4322'
+const port = process.env.PLAYWRIGHT_PORT ?? '4398'
 const baseURL = `http://127.0.0.1:${port}`
 const isCi = Boolean(process.env.CI)
 
