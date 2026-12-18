@@ -1,0 +1,52 @@
+name: PR Title
+
+on:
+  pull_request:
+    branches: [main, "release/v*"]
+    types: [edited, labeled, opened, reopened, synchronize, unlabeled]
+  # `quality release pr` starts this on the branch of its pull request.
+  workflow_dispatch: {}
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  title:
+    name: Lint PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    steps:
+      # The commit rules come from the base branch, so a pull request cannot loosen the rules
+      # for its own title, and no code from it runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            /package.json
+            /.commitlintrc*
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # The squash commit takes the title, so it follows the same rules as the commit-msg hook.
+      # The latest 4.x checks it, because a release pull request can name an unpublished version.
+      - name: Validate pull request title
+        shell: bash
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            PR_TITLE=$(gh pr view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json title --jq .title)
+          fi
+          # `--message=` keeps a title that starts with "-" from being read as an option.
+          if ! npm exec --yes --package @santi020k/quality@4 -- quality commit check --message="$PR_TITLE"; then
+            echo "::error::Use a Conventional Commit title, for example: fix(web): keep trips after a reload"
+            exit 1
+          fi

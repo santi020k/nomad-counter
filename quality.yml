@@ -108,6 +108,7 @@ hooks:
 # The site and its archived packages share one product version, tagged as before (v-0.5.0).
 release:
   repository: santi020k/nomad-counter
+  checks: [ci.yml, pr-title.yml]
   packages:
     nomad-counter:
       version:
