@@ -24,15 +24,15 @@
     "@hono/zod-validator": "^0.7.6",
     "@js-temporal/polyfill": "^0.5.1",
     "@nomad-counter/db": "workspace:^",
-    "drizzle-orm": "^0.45.2",
-    "hono": "^4.12.15",
-    "zod": "^4.3.6"
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.26",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260426.1",
-    "@santi020k/eslint-config-basic": "^1.5.0",
-    "@santi020k/eslint-config-hono": "^1.5.0",
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "@santi020k/eslint-config-basic": "^1.6.0",
+    "@santi020k/eslint-config-hono": "^1.6.0",
     "typescript": "^6.0.3",
-    "wrangler": "^4.85.0"
+    "wrangler": "^4.173.1"
   }
 }

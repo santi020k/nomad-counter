@@ -13,6 +13,7 @@ export default defineConfig({
     trace: 'on-first-retry'
   },
   webServer: {
+    env: { ASTRO_DEV_BACKGROUND: '0' },
     command: `pnpm run dev --host 127.0.0.1 --port ${port}`,
     url: baseURL,
     reuseExistingServer: false,

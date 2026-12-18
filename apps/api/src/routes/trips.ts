@@ -16,7 +16,7 @@ const tripSchema = z.object({
   exitDate: z.iso.date().nullable().optional(),
   note: z.string().max(240).nullable().optional()
 }).refine(value => !value.exitDate || value.exitDate >= value.entryDate, {
-  message: 'Exit date must be on or after entry date.',
+  error: 'Exit date must be on or after entry date.',
   path: ['exitDate']
 })
 
