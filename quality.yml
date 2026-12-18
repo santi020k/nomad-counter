@@ -104,3 +104,22 @@ hooks:
       - name: Check what this branch changed
         command: quality
         args: [check, --changed, origin/main]
+# .github/workflows/release.yml prepares the release pull request and tags merged versions.
+# The site and its archived packages share one product version, tagged as before (v-0.5.0).
+release:
+  repository: santi020k/nomad-counter
+  packages:
+    nomad-counter:
+      version:
+        file: package.json
+      sync:
+        - file: apps/web/package.json
+        - file: apps/api/package.json
+        - file: packages/db/package.json
+      paths: [apps, packages, assets, package.json, pnpm-lock.yaml]
+      changelog: CHANGELOG.md
+      tag: v-{version}
+      title: Nomad Counter {version}
+  after_version:
+    - command: pnpm
+      args: [install, --lockfile-only]
