@@ -2,10 +2,10 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 1px solid var(--nc-line);
+  border-radius: var(--nc-radius);
   padding: 3px;
-  background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
+  background: color-mix(in srgb, var(--nc-surface-strong) 88%, transparent);
 }
 
 .option {
@@ -15,7 +15,7 @@
   height: 30px;
   padding: 0 10px;
   border: none;
-  border-radius: calc(var(--radius) - 3px);
+  border-radius: calc(var(--nc-radius) - 3px);
   background: transparent;
   color: var(--muted);
   font-size: 0.75rem;
@@ -30,13 +30,13 @@
 
 .option:hover {
   color: var(--text);
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  background: color-mix(in srgb, var(--nc-accent) 8%, transparent);
 }
 
 .option[aria-pressed='true'] {
-  background: var(--accent);
-  color: var(--on-accent);
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--accent) 30%, transparent);
+  background: var(--nc-accent);
+  color: var(--nc-on-accent);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--nc-accent) 30%, transparent);
 }
 
 .option:focus-visible {

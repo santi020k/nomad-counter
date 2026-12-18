@@ -70,7 +70,7 @@ const links = [
     display: block;
     height: 1px;
     margin-bottom: 28px;
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 35%, var(--line)), transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--nc-accent) 35%, var(--nc-line)), transparent);
   }
 
   .footer-main,
@@ -87,7 +87,7 @@ const links = [
 
   .footer-bottom {
     margin-top: 22px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--nc-line);
     padding-top: 18px;
   }
 
@@ -123,7 +123,7 @@ const links = [
   }
 
   .site-footer a {
-    color: var(--accent);
+    color: var(--nc-accent);
     font-weight: 700;
     text-decoration: none;
     transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
@@ -140,7 +140,7 @@ const links = [
   }
 
   .footer-links a:hover {
-    background: color-mix(in srgb, var(--accent) 6%, transparent);
+    background: color-mix(in srgb, var(--nc-accent) 6%, transparent);
   }
 
   .footer-action {
@@ -148,17 +148,17 @@ const links = [
     min-height: 40px;
     align-items: center;
     gap: 8px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border: 1px solid var(--nc-line);
+    border-radius: var(--nc-radius);
     padding: 0 12px;
-    background: var(--surface-strong);
+    background: var(--nc-surface-strong);
     color: var(--text);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--nc-shadow-sm);
   }
 
   .footer-action:hover {
-    border-color: color-mix(in srgb, var(--accent-soft) 60%, var(--line));
-    background: color-mix(in srgb, var(--accent) 4%, var(--surface-strong));
+    border-color: color-mix(in srgb, var(--accent-soft) 60%, var(--nc-line));
+    background: color-mix(in srgb, var(--nc-accent) 4%, var(--nc-surface-strong));
     transform: translateY(-1px);
   }
 

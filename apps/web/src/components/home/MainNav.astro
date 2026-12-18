@@ -9,110 +9,137 @@ interface Props {
 
 const { variant = 'home' } = Astro.props
 const isHome = variant === 'home'
-const showStats = variant !== 'stats'
 const historyHref = isHome ? '#history' : '/#history'
 ---
 
 <header class="topbar">
-  <LocaleRuntime />
+  <div class="archive-notice">
+    <div class="shell archive-inner">
+      <p data-i18n="archiveNotice">Nomad Counter is an archived project by Santiago Molina.</p>
+      <a href="https://santi020k.com/" data-i18n-href="archiveWebsiteUrl">
+        <span data-i18n="archiveWebsite">Visit santi020k.com</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
   <nav class="shell nav" aria-label="Main">
     <a href="/" class="brand" aria-label="Nomad Counter">
-      <picture>
-        <source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)" />
-        <img src="/logo.svg" alt="Nomad Counter" width="310" height="80" />
-      </picture>
+      <img class="brand-logo-light" src="/logo.svg" alt="" width="460" height="100" />
+      <img class="brand-logo-dark" src="/logo-dark.svg" alt="" width="460" height="100" />
     </a>
     <div class="nav-actions">
-      {showStats ? <a class={isHome ? 'nav-link' : 'btn secondary'} href="/stats/" data-i18n="stats">Past statistics</a> : null}
       <LocaleToggle client:load />
       <ThemeToggle />
-      {isHome ? <div class="nav-sep" aria-hidden="true"></div> : null}
-      <a class="btn secondary nav-cta" href={historyHref} data-i18n="projectHistory">Project history</a>
+      <a class="nav-link" href={historyHref} data-i18n="projectHistory">Project history</a>
     </div>
   </nav>
+  <LocaleRuntime />
 </header>
 
 <style is:global>
-/* ── Topbar ─────────────────────────────── */
   .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: blur(20px) saturate(1.6);
-    -webkit-backdrop-filter: blur(20px) saturate(1.6);
-    box-shadow: 0 1px 0 var(--line), 0 4px 20px color-mix(in srgb, var(--accent) 6%, transparent);
-    animation: header-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    border-block-end: 1px solid var(--nc-line);
+    background: var(--nc-surface);
+  }
+
+  .archive-notice {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .archive-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.125rem 1rem;
+    padding-block: 0.375rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .archive-inner p {
+    margin: 0;
+  }
+
+  .archive-inner a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.5rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .archive-inner a:focus-visible,
+  .nav-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 
   .nav {
     display: flex;
-    min-height: 76px;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    min-height: 3.75rem;
+    padding-block: 0.5rem;
   }
 
   .brand img {
     display: block;
-    width: 220px;
-    max-width: 48vw;
+    width: clamp(8.5rem, 32vw, 11rem);
+    max-width: 100%;
     height: auto;
-    transition: opacity 0.15s ease;
   }
 
-  .brand:hover img {
-    opacity: 0.85;
+  .brand .brand-logo-dark,
+  [data-theme="dark"] .brand .brand-logo-light {
+    display: none;
+  }
+
+  [data-theme="dark"] .brand .brand-logo-dark {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .brand .brand-logo-light { display: none; }
+    :root:not([data-theme]) .brand .brand-logo-dark { display: block; }
   }
 
   .nav-actions,
   .inline-actions {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   .nav-link {
     display: inline-flex;
     align-items: center;
-    height: 40px;
-    padding: 0 12px;
-    border-radius: var(--radius);
+    min-height: 2.5rem;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 650;
-    text-decoration: none;
-    transition: color 0.15s ease, background 0.15s ease;
+    text-underline-offset: 0.25em;
   }
 
   .nav-link:hover {
     color: var(--text);
-    background: color-mix(in srgb, var(--accent) 7%, transparent);
+    text-decoration: underline;
   }
 
-  .nav-link:focus-visible,
-  .btn-text:focus-visible,
-  .icon-button:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
+  @media (max-width: 22rem) {
+    .nav { gap: 0.375rem; }
+    .brand img { width: 7.5rem; }
   }
 
-  .nav-link:focus-visible {
-    color: var(--text);
-    background: color-mix(in srgb, var(--accent) 11%, transparent);
-  }
-
-  .nav-sep {
-    width: 1px;
-    height: 22px;
-    background: var(--line);
-    flex-shrink: 0;
-  }
-
-  .nav-cta {
-    font-size: 0.88rem;
-    min-height: 40px;
-    padding: 0 16px;
+  @media (max-width: 32rem) {
+    .nav-link {
+      display: none;
+    }
   }
 </style>

@@ -10,9 +10,8 @@ test('public routes stay readable without API requests or account controls', asy
   for (const path of ['/', '/stats/', '/privacy/', '/terms/']) {
     await page.goto(path)
     await expect(page.locator('#main-content')).toBeVisible()
-    await expect(page.getByText(/retired/i).first()).toBeVisible()
-    await expect(page.locator('form, input[type="email"]')).toHaveCount(0)
-    await expect(page.locator('a[href="#counter"], a[href="/#counter"]')).toHaveCount(0)
+    await expect(page.getByText('Nomad Counter is an archived project by Santiago Molina.').first()).toBeVisible()
+    await expect(page.locator('input[type="email"]')).toHaveCount(0)
   }
 
   expect(apiRequests).toEqual([])
@@ -31,8 +30,8 @@ test('Spanish visitors see the retired status', async ({ page }) => {
   await page.waitForFunction(() => document.querySelectorAll('astro-island[ssr]').length === 0)
   await page.getByRole('button', { name: 'Español' }).click()
 
-  await expect(page.getByText('Proyecto retirado · Archivo histórico')).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Un proyecto que conserva su historia.' })).toBeVisible()
+  await expect(page.getByText('Nomad Counter es un proyecto archivado de Santiago Molina.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Visitar santi020k.com', exact: true })).toHaveAttribute('href', 'https://santi020k.com/es/')
   await expect(page.getByRole('link', { name: 'Historia del proyecto' })).toHaveAttribute('href', '#history')
 })
 
@@ -41,7 +40,7 @@ test('the archive stays readable without JavaScript', async ({ browser }) => {
   const page = await context.newPage()
 
   await page.goto('/')
-  await expect(page.getByText('Retired project · Historical showcase')).toBeVisible()
+  await expect(page.getByText('Nomad Counter is an archived project by Santiago Molina.')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'A clearer picture of time spent abroad.' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'View the source code' })).toBeVisible()
 
@@ -54,7 +53,7 @@ test('the showcase preserves existing local travel records', async ({ page }) =>
     localStorage.setItem('nomad-counter:home-countries', 'existing-country-records')
   })
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'A project kept for its story.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Track your days abroad' })).toBeVisible()
 
   const stored = await page.evaluate(() => ({
     trips: localStorage.getItem('nomad-counter:trips'),

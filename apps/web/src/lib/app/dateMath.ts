@@ -4,7 +4,7 @@ import type { CountrySummary, ExposureLevel, HomeCountry, Trip } from './types'
 
 import { formatIsoDisplayDate, inclusiveCalendarDays, todayIsoDate } from '../isoDate'
 
-export const currentWindow = (mode = 'calendar-year') => {
+const currentWindow = (mode = 'calendar-year') => {
   const today = todayIsoDate()
   const todayDate = parseISO(today)
   const startDate = mode === 'rolling-365' ? subDays(todayDate, 364) : startOfYear(todayDate)
@@ -25,12 +25,12 @@ export const inclusiveDays = inclusiveCalendarDays
 
 export const formatDisplayDate = formatIsoDisplayDate
 
-const overlapDays = (trip: Trip, startDate: string, endDate: string) => {
+const clippedRange = (trip: Trip, startDate: string, endDate: string) => {
   const exitDate = trip.exitDate ?? todayIso()
   const start = trip.entryDate > startDate ? trip.entryDate : startDate
   const end = exitDate < endDate ? exitDate : endDate
 
-  return start > end ? 0 : inclusiveDays(start, end)
+  return start <= end ? { start, end } : undefined
 }
 
 export const summarizeLocal = (trips: Trip[], countries: HomeCountry[], windowMode?: string): {
@@ -40,22 +40,35 @@ export const summarizeLocal = (trips: Trip[], countries: HomeCountry[], windowMo
   const window = currentWindow(windowMode)
   const thresholds = new Map(countries.map(country => [country.countryCode, country]))
   const countryNames = new Map<string, string>()
-  const counts = new Map<string, number>()
+  const ranges = new Map<string, { start: string, end: string }[]>()
 
   for (const trip of trips) {
     countryNames.set(trip.countryCode, trip.countryName)
 
-    counts.set(trip.countryCode, (counts.get(trip.countryCode) ?? 0) + overlapDays(trip, window.startDate, window.endDate))
+    const range = clippedRange(trip, window.startDate, window.endDate)
+    if (!range) continue
+    const countryRanges = ranges.get(trip.countryCode) ?? []
+    countryRanges.push(range)
+    ranges.set(trip.countryCode, countryRanges)
   }
 
   for (const country of countries) {
     countryNames.set(country.countryCode, country.countryName)
 
-    counts.set(country.countryCode, counts.get(country.countryCode) ?? 0)
   }
 
-  const summary = [...counts.entries()]
-    .map(([countryCode, daysPresent]) => {
+  const summary = [...countryNames.entries()]
+    .map(([countryCode, countryName]) => {
+      const countryRanges = ranges.get(countryCode) ?? []
+      let daysPresent = 0
+      let lastEnd = ''
+
+      for (const { start, end } of countryRanges.sort((a, b) => a.start.localeCompare(b.start))) {
+        if (end <= lastEnd) continue
+        daysPresent += start <= lastEnd ? inclusiveDays(lastEnd, end) - 1 : inclusiveDays(start, end)
+        lastEnd = end
+      }
+
       const config = thresholds.get(countryCode)
       const thresholdDays = config?.thresholdDays ?? 183
       const warningDays = config?.warningDays ?? 14
@@ -64,7 +77,7 @@ export const summarizeLocal = (trips: Trip[], countries: HomeCountry[], windowMo
 
       return {
         countryCode,
-        countryName: countryNames.get(countryCode) ?? countryCode,
+        countryName,
         daysPresent,
         daysRemaining,
         exposureLevel,

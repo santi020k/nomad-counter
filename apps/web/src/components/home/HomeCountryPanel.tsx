@@ -1,3 +1,6 @@
+import { Button } from '@santi020k/lumen-react/components/button'
+import { Card } from '@santi020k/lumen-react/components/card'
+
 import { useState, type SyntheticEvent } from 'react'
 import { iconSvg } from '../../lib/icons'
 import { countryCodeToFlagEmoji } from '../../lib/tripForm'
@@ -59,7 +62,7 @@ interface CountryInput {
 interface Props {
   countries: HomeCountry[]
   messages: Messages
-  onAddCountry: (input: CountryInput) => Promise<void>
+  onAddCountry: (input: CountryInput) => void
   onRemoveCountry: (id: string) => void
 }
 
@@ -72,12 +75,12 @@ export function HomeCountryPanel({ countries, messages, onAddCountry, onRemoveCo
   const [statusTone, setStatusTone] = useState<'ok' | 'error'>('ok')
   const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault()
     setStatus('')
     setSubmitting(true)
     try {
-      await onAddCountry({
+      onAddCountry({
         countryCode,
         countryName,
         thresholdDays: Number(thresholdDays),
@@ -96,7 +99,7 @@ export function HomeCountryPanel({ countries, messages, onAddCountry, onRemoveCo
   }
 
   return (
-    <form className={`panel form-panel ${styles.panel}`} onSubmit={handleSubmit}>
+    <Card as="form" className={`panel form-panel ${styles.panel}`} onSubmit={handleSubmit}>
       <h2 className={styles.formTitle}>
         <span className={styles.formIcon} dangerouslySetInnerHTML={{ __html: iconSvg('globe') }} />
         {messages.trackedCountry}
@@ -149,7 +152,7 @@ export function HomeCountryPanel({ countries, messages, onAddCountry, onRemoveCo
         <span id="warning-help">{messages.warningHelp}</span>
       </p>
 
-      <button className="btn secondary" type="submit" disabled={submitting}>{messages.trackCountry}</button>
+      <Button variant="outline" type="submit" disabled={submitting}>{messages.trackCountry}</Button>
 
       {status && (
         <p className={styles.status} role="status" data-tone={statusTone === 'error' ? 'error' : undefined}>
@@ -166,6 +169,6 @@ export function HomeCountryPanel({ countries, messages, onAddCountry, onRemoveCo
           ))
         )}
       </div>
-    </form>
+    </Card>
   )
 }

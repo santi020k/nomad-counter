@@ -3,11 +3,11 @@
   display: flex;
   gap: 0;
   min-width: 0;
-  border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--line));
-  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--nc-accent) 14%, var(--nc-line));
+  border-radius: var(--nc-radius);
   background:
-    linear-gradient(135deg, color-mix(in srgb, var(--accent) 5%, transparent), transparent 46%),
-    color-mix(in srgb, var(--surface-strong) 88%, transparent);
+    linear-gradient(135deg, color-mix(in srgb, var(--nc-accent) 5%, transparent), transparent 46%),
+    color-mix(in srgb, var(--nc-surface-strong) 88%, transparent);
   box-shadow: inset 0 1px 0 color-mix(in srgb, white 9%, transparent);
   overflow: hidden;
 }
@@ -17,7 +17,7 @@
   width: 4px;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--accent) 74%, transparent),
+    color-mix(in srgb, var(--nc-accent) 74%, transparent),
     color-mix(in srgb, var(--accent-soft) 55%, transparent)
   );
 }
@@ -52,8 +52,8 @@
   width: 28px;
   height: 24px;
   border-radius: 7px;
-  background: color-mix(in srgb, var(--accent) 9%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+  background: color-mix(in srgb, var(--nc-accent) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--nc-accent) 18%, var(--nc-line));
 }
 
 .flag {
@@ -68,11 +68,11 @@
   gap: 7px;
   min-height: 34px;
   margin: 0;
-  border: 1px solid color-mix(in srgb, var(--danger) 20%, var(--line));
-  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--nc-danger) 20%, var(--nc-line));
+  border-radius: var(--nc-radius);
   padding: 0 10px;
-  background: color-mix(in srgb, var(--danger) 5%, transparent);
-  color: color-mix(in srgb, var(--danger) 78%, var(--text));
+  background: color-mix(in srgb, var(--nc-danger) 5%, transparent);
+  color: color-mix(in srgb, var(--nc-danger) 78%, var(--text));
   font-size: 0.78rem;
   font-weight: 750;
   transition:
@@ -83,9 +83,9 @@
 }
 
 .removeButton:hover {
-  border-color: color-mix(in srgb, var(--danger) 42%, var(--line));
-  background: color-mix(in srgb, var(--danger) 10%, transparent);
-  color: var(--danger);
+  border-color: color-mix(in srgb, var(--nc-danger) 42%, var(--nc-line));
+  background: color-mix(in srgb, var(--nc-danger) 10%, transparent);
+  color: var(--nc-danger);
 }
 
 .removeButton:focus-visible {
@@ -100,11 +100,11 @@
   gap: 7px;
   min-height: 34px;
   margin: 0;
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
-  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--nc-accent) 22%, var(--nc-line));
+  border-radius: var(--nc-radius);
   padding: 0 10px;
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-  color: color-mix(in srgb, var(--accent) 78%, var(--text));
+  background: color-mix(in srgb, var(--nc-accent) 6%, transparent);
+  color: color-mix(in srgb, var(--nc-accent) 78%, var(--text));
   font-size: 0.78rem;
   font-weight: 750;
   transition:
@@ -115,9 +115,9 @@
 }
 
 .editButton:hover {
-  border-color: color-mix(in srgb, var(--accent) 44%, var(--line));
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--accent);
+  border-color: color-mix(in srgb, var(--nc-accent) 44%, var(--nc-line));
+  background: color-mix(in srgb, var(--nc-accent) 12%, transparent);
+  color: var(--nc-accent);
 }
 
 .editButton:focus-visible {
@@ -146,6 +146,6 @@
     justify-content: space-between;
     width: 100%;
     padding-top: 12px;
-    border-top: 1px solid color-mix(in srgb, var(--accent) 14%, var(--line));
+    border-top: 1px solid color-mix(in srgb, var(--nc-accent) 14%, var(--nc-line));
   }
 }

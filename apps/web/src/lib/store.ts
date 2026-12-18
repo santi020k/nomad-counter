@@ -1,15 +1,13 @@
 import { summarizeLocal } from './app/dateMath'
 import { readLocale } from './app/i18n'
-import { readLocalCountries, readLocalTrips } from './app/localStore'
+import { readLocalState } from './app/localStore'
 import type { State } from './app/types'
 
 const initial: State = {
-  authenticated: false,
   countries: [],
   locale: 'en',
   trips: [],
   summary: [],
-  userEmail: null,
   windowLabel: 'Current calendar year',
   windowMode: 'calendar-year'
 }
@@ -30,8 +28,7 @@ export const setState = (updater: (prev: State) => State): void => {
 }
 
 export const initStoreFromLocal = (): void => {
-  const trips = readLocalTrips()
-  const countries = readLocalCountries()
+  const { trips, countries } = readLocalState()
   const local = summarizeLocal(trips, countries, _state.windowMode)
   setState(() => ({ ..._state, countries, locale: readLocale(), trips, summary: local.summary, windowLabel: local.windowLabel }))
 }

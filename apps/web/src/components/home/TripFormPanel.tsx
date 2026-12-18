@@ -1,4 +1,7 @@
-import { type SyntheticEvent, useRef, useState } from 'react'
+import { Button } from '@santi020k/lumen-react/components/button'
+import { Card } from '@santi020k/lumen-react/components/card'
+
+import { type SyntheticEvent, useState } from 'react'
 
 import { CountryCombobox } from './CountryCombobox'
 
@@ -20,9 +23,9 @@ interface TripInput {
 interface Props {
   editingTrip: Trip | null
   messages: Messages
-  onAddTrip: (input: TripInput) => Promise<void>
+  onAddTrip: (input: TripInput) => void
   onCancelEdit: () => void
-  onUpdateTrip: (input: TripInput) => Promise<void>
+  onUpdateTrip: (input: TripInput) => void
 }
 
 export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, onUpdateTrip }: Props) {
@@ -35,8 +38,6 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
   const [status, setStatus] = useState('')
   const [statusTone, setStatusTone] = useState<'ok' | 'error'>('ok')
   const [submitting, setSubmitting] = useState(false)
-  const entryRef = useRef<HTMLInputElement>(null)
-  const exitRef = useRef<HTMLInputElement>(null)
   const isEditing = editingTrip !== null
 
   const handleOpenEndedChange = (checked: boolean) => {
@@ -50,24 +51,8 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
   const handleEntryChange = (value: string) => {
     setEntryDate(value)
 
-    if (exitRef.current && value && exitDate && exitDate < value) {
+    if (value && exitDate && exitDate < value) {
       setExitDate(value)
-    }
-  }
-
-  const openDatePicker = (ref: React.RefObject<HTMLInputElement | null>) => {
-    const input = ref.current
-
-    if (!input || input.disabled) return
-
-    try {
-      if (typeof input.showPicker === 'function') {
-        input.showPicker()
-      } else {
-        input.focus()
-      }
-    } catch {
-      input.focus()
     }
   }
 
@@ -87,7 +72,7 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
     setStatus('')
   }
 
-  const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault()
 
     setStatus('')
@@ -108,9 +93,9 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
       const input = { countryCode, countryName, entryDate, exitDate: validated.exitDate, note: note || null }
 
       if (isEditing) {
-        await onUpdateTrip(input)
+        onUpdateTrip(input)
       } else {
-        await onAddTrip(input)
+        onAddTrip(input)
       }
 
       reset()
@@ -129,23 +114,14 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
     }
   }
 
-  const calendarIcon = (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M3 10h18M8 3v4M16 3v4" />
-      <path d="M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  )
-
   return (
-    <form id="trip-form" className={`panel form-panel ${styles.panel}`} onSubmit={handleSubmit} noValidate>
+    <Card as="form" id="trip-form" className={`panel form-panel ${styles.panel}`} onSubmit={handleSubmit} noValidate>
       <div className={`${styles.heading}`}>
         <span
           className={`${styles.headingIcon}`}
           dangerouslySetInnerHTML={{ __html: iconSvg('route') }}
         />
         <div>
-          <p className="eyebrow">{messages.newStay}</p>
           <h2 className={styles.headingTitle}>{isEditing ? messages.editTrip : messages.addTrip}</h2>
         </div>
       </div>
@@ -169,62 +145,31 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
         <div className={`grid-fit ${styles.dateGrid}`}>
           <div className="field">
             <label htmlFor="trip-entry">{messages.entryDate}</label>
-            <div className={styles.dateShell} data-date-shell="">
-              <input
-                ref={entryRef}
-                id="trip-entry"
-                className={`ui-input ui-input--date ${styles.dateInput}`}
-                type="date"
-                required
-                value={entryDate}
-                onChange={e => {
-                  handleEntryChange(e.target.value)
-                }}
-              />
-              <span className={styles.dateAccent} aria-hidden="true" />
-              <button
-                type="button"
-                className={styles.dateOpen}
-                aria-label={messages.openDatePicker}
-                onClick={() => {
-                  openDatePicker(entryRef)
-                }}
-              >
-                {calendarIcon}
-              </button>
-            </div>
+            <input
+              id="trip-entry"
+              className={styles.dateInput}
+              type="date"
+              required
+              value={entryDate}
+              onChange={e => {
+                handleEntryChange(e.target.value)
+              }}
+            />
           </div>
           <div className="field">
             <label htmlFor="trip-exit">{messages.exitDate}</label>
-            <small id="trip-exit-help" className="field-hint">{messages.exitDateHelp}</small>
-            <div className={styles.dateShell} data-date-shell="">
-              <input
-                ref={exitRef}
-                id="trip-exit"
-                className={`ui-input ui-input--date ${styles.dateInput}`}
-                type="date"
-                required={!openEnded}
-                disabled={openEnded}
-                min={entryDate || undefined}
-                value={exitDate}
-                aria-describedby="trip-exit-help"
-                onChange={e => {
-                  setExitDate(e.target.value)
-                }}
-              />
-              <span className={styles.dateAccent} aria-hidden="true" />
-              <button
-                type="button"
-                className={styles.dateOpen}
-                aria-label={messages.openDatePicker}
-                onClick={() => {
-                  openDatePicker(exitRef)
-                }}
-                disabled={openEnded}
-              >
-                {calendarIcon}
-              </button>
-            </div>
+            <input
+              id="trip-exit"
+              className={styles.dateInput}
+              type="date"
+              required={!openEnded}
+              disabled={openEnded}
+              min={entryDate || undefined}
+              value={exitDate}
+              onChange={e => {
+                setExitDate(e.target.value)
+              }}
+            />
           </div>
         </div>
 
@@ -235,6 +180,7 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
             type="checkbox"
             className="ui-checkbox-native"
             checked={openEnded}
+            aria-describedby="trip-open-ended-help"
             onChange={e => {
               handleOpenEndedChange(e.target.checked)
             }}
@@ -247,7 +193,7 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
           </span>
         </label>
 
-        <p id="trip-open-ended-help" className={styles.openEndedHint}>
+        <p id="trip-open-ended-help" className="field-hint">
           {messages.openEndedHelp}
         </p>
       </fieldset>
@@ -259,7 +205,7 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
           id="trip-note"
           className="ui-input"
           name="note"
-          rows={3}
+          rows={2}
           placeholder={messages.optional}
           aria-describedby="trip-note-help"
           value={note}
@@ -278,8 +224,8 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
           ) :
           null}
         {isEditing && (
-          <button
-            className="btn secondary"
+          <Button
+            variant="outline"
             type="button"
             disabled={submitting}
             onClick={() => {
@@ -288,12 +234,12 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
             }}
           >
             {messages.cancel}
-          </button>
+          </Button>
         )}
-        <button className="btn" type="submit" disabled={submitting}>
+        <Button size="lg" type="submit" disabled={submitting}>
           {isEditing ? messages.updateTrip : messages.addTrip}
-        </button>
+        </Button>
       </div>
-    </form>
+    </Card>
   )
 }

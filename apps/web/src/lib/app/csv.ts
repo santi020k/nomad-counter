@@ -20,12 +20,9 @@ export const exportCsv = (): void => {
   URL.revokeObjectURL(link.href)
 }
 
-export const importCsv = async (
-  file: File,
-  options: { syncLocalToAccount: () => Promise<void> }
-): Promise<string> => {
-  const { trips: existingTrips, countries, authenticated, windowMode } = getSnapshot()
+export const importCsv = async (file: File): Promise<string> => {
   const text = await file.text()
+  const { trips: existingTrips, countries, windowMode } = getSnapshot()
   const [, ...lines] = text.trim().split(/\r?\n/)
   const newTrips: Trip[] = [...existingTrips]
   let imported = 0
@@ -66,15 +63,10 @@ export const importCsv = async (
     imported++
   }
 
-  setState(prev => ({ ...prev, trips: newTrips }))
   saveLocalState(newTrips, countries)
 
-  if (authenticated) {
-    await options.syncLocalToAccount()
-  } else {
-    const local = summarizeLocal(newTrips, countries, windowMode)
-    setState(prev => ({ ...prev, summary: local.summary, windowLabel: local.windowLabel }))
-  }
+  const local = summarizeLocal(newTrips, countries, windowMode)
+  setState(prev => ({ ...prev, trips: newTrips, summary: local.summary, windowLabel: local.windowLabel }))
 
   if (imported === 0 && skipped > 0) {
     return 'error:No valid trips imported. Check dates (exit on or after entry) and required columns.'

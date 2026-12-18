@@ -1,3 +1,6 @@
+import { Button } from '@santi020k/lumen-react/components/button'
+import { Card } from '@santi020k/lumen-react/components/card'
+
 import { iconSvg } from '../../lib/icons'
 import { countryCodeToFlagEmoji } from '../../lib/tripForm'
 import { formatDisplayDate, inclusiveDays, todayIso } from '../../lib/app/dateMath'
@@ -96,18 +99,17 @@ export function TripLogPanel({ messages, trips, onEditTrip, onRemoveTrip, onExpo
   const sorted = [...trips].sort((a, b) => b.entryDate.localeCompare(a.entryDate))
 
   return (
-    <section className={`panel ${styles.panel}`} aria-labelledby="trip-log-heading">
+    <Card as="section" className={`panel ${styles.panel}`} aria-labelledby="trip-log-heading">
       <div className={`panel-heading ${styles.heading}`}>
         <div className={`panel-title-stack ${styles.titleStack}`}>
           <span className="panel-icon" dangerouslySetInnerHTML={{ __html: iconSvg('route', { size: 22 }) }} />
           <div className={styles.titleBlock}>
-            <p className="eyebrow">{messages.trips}</p>
             <h2 id="trip-log-heading">{messages.travelLog}</h2>
             <p className={`muted ${styles.lede}`}>{messages.tripLogLede}</p>
           </div>
         </div>
         <div className={`inline-actions ${styles.actions}`} role="group" aria-label={messages.tripData}>
-          <button className="btn secondary" type="button" onClick={onExportCsv}>{messages.exportCsv}</button>
+          <Button variant="outline" type="button" onClick={onExportCsv}>{messages.exportCsv}</Button>
           <label className="btn secondary">
             {messages.importCsv}
             <input
@@ -134,6 +136,6 @@ export function TripLogPanel({ messages, trips, onEditTrip, onRemoveTrip, onExpo
           ))
         )}
       </ul>
-    </section>
+    </Card>
   )
 }

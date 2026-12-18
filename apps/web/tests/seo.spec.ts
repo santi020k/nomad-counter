@@ -8,7 +8,7 @@ test('homepage exposes canonical and indexable metadata', async ({ page }) => {
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', siteUrl)
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow')
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-    'content', 'Nomad Counter is a retired travel-day tracking project. Explore its original design, inclusive day-counting approach, and archived source code.'
+    'content', 'Nomad Counter is a retired travel-day tracking project. Try its local trip log and inclusive day counts.'
   )
 })
 

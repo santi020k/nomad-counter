@@ -5,15 +5,9 @@ import { TripFormPanel } from './TripFormPanel'
 import { TripLogPanel } from './TripLogPanel'
 import { useCounterWorkspace } from './useCounterWorkspace'
 
-import type { SSRInitialData } from '../../lib/app/ssrTypes'
-
 import styles from './CounterWorkspace.module.css'
 
-interface Props {
-  initialData?: SSRInitialData | null
-}
-
-export default function CounterWorkspace({ initialData }: Props) {
+export default function CounterWorkspace() {
   const {
     closeConfirm,
     confirm,
@@ -33,10 +27,20 @@ export default function CounterWorkspace({ initialData }: Props) {
     messages,
     state,
     tripFormStatus
-  } = useCounterWorkspace(initialData)
+  } = useCounterWorkspace()
 
   return (
-    <section id="counter" className={styles.section} aria-label="Nomad Counter app" data-animate>
+    <section id="counter" className={styles.section} aria-label="Nomad Counter app">
+      <div className={styles.tripForm}>
+        <TripFormPanel
+          key={editingTrip?.id ?? 'new-trip'}
+          editingTrip={editingTrip}
+          messages={messages}
+          onAddTrip={handleAddTrip}
+          onCancelEdit={handleCancelEdit}
+          onUpdateTrip={handleUpdateTrip}
+        />
+      </div>
       <div className={styles.dashboard}>
         <SummaryPanel
           summary={state.summary}
@@ -56,15 +60,7 @@ export default function CounterWorkspace({ initialData }: Props) {
         />
         {tripFormStatus ? <p className={styles.importStatus} role="status">{tripFormStatus}</p> : null}
       </div>
-      <div className={styles.sidebar}>
-        <TripFormPanel
-          key={editingTrip?.id ?? 'new-trip'}
-          editingTrip={editingTrip}
-          messages={messages}
-          onAddTrip={handleAddTrip}
-          onCancelEdit={handleCancelEdit}
-          onUpdateTrip={handleUpdateTrip}
-        />
+      <div className={styles.thresholds}>
         <HomeCountryPanel
           countries={state.countries}
           messages={messages}

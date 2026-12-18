@@ -20,7 +20,8 @@ export const LocaleToggle = () => {
       <button
         type="button"
         className={styles.option}
-        aria-label="English"
+        aria-label="EN (English)"
+        lang="en"
         aria-pressed={locale === 'en'}
         onClick={() => {
           toggle('en')
@@ -31,7 +32,8 @@ export const LocaleToggle = () => {
       <button
         type="button"
         className={styles.option}
-        aria-label="Español"
+        aria-label="ES (Español)"
+        lang="es"
         aria-pressed={locale === 'es'}
         onClick={() => {
           toggle('es')

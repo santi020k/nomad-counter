@@ -35,18 +35,18 @@
   .marketing-grid article {
     position: relative;
     overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--nc-line);
+    border-radius: var(--nc-radius-lg);
     padding: 20px;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    background: color-mix(in srgb, var(--nc-surface) 88%, transparent);
     backdrop-filter: blur(8px);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
 
   .marketing-grid article:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow);
-    border-color: color-mix(in srgb, var(--accent) 25%, var(--line));
+    box-shadow: var(--nc-shadow);
+    border-color: color-mix(in srgb, var(--nc-accent) 25%, var(--nc-line));
   }
 
   .marketing-grid article::before {
@@ -59,8 +59,8 @@
   }
 
   .marketing-grid article:nth-child(1)::before {
-    background: linear-gradient(135deg, var(--accent), var(--sky));
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
+    background: linear-gradient(135deg, var(--nc-accent), var(--sky));
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--nc-accent) 30%, transparent);
   }
 
   .marketing-grid article:nth-child(2)::before {
@@ -69,12 +69,12 @@
   }
 
   .marketing-grid article:nth-child(3)::before {
-    background: linear-gradient(135deg, var(--success), var(--sky));
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--success) 30%, transparent);
+    background: linear-gradient(135deg, var(--nc-success), var(--sky));
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--nc-success) 30%, transparent);
   }
 
   .marketing-grid article:nth-child(4)::before {
-    background: linear-gradient(135deg, var(--warn), var(--success));
+    background: linear-gradient(135deg, var(--warn), var(--nc-success));
     box-shadow: 0 4px 12px color-mix(in srgb, var(--warn) 24%, transparent);
   }
 

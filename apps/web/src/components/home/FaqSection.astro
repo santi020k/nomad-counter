@@ -5,12 +5,12 @@
     <p data-i18n="faq1Body">The original counter used 183 days as a configurable starting point for residency exposure. It was a tracking aid, not a determination of tax residency.</p>
   </details>
   <details>
-    <summary data-i18n="faq2Title">Can I still use the app or sign in?</summary>
-    <p data-i18n="faq2Body">No. Nomad Counter is retired. Travel tracking, sign-in, account sync, and live statistics are no longer available. The account database has been deleted.</p>
+    <summary data-i18n="faq2Title">Can I still track trips?</summary>
+    <p data-i18n="faq2Body">Yes. The browser demo supports trip tracking and country thresholds. Trips are saved locally.</p>
   </details>
   <details>
     <summary data-i18n="faq3Title">What has been preserved?</summary>
-    <p data-i18n="faq3Body">The original design, this project story, and the source code are preserved. Existing browser records are not read, changed, or uploaded by this showcase.</p>
+    <p data-i18n="faq3Body">The original design and source code are preserved. The demo can still read guest trips saved by the original app.</p>
   </details>
 </section>
 
@@ -19,23 +19,23 @@
   .faq {
     display: grid;
     gap: 10px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--nc-line);
     padding-top: 28px;
   }
 
   .faq details {
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--nc-line);
+    border-radius: var(--nc-radius-lg);
     padding: 0;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    background: color-mix(in srgb, var(--nc-surface) 88%, transparent);
     overflow: hidden;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .faq details:hover,
   .faq details[open] {
-    border-color: color-mix(in srgb, var(--accent) 25%, var(--line));
-    box-shadow: var(--shadow-sm);
+    border-color: color-mix(in srgb, var(--nc-accent) 25%, var(--nc-line));
+    box-shadow: var(--nc-shadow-sm);
   }
 
   .faq summary {
@@ -53,7 +53,7 @@
   }
 
   .faq summary:hover {
-    color: var(--accent);
+    color: var(--nc-accent);
   }
 
   .faq summary::-webkit-details-marker {
@@ -68,9 +68,9 @@
     justify-content: center;
     width: 26px;
     height: 26px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--nc-line);
     border-radius: 7px;
-    background: var(--surface-strong);
+    background: var(--nc-surface-strong);
     font-size: 1rem;
     font-weight: 300;
     line-height: 1;
@@ -80,9 +80,9 @@
 
   .faq details[open] summary::after {
     transform: rotate(45deg);
-    color: var(--accent);
-    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
-    background: color-mix(in srgb, var(--accent) 8%, var(--surface-strong));
+    color: var(--nc-accent);
+    border-color: color-mix(in srgb, var(--nc-accent) 35%, var(--nc-line));
+    background: color-mix(in srgb, var(--nc-accent) 8%, var(--nc-surface-strong));
   }
 
   .faq .eyebrow {
@@ -95,6 +95,6 @@
     color: var(--muted);
     line-height: 1.65;
     font-size: 0.95rem;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--nc-line);
   }
 </style>

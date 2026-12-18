@@ -1,4 +1,5 @@
 ---
+import CounterWorkspace from '@/components/home/CounterWorkspace.astro'
 import FaqSection from '@/components/home/FaqSection.astro'
 import HeroSection from '@/components/home/HeroSection.astro'
 import MainNav from '@/components/home/MainNav.astro'
@@ -11,7 +12,7 @@ import '@/styles/global.css'
 
 export const prerender = true
 
-const description = 'Nomad Counter is a retired travel-day tracking project. Explore its original design, inclusive day-counting approach, and archived source code.'
+const description = 'Nomad Counter is a retired travel-day tracking project. Try its local trip log and inclusive day counts.'
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -33,6 +34,7 @@ const websiteJsonLd = {
     <MainNav />
     <main id="main-content" class="shell app-shell">
       <HeroSection />
+      <CounterWorkspace />
       <ProjectHistory />
       <MarketingHighlights />
       <FaqSection />

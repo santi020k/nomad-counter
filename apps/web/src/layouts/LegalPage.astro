@@ -37,7 +37,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString()
         <div class="legal-content">
           <section aria-label="Project status">
             <h2>Retired project</h2>
-            <p>Nomad Counter is no longer an active service. Tracking, sign-in, account sync, and live statistics are unavailable. The account database has been deleted.</p>
+            <p>The archive includes a browser-only counter. Your trips and country settings stay on this device. Account sign-in, sync, and live statistics ended when the original service retired.</p>
             {legalHistory && <p>The original privacy and terms text below is retained for historical context.</p>}
           </section>
           <slot />
@@ -89,10 +89,10 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString()
   }
 
   .legal-content :global(section) {
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--nc-line);
+    border-radius: var(--nc-radius-lg);
     padding: 20px;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    background: color-mix(in srgb, var(--nc-surface) 88%, transparent);
   }
 
   .legal-content :global(h2) {
@@ -117,7 +117,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString()
   }
 
   .legal-content :global(a) {
-    color: var(--accent);
+    color: var(--nc-accent);
     font-weight: 700;
     text-decoration: none;
   }
