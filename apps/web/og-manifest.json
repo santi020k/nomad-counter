@@ -3,19 +3,19 @@
     "og-image.png": {
       "baseDirectory": "public",
       "digest": "a8c12f25356b45746f3cd1c4f2759f1a06302eb0fab1e33b0d53fd204ef82b4b",
-      "fingerprint": "d46a5e11ab7a53196937c3f4433ad3ea60419b7ab030c245c073cebc98dce5d1",
+      "fingerprint": "25fc6ea21f6acb7b88f237804a6a07846319ff3bc113e05aa5e2d000191df627",
       "output": "og-image.png"
     },
     "og-stats.png": {
       "baseDirectory": "public",
       "digest": "2e3e9a7b4dd3942b613393eda9db7accc17ecfd097c702a0c0a55dee5fc266ad",
-      "fingerprint": "59b3da84f46e505c1170e62ffd6dd6f394e39098fd8c5efcf03dba824d303b2b",
+      "fingerprint": "71f0509a208261f6cda1899da6c603398be7872a0516a393c373ae6f6c5822d7",
       "output": "og-stats.png"
     },
     "og-legal.png": {
       "baseDirectory": "public",
       "digest": "039415dbaaabe9f3dd1f7b61e0a8d45cadf379d97840424c5edafb1124bd345f",
-      "fingerprint": "33dc9bfbca4e9172b7573093cff12c3054eb6a796bea6eac88ad7f878cf22b5d",
+      "fingerprint": "727e989a31ffcf3079c7ee7cd7fd1f1721b22d99669421ba448994b30ab486b0",
       "output": "og-legal.png"
     }
   },

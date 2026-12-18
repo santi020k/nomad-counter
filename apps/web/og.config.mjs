@@ -58,6 +58,8 @@ export default defineConfig({
   height: 630,
   cache: {
     manifest: 'og-manifest.json',
+    // Source identities start at the repository root, so fingerprints match on every machine.
+    sourceRoot: '../..',
     sources: ['og.config.mjs', lightLogo, wallpaper]
   },
   cards: [
