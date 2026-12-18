@@ -15,12 +15,21 @@ interface Props {
 const { title, description, ogImage = '/og-legal.png', legalHistory = true } = Astro.props
 const siteUrl = 'https://nomad.santi020k.com'
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString()
+const webPageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonicalUrl,
+  isPartOf: { '@type': 'WebSite', name: 'Nomad Counter', url: `${siteUrl}/` }
+}
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <SEO title={title} description={description} ogImage={ogImage} canonicalUrl={canonicalUrl} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webPageJsonLd)}></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
