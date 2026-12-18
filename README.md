@@ -81,7 +81,7 @@ pnpm spellcheck
 | [`packages/db`](packages/db) | Original Drizzle schema and Cloudflare D1 migrations.                                |
 
 Account sign-in, sync, and live statistics ended when the service retired.
-The [original interface](apps/web/public/project-interface.png) documents the
+The [original interface](apps/web/src/assets/project-interface.png) documents the
 first version of the counter. The [statistics archive](https://nomad.santi020k.com/stats/)
 records what that feature was meant to show.
 

@@ -1,3 +1,9 @@
+---
+import { Image } from 'astro:assets'
+
+import projectInterface from '@/assets/project-interface.png'
+---
+
 <section id="history" class="project-history" aria-labelledby="history-title">
   <header>
     <p class="eyebrow" data-i18n="historyEyebrow">The original idea</p>
@@ -7,7 +13,13 @@
     <a href="/stats/" data-i18n="stats">Past statistics</a>
   </header>
   <figure class="card">
-    <img src="/project-interface.png" alt="Original Nomad Counter interface with an empty country summary, travel log, and trip form" width="1180" height="1324" loading="lazy" data-i18n-alt="historyImageAlt" />
+    <Image
+      src={projectInterface}
+      alt="Original Nomad Counter interface with an empty country summary, travel log, and trip form"
+      widths={[590, 1180]}
+      sizes="(min-width: 1240px) 1180px, 100vw"
+      data-i18n-alt="historyImageAlt"
+    />
     <figcaption data-i18n="historyCaption">Original guest interface, shown with no travel records. This screenshot documents the retired design; it is not a working counter.</figcaption>
   </figure>
 </section>
@@ -19,6 +31,6 @@
   .project-history p { color: var(--muted); line-height: 1.7; }
   header a { margin-inline-end: 1rem; color: var(--nc-accent); text-decoration: underline; text-underline-offset: 0.2em; }
   figure { margin: 24px 0 0; overflow: hidden; }
-  img { display: block; width: 100%; height: auto; }
+  figure :global(img) { display: block; width: 100%; height: auto; }
   figcaption { padding: 16px 20px; border-top: 1px solid var(--nc-line); color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
 </style>

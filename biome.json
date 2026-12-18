@@ -242,6 +242,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["apps/web/src/**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnresolvedImports": "off"
+          }
+        }
+      }
     }
   ]
 }
