@@ -12,7 +12,7 @@
     "dev": "astro dev",
     "prebuild": "pnpm run generate:assets",
     "build": "astro build",
-    "deploy": "wrangler pages deploy dist --project-name=nomad-counter",
+    "deploy": "wrangler deploy --config wrangler.worker.jsonc",
     "deploy:preview": "wrangler pages deploy dist --project-name=nomad-counter --branch=$WORKERS_CI_BRANCH",
     "preview": "astro preview",
     "generate:assets": "node scripts/generate-assets.mjs && node scripts/generate-banners.mjs && node scripts/generate-wallpapers.mjs",
