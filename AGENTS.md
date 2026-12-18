@@ -1,6 +1,6 @@
 # Nomad Counter Agent Guide
 
-> **Project status:** retired. The public website is a read-only showcase. Account tracking, sign-in, sync, and live statistics are unavailable, and the production database has been deleted. Preserve the original app/API source as project history; do not recreate the database or deploy the API. Publish only `@nomad-counter/web`. The original architecture notes below describe the former app.
+> **Project status:** retired. The public website offers a browser-only counter for trip logs and country day totals. Sign-in, sync, and live statistics ended with the original service, and the production database has been deleted. Preserve the original app/API source as project history; do not recreate the database or deploy the API. Publish only `@nomad-counter/web`. The original architecture notes below describe the former app.
 
 
 This file is for AI coding agents working in this repository. Treat it as the fastest source of local context before making changes.
@@ -14,7 +14,7 @@ The app is not tax advice. Keep copy clear, practical, and cautious.
 ## Current Architecture
 
 - Monorepo using pnpm 10 workspaces and Turborepo.
-- `apps/web`: Astro 6, Tailwind 4, static Cloudflare Pages frontend.
+- `apps/web`: Astro 7, Tailwind 4, Lumen React, and static assets served by Cloudflare Workers.
 - `apps/api`: Hono Worker API on Cloudflare Workers.
 - `packages/db`: Drizzle schema for Cloudflare D1.
 - Auth is guest-first. The counter works locally without sign-in; email-code auth only saves and syncs data to an account.
@@ -109,7 +109,7 @@ Prefer these local skills before inventing a new workflow.
 
 ## Deployment Notes
 
-- Web deploys to Cloudflare Pages.
+- The public web subdomain is served by a static Worker route. The original Pages project is the fallback origin.
 - API deploys to Cloudflare Workers.
 - DB is Cloudflare D1.
 - Production email-code auth requires `RESEND_API_KEY`.
