@@ -1,6 +1,5 @@
-import { expectNoUnexpectedAccessibilityViolations } from './helpers/accessibility'
-
 import { expect, test } from '@playwright/test'
+import { expectNoUnexpectedAccessibilityViolations } from './helpers/accessibility'
 
 const pages = [
   { name: 'homepage', path: '/' },

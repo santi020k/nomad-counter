@@ -11,7 +11,15 @@ interface Props {
   onCancel: () => void
 }
 
-export function ConfirmDialog({ open, title, description, confirmLabel = 'Remove', cancelLabel = 'Cancel', onConfirm, onCancel }: Props) {
+export function ConfirmDialog({
+  open,
+  title,
+  description,
+  confirmLabel = 'Remove',
+  cancelLabel = 'Cancel',
+  onConfirm,
+  onCancel
+}: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -27,9 +35,13 @@ export function ConfirmDialog({ open, title, description, confirmLabel = 'Remove
   useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
-    const handleClose = () => { onCancel() }
+    const handleClose = () => {
+      onCancel()
+    }
     dialog.addEventListener('close', handleClose)
-    return () => { dialog.removeEventListener('close', handleClose) }
+    return () => {
+      dialog.removeEventListener('close', handleClose)
+    }
   }, [onCancel])
 
   return (
@@ -38,13 +50,10 @@ export function ConfirmDialog({ open, title, description, confirmLabel = 'Remove
         <h2 id="confirm-dialog-title">{title}</h2>
         <p className={`muted ${styles.desc}`}>{description}</p>
         <div className={styles.actions}>
-          <button type="button" className="btn secondary" onClick={onCancel}>{cancelLabel}</button>
-          <button
-            type="button"
-            className="btn danger"
-            aria-describedby="confirm-dialog-title"
-            onClick={onConfirm}
-          >
+          <button type="button" className="btn secondary" onClick={onCancel}>
+            {cancelLabel}
+          </button>
+          <button type="button" className="btn danger" aria-describedby="confirm-dialog-title" onClick={onConfirm}>
             {confirmLabel}
           </button>
         </div>

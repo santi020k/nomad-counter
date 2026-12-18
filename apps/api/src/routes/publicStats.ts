@@ -1,22 +1,15 @@
-import { Hono } from 'hono'
+import { trips, users } from '@nomad-counter/db'
 import { sql } from 'drizzle-orm'
-
+import { Hono } from 'hono'
 import { createDb } from '../lib/db.js'
 import type { Bindings, Variables } from '../types.js'
 
-import { trips, users } from '@nomad-counter/db'
-
-export const publicStats = new Hono<{ Bindings: Bindings, Variables: Variables }>()
+export const publicStats = new Hono<{ Bindings: Bindings; Variables: Variables }>()
 
 publicStats.get('/', async c => {
   const db = createDb(c.env.DB)
 
-  const [
-    totalTripsResult,
-    totalUsersResult,
-    topCountriesResult,
-    totalDaysResult
-  ] = await Promise.all([
+  const [totalTripsResult, totalUsersResult, topCountriesResult, totalDaysResult] = await Promise.all([
     // Total number of trips across all users
     db.select({ count: sql<number>`count(*)` }).from(trips),
 

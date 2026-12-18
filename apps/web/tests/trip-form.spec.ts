@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test'
+import { expect, test as it, type Page, test } from '@playwright/test'
 
 async function selectTripCountry(page: Page, country: string) {
   const input = page.locator('#trip-country-input')
@@ -15,9 +15,9 @@ async function selectTripCountry(page: Page, country: string) {
 }
 
 test.describe('Trip form', () => {
-  test.describe.configure({ mode: 'serial' })
+  it.describe.configure({ mode: 'serial' })
 
-  test.beforeEach(async ({ page }) => {
+  it.beforeEach(async ({ page }) => {
     await page.goto('/')
 
     await expect(page.locator('#trip-country-input')).toBeVisible({ timeout: 30_000 })
@@ -27,7 +27,7 @@ test.describe('Trip form', () => {
     await page.locator('#counter').scrollIntoViewIfNeeded()
   })
 
-  test('disables exit date when Currently there is checked', async ({ page }) => {
+  it('disables exit date when Currently there is checked', async ({ page }) => {
     const exit = page.locator('#trip-exit')
     const open = page.locator('#trip-open-ended')
 
@@ -42,7 +42,7 @@ test.describe('Trip form', () => {
     await expect(exit).toBeEnabled()
   })
 
-  test('shows validation error on trip form when exit is before entry', async ({ page }) => {
+  it('shows validation error on trip form when exit is before entry', async ({ page }) => {
     await selectTripCountry(page, 'Argentina')
 
     await page.locator('#trip-entry').fill('2026-06-01')
@@ -54,7 +54,7 @@ test.describe('Trip form', () => {
     await expect(page.locator('#trip-form-status')).toContainText(/on or after entry/i)
   })
 
-  test('adds a closed trip and shows it in the travel log', async ({ page }) => {
+  it('adds a closed trip and shows it in the travel log', async ({ page }) => {
     await selectTripCountry(page, 'Argentina')
 
     await page.locator('#trip-entry').fill('2026-01-10')
@@ -76,7 +76,7 @@ test.describe('Trip form', () => {
     await expect(list).toContainText('Jan 20, 2026')
   })
 
-  test('edits an existing trip from the travel log', async ({ page }) => {
+  it('edits an existing trip from the travel log', async ({ page }) => {
     await selectTripCountry(page, 'Argentina')
 
     await page.locator('#trip-entry').fill('2026-01-10')
@@ -96,7 +96,7 @@ test.describe('Trip form', () => {
     await expect(page.locator('#trip-list')).toContainText('Jan 22, 2026')
   })
 
-  test('switches the counter interface to Spanish', async ({ page }) => {
+  it('switches the counter interface to Spanish', async ({ page }) => {
     await page.getByRole('button', { name: 'Español' }).click()
 
     await expect(page.getByRole('heading', { name: 'Conteo de días por país' })).toBeVisible()
@@ -111,10 +111,13 @@ test('reads existing guest trips and counts a shared date once', async ({ page }
   await page.addInitScript(() => {
     const common = { countryCode: 'AR', countryName: 'Argentina', note: null }
 
-    localStorage.setItem('nomad-counter:trips', JSON.stringify([
-      { ...common, id: 'trip-one', entryDate: '2026-01-01', exitDate: '2026-01-03' },
-      { ...common, id: 'trip-two', entryDate: '2026-01-03', exitDate: '2026-01-05' }
-    ]))
+    localStorage.setItem(
+      'nomad-counter:trips',
+      JSON.stringify([
+        { ...common, id: 'trip-one', entryDate: '2026-01-01', exitDate: '2026-01-03' },
+        { ...common, id: 'trip-two', entryDate: '2026-01-03', exitDate: '2026-01-05' }
+      ])
+    )
   })
 
   await page.goto('/')

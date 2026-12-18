@@ -1,11 +1,10 @@
 import { Button } from '@santi020k/lumen-react/components/button'
 import { Card } from '@santi020k/lumen-react/components/card'
-
-import { iconSvg } from '../../lib/icons'
-import { countryCodeToFlagEmoji } from '../../lib/tripForm'
 import { formatDisplayDate, inclusiveDays, todayIso } from '../../lib/app/dateMath'
 import type { Messages } from '../../lib/app/i18n'
 import type { Trip } from '../../lib/app/types'
+import { iconSvg } from '../../lib/icons'
+import { countryCodeToFlagEmoji } from '../../lib/tripForm'
 import rowStyles from './Rows.module.css'
 import styles from './TripLogPanel.module.css'
 
@@ -40,7 +39,9 @@ function TripItem({ messages, onEdit, trip, onRemove }: TripItemProps) {
                 <span className={styles.datePillAccent} aria-hidden="true" />
                 <span className={styles.datePillText}>{formatDisplayDate(trip.entryDate)}</span>
               </time>
-              <span className={styles.datesArrow} aria-hidden="true">→</span>
+              <span className={styles.datesArrow} aria-hidden="true">
+                →
+              </span>
               {trip.exitDate ? (
                 <time className={styles.datePill} dateTime={trip.exitDate}>
                   <span className={styles.datePillAccent} aria-hidden="true" />
@@ -64,7 +65,9 @@ function TripItem({ messages, onEdit, trip, onRemove }: TripItemProps) {
               type="button"
               title={messages.edit}
               aria-label={`${messages.edit} ${trip.countryName}`}
-              onClick={() => { onEdit(trip.id) }}
+              onClick={() => {
+                onEdit(trip.id)
+              }}
             >
               <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg('edit') }} />
               <span>{messages.edit}</span>
@@ -74,7 +77,9 @@ function TripItem({ messages, onEdit, trip, onRemove }: TripItemProps) {
               type="button"
               title={messages.removeTrip}
               aria-label={messages.removeTripFor(trip.countryName)}
-              onClick={() => { onRemove(trip.id) }}
+              onClick={() => {
+                onRemove(trip.id)
+              }}
             >
               <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg('trash') }} />
               <span>{messages.remove}</span>
@@ -109,7 +114,9 @@ export function TripLogPanel({ messages, trips, onEditTrip, onRemoveTrip, onExpo
           </div>
         </div>
         <div className={`inline-actions ${styles.actions}`} role="group" aria-label={messages.tripData}>
-          <Button variant="outline" type="button" onClick={onExportCsv}>{messages.exportCsv}</Button>
+          <Button variant="outline" type="button" onClick={onExportCsv}>
+            {messages.exportCsv}
+          </Button>
           <label className="btn secondary">
             {messages.importCsv}
             <input
@@ -118,7 +125,10 @@ export function TripLogPanel({ messages, trips, onEditTrip, onRemoveTrip, onExpo
               accept=".csv,text/csv"
               onChange={e => {
                 const file = e.currentTarget.files?.[0]
-                if (file) { onImportCsv(file); e.currentTarget.value = '' }
+                if (file) {
+                  onImportCsv(file)
+                  e.currentTarget.value = ''
+                }
               }}
             />
           </label>
@@ -128,7 +138,9 @@ export function TripLogPanel({ messages, trips, onEditTrip, onRemoveTrip, onExpo
       <ul id="trip-list" className={`list ${styles.list}`} aria-labelledby="trip-log-heading">
         {sorted.length === 0 ? (
           <li className={styles.emptyItem}>
-            <p className="muted empty-state trip-log-empty" role="status">{messages.noTrips}</p>
+            <p className="muted empty-state trip-log-empty" role="status">
+              {messages.noTrips}
+            </p>
           </li>
         ) : (
           sorted.map(trip => (

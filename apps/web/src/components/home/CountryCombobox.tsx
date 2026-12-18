@@ -1,8 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
-
+import type { Messages } from '../../lib/app/i18n'
 import { countries } from '../../lib/countries'
 import { countryCodeToFlagEmoji } from '../../lib/tripForm'
-import type { Messages } from '../../lib/app/i18n'
 import styles from './CountryCombobox.module.css'
 
 interface Option {
@@ -40,7 +39,15 @@ interface Props {
   onSelect?: (code: string, name: string) => void
 }
 
-export function CountryCombobox({ id, name, label = 'Country', initialCode = '', messages, placeholder = 'Search country', onSelect }: Props) {
+export function CountryCombobox({
+  id,
+  name,
+  label = 'Country',
+  initialCode = '',
+  messages,
+  placeholder = 'Search country',
+  onSelect
+}: Props) {
   const listboxId = `${id}-listbox`
 
   const [query, setQuery] = useState<string>(() => {
@@ -56,12 +63,15 @@ export function CountryCombobox({ id, name, label = 'Country', initialCode = '',
   const selectedOption = ALL_OPTIONS.find(o => o.code === selectedCode)
   const activeOptionId = isOpen && options[activeIndex] ? `${id}-opt-${options[activeIndex]!.code.toLowerCase()}` : ''
 
-  const doSelect = useCallback((option: Option) => {
-    setSelectedCode(option.code)
-    setQuery(option.name)
-    setIsOpen(false)
-    onSelect?.(option.code, option.name)
-  }, [onSelect])
+  const doSelect = useCallback(
+    (option: Option) => {
+      setSelectedCode(option.code)
+      setQuery(option.name)
+      setIsOpen(false)
+      onSelect?.(option.code, option.name)
+    },
+    [onSelect]
+  )
 
   const doOpen = useCallback(() => {
     const idx = options.findIndex(o => o.code === selectedCode)
@@ -98,17 +108,33 @@ export function CountryCombobox({ id, name, label = 'Country', initialCode = '',
           autoComplete="off"
           placeholder={placeholder}
           value={query}
-          onFocus={() => { inputRef.current?.select(); doOpen() }}
-          onClick={() => { inputRef.current?.select(); if (!isOpen) doOpen() }}
-          onChange={e => { setQuery(e.target.value); setActiveIndex(0); setIsOpen(true) }}
+          onFocus={() => {
+            inputRef.current?.select()
+            doOpen()
+          }}
+          onClick={() => {
+            inputRef.current?.select()
+            if (!isOpen) doOpen()
+          }}
+          onChange={e => {
+            setQuery(e.target.value)
+            setActiveIndex(0)
+            setIsOpen(true)
+          }}
           onKeyDown={e => {
             if (e.key === 'ArrowDown') {
               e.preventDefault()
-              if (!isOpen) { doOpen(); return }
+              if (!isOpen) {
+                doOpen()
+                return
+              }
               setActiveIndex(i => Math.min(i + 1, options.length - 1))
             } else if (e.key === 'ArrowUp') {
               e.preventDefault()
-              if (!isOpen) { doOpen(); return }
+              if (!isOpen) {
+                doOpen()
+                return
+              }
               setActiveIndex(i => Math.max(i - 1, 0))
             } else if (e.key === 'Enter') {
               if (!isOpen) return
@@ -121,21 +147,39 @@ export function CountryCombobox({ id, name, label = 'Country', initialCode = '',
               doClose()
             }
           }}
-          onBlur={() => { setTimeout(() => { if (document.activeElement !== inputRef.current) doClose() }, 0) }}
+          onBlur={() => {
+            setTimeout(() => {
+              if (document.activeElement !== inputRef.current) doClose()
+            }, 0)
+          }}
         />
         <button
           className={styles.toggle}
           type="button"
           aria-label={messages?.toggleCountryList ?? 'Toggle country list'}
           tabIndex={-1}
-          onClick={() => { if (isOpen) { doClose() } else { doOpen(); inputRef.current?.focus() } }}
+          onClick={() => {
+            if (isOpen) {
+              doClose()
+            } else {
+              doOpen()
+              inputRef.current?.focus()
+            }
+          }}
         >
           ⌄
         </button>
         {isOpen && (
-          <div id={listboxId} className={styles.list} role="listbox" aria-label={messages?.countryOptions(label) ?? `${label} options`}>
+          <div
+            id={listboxId}
+            className={styles.list}
+            role="listbox"
+            aria-label={messages?.countryOptions(label) ?? `${label} options`}
+          >
             {options.length === 0 ? (
-              <div className={styles.empty} aria-live="polite">{messages?.noMatchingCountry ?? 'No matching country.'}</div>
+              <div className={styles.empty} aria-live="polite">
+                {messages?.noMatchingCountry ?? 'No matching country.'}
+              </div>
             ) : (
               options.map((option, i) => (
                 <button
@@ -145,11 +189,17 @@ export function CountryCombobox({ id, name, label = 'Country', initialCode = '',
                     styles.option,
                     i === activeIndex ? styles.optionActive : '',
                     option.code === selectedCode ? styles.optionSelected : ''
-                  ].filter(Boolean).join(' ')}
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
                   type="button"
                   role="option"
                   aria-selected={option.code === selectedCode}
-                  onMouseDown={e => { e.preventDefault(); doSelect(option); inputRef.current?.focus() }}
+                  onMouseDown={e => {
+                    e.preventDefault()
+                    doSelect(option)
+                    inputRef.current?.focus()
+                  }}
                 >
                   <span className={styles.optionFlag}>{option.flag}</span>
                   <span className={styles.optionLabel}>{option.name}</span>

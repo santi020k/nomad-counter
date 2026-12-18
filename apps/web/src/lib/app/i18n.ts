@@ -139,13 +139,16 @@ const translations: Record<Locale, Messages> = {
     currentThere: 'Currently there',
     dayAbbrev: 'd',
     daysCount: (days: number) => `${String(days)} day${days === 1 ? '' : 's'}`,
-    daysInCountry: (days: number, countryName: string) => `${String(days)} day${days === 1 ? '' : 's'} in ${countryName}`,
+    daysInCountry: (days: number, countryName: string) =>
+      `${String(days)} day${days === 1 ? '' : 's'} in ${countryName}`,
     daysInWindow: 'Days in window vs threshold',
     daysOverThreshold: (days: number) => `${String(days)} days over threshold`,
     daysRemaining: (days: number) => `${String(days)} days remaining`,
     defaultGuestState: 'Guest mode. Your data stays in this browser until you save it to an account.',
-    deleteCountryTrips: (name: string, count: number) => `This will stop tracking ${name} and delete all ${String(count)} trip${count === 1 ? '' : 's'} for this country from your travel log. You cannot undo this.`,
-    deleteCountryTripsOnly: (name: string, count: number) => `This will delete all ${String(count)} trip${count === 1 ? '' : 's'} to ${name} from your travel log. You cannot undo this.`,
+    deleteCountryTrips: (name: string, count: number) =>
+      `This will stop tracking ${name} and delete all ${String(count)} trip${count === 1 ? '' : 's'} for this country from your travel log. You cannot undo this.`,
+    deleteCountryTripsOnly: (name: string, count: number) =>
+      `This will delete all ${String(count)} trip${count === 1 ? '' : 's'} to ${name} from your travel log. You cannot undo this.`,
     edit: 'Edit',
     editTrip: 'Edit trip',
     emailCodeHelp: 'Codes expire after a short time. Check spam if you do not see it.',
@@ -167,9 +170,8 @@ const translations: Record<Locale, Messages> = {
     inboxTitle: 'Check your inbox',
     invalidLoginCode: 'Enter the 6-digit code.',
     loginCode: '6-digit code',
-    loginCodeIntro: 'Enter the code from your email to upload this browser\'s trips.',
-    loginEmailIntro:
-      'Email yourself a one-time code when you want these local trips synced across devices.',
+    loginCodeIntro: "Enter the code from your email to upload this browser's trips.",
+    loginEmailIntro: 'Email yourself a one-time code when you want these local trips synced across devices.',
     nearLimit: 'Near limit',
     newStay: 'New stay',
     noTrips: 'No trips yet. Add your first stay or import a CSV.',
@@ -186,7 +188,8 @@ const translations: Record<Locale, Messages> = {
     removeFromDashboard: 'Remove from dashboard',
     removeTrip: 'Remove trip',
     removeTripFor: (name: string) => `Remove trip to ${name}`,
-    removeTripConfirm: (entry: string, exit: string, country: string) => `Remove this stay (${entry} -> ${exit}) for ${country}? You cannot undo this.`,
+    removeTripConfirm: (entry: string, exit: string, country: string) =>
+      `Remove this stay (${entry} -> ${exit}) for ${country}? You cannot undo this.`,
     rolling365: 'Rolling 365 days',
     saveAccount: 'Save to your account',
     savingAccount: 'Saving trips and settings to your account...',
@@ -203,8 +206,10 @@ const translations: Record<Locale, Messages> = {
     stayDates: 'Stay dates',
     stopTracking: 'Stop tracking country',
     stopTrackingCountry: (name: string) => `Stop tracking ${name}`,
-    stopTrackingConfirm: (name: string) => `Stop tracking ${name}? Its custom threshold and warning settings will be removed. Trips in your travel log are not deleted. You cannot undo this.`,
-    stopTrackingSummary: (name: string) => `This will stop tracking ${name} and remove its custom threshold from your settings. You cannot undo this.`,
+    stopTrackingConfirm: (name: string) =>
+      `Stop tracking ${name}? Its custom threshold and warning settings will be removed. Trips in your travel log are not deleted. You cannot undo this.`,
+    stopTrackingSummary: (name: string) =>
+      `This will stop tracking ${name} and remove its custom threshold from your settings. You cannot undo this.`,
     threshold: 'Threshold',
     thresholdDays: (days: number) => `${String(days)}-day threshold`,
     thresholdHelp: 'Threshold is the day limit you want to watch.',
@@ -243,13 +248,16 @@ const translations: Record<Locale, Messages> = {
     currentThere: 'Estoy allí ahora',
     dayAbbrev: 'd',
     daysCount: (days: number) => `${String(days)} día${days === 1 ? '' : 's'}`,
-    daysInCountry: (days: number, countryName: string) => `${String(days)} día${days === 1 ? '' : 's'} en ${countryName}`,
+    daysInCountry: (days: number, countryName: string) =>
+      `${String(days)} día${days === 1 ? '' : 's'} en ${countryName}`,
     daysInWindow: 'Días en el periodo vs límite',
     daysOverThreshold: (days: number) => `${String(days)} días sobre el límite`,
     daysRemaining: (days: number) => `${String(days)} días restantes`,
     defaultGuestState: 'Modo invitado. Tus datos quedan en este navegador hasta guardarlos en una cuenta.',
-    deleteCountryTrips: (name: string, count: number) => `Esto dejará de seguir ${name} y eliminará ${String(count)} viaje${count === 1 ? '' : 's'} de este país. No se puede deshacer.`,
-    deleteCountryTripsOnly: (name: string, count: number) => `Esto eliminará ${String(count)} viaje${count === 1 ? '' : 's'} a ${name}. No se puede deshacer.`,
+    deleteCountryTrips: (name: string, count: number) =>
+      `Esto dejará de seguir ${name} y eliminará ${String(count)} viaje${count === 1 ? '' : 's'} de este país. No se puede deshacer.`,
+    deleteCountryTripsOnly: (name: string, count: number) =>
+      `Esto eliminará ${String(count)} viaje${count === 1 ? '' : 's'} a ${name}. No se puede deshacer.`,
     edit: 'Editar',
     editTrip: 'Editar viaje',
     emailCodeHelp: 'Los códigos expiran pronto. Revisa spam si no lo ves.',
@@ -272,8 +280,7 @@ const translations: Record<Locale, Messages> = {
     invalidLoginCode: 'Ingresa el código de 6 dígitos.',
     loginCode: 'Código de 6 dígitos',
     loginCodeIntro: 'Ingresa el código del correo para subir los viajes de este navegador.',
-    loginEmailIntro:
-      'Envíate un código de un solo uso cuando quieras sincronizar estos viajes entre dispositivos.',
+    loginEmailIntro: 'Envíate un código de un solo uso cuando quieras sincronizar estos viajes entre dispositivos.',
     nearLimit: 'Cerca del límite',
     newStay: 'Nueva estadía',
     noTrips: 'Aún no hay viajes. Agrega tu primera estadía o importa un CSV.',
@@ -290,7 +297,8 @@ const translations: Record<Locale, Messages> = {
     removeFromDashboard: 'Eliminar del panel',
     removeTrip: 'Eliminar viaje',
     removeTripFor: (name: string) => `Eliminar viaje a ${name}`,
-    removeTripConfirm: (entry: string, exit: string, country: string) => `¿Eliminar esta estadía (${entry} -> ${exit}) en ${country}? No se puede deshacer.`,
+    removeTripConfirm: (entry: string, exit: string, country: string) =>
+      `¿Eliminar esta estadía (${entry} -> ${exit}) en ${country}? No se puede deshacer.`,
     rolling365: 'Últimos 365 días',
     saveAccount: 'Guardar en tu cuenta',
     savingAccount: 'Guardando viajes y ajustes en tu cuenta...',
@@ -307,8 +315,10 @@ const translations: Record<Locale, Messages> = {
     stayDates: 'Fechas de estadía',
     stopTracking: 'Dejar de seguir país',
     stopTrackingCountry: (name: string) => `Dejar de seguir ${name}`,
-    stopTrackingConfirm: (name: string) => `¿Dejar de seguir ${name}? Se eliminarán su límite y alertas personalizados. Los viajes no se borran. No se puede deshacer.`,
-    stopTrackingSummary: (name: string) => `Esto dejará de seguir ${name} y eliminará su límite personalizado. No se puede deshacer.`,
+    stopTrackingConfirm: (name: string) =>
+      `¿Dejar de seguir ${name}? Se eliminarán su límite y alertas personalizados. Los viajes no se borran. No se puede deshacer.`,
+    stopTrackingSummary: (name: string) =>
+      `Esto dejará de seguir ${name} y eliminará su límite personalizado. No se puede deshacer.`,
     threshold: 'Límite',
     thresholdDays: (days: number) => `Límite de ${String(days)} días`,
     thresholdHelp: 'El límite es la cantidad de días que quieres vigilar.',
@@ -319,7 +329,8 @@ const translations: Record<Locale, Messages> = {
     travelLog: 'Registro de viajes',
     tripDates: 'Fechas de entrada y salida',
     tripData: 'Datos de viaje',
-    tripLogLede: 'Las estadías más recientes van primero. Exporta o importa CSV para mover tu historial entre dispositivos.',
+    tripLogLede:
+      'Las estadías más recientes van primero. Exporta o importa CSV para mover tu historial entre dispositivos.',
     trips: 'Viajes',
     updateTrip: 'Actualizar viaje',
     verifyingCode: 'Verificando código...',

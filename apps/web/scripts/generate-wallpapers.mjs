@@ -6,7 +6,8 @@ import sharp from 'sharp'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const wallpapersDir = path.join(root, 'assets/brand/wallpapers')
 
-const renderDesktop1 = () => Buffer.from(`
+const renderDesktop1 = () =>
+  Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160">
   <rect width="3840" height="2160" fill="#1F2937" />
   
@@ -21,7 +22,8 @@ const renderDesktop1 = () => Buffer.from(`
 </svg>
 `)
 
-const renderMobile1 = () => Buffer.from(`
+const renderMobile1 = () =>
+  Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 2532">
   <rect width="1170" height="2532" fill="#1F2937" />
   <g transform="translate(485, 1166)">
@@ -35,7 +37,8 @@ const renderMobile1 = () => Buffer.from(`
 </svg>
 `)
 
-const renderDesktop2 = () => Buffer.from(`
+const renderDesktop2 = () =>
+  Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160">
   <defs>
     <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -61,7 +64,8 @@ const renderDesktop2 = () => Buffer.from(`
 </svg>
 `)
 
-const renderMobile2 = () => Buffer.from(`
+const renderMobile2 = () =>
+  Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 2532">
   <defs>
     <linearGradient id="grad2m" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -87,7 +91,8 @@ const renderMobile2 = () => Buffer.from(`
 </svg>
 `)
 
-const renderDesktop3 = () => Buffer.from(`
+const renderDesktop3 = () =>
+  Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160">
   <defs>
     <pattern id="grid3" width="80" height="80" patternUnits="userSpaceOnUse">
@@ -107,7 +112,8 @@ const renderDesktop3 = () => Buffer.from(`
 </svg>
 `)
 
-const renderMobile3 = () => Buffer.from(`
+const renderMobile3 = () =>
+  Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 2532">
   <defs>
     <pattern id="grid3m" width="40" height="40" patternUnits="userSpaceOnUse">

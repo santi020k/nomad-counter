@@ -22,7 +22,10 @@ test('past statistics explain retirement without fabricated totals', async ({ pa
 
   await expect(page.getByRole('heading', { name: 'Live statistics have ended' })).toBeVisible()
   await expect(page.getByText(/No historical totals are presented here/)).toBeVisible()
-  await expect(page.getByRole('link', { name: 'View the original interface and project story' })).toHaveAttribute('href', '/#history')
+  await expect(page.getByRole('link', { name: 'View the original interface and project story' })).toHaveAttribute(
+    'href',
+    '/#history'
+  )
 })
 
 test('Spanish visitors see the retired status', async ({ page }) => {
@@ -31,7 +34,10 @@ test('Spanish visitors see the retired status', async ({ page }) => {
   await page.getByRole('button', { name: 'Español' }).click()
 
   await expect(page.getByText('Nomad Counter es un proyecto archivado de Santiago Molina.')).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Visitar santi020k.com', exact: true })).toHaveAttribute('href', 'https://santi020k.com/es/')
+  await expect(page.getByRole('link', { name: 'Visitar santi020k.com', exact: true })).toHaveAttribute(
+    'href',
+    'https://santi020k.com/es/'
+  )
   await expect(page.getByRole('link', { name: 'Historia del proyecto' })).toHaveAttribute('href', '#history')
 })
 

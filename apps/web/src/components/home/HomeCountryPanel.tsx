@@ -1,14 +1,14 @@
 import { Button } from '@santi020k/lumen-react/components/button'
 import { Card } from '@santi020k/lumen-react/components/card'
 
-import { useState, type SyntheticEvent } from 'react'
-import { iconSvg } from '../../lib/icons'
-import { countryCodeToFlagEmoji } from '../../lib/tripForm'
+import { type SyntheticEvent, useState } from 'react'
 import type { Messages } from '../../lib/app/i18n'
 import type { HomeCountry } from '../../lib/app/types'
+import { iconSvg } from '../../lib/icons'
+import { countryCodeToFlagEmoji } from '../../lib/tripForm'
 import { CountryCombobox } from './CountryCombobox'
-import rowStyles from './Rows.module.css'
 import styles from './HomeCountryPanel.module.css'
+import rowStyles from './Rows.module.css'
 
 interface TrackedRowProps {
   country: HomeCountry
@@ -41,7 +41,9 @@ function TrackedRow({ country, messages, onRemove }: TrackedRowProps) {
             type="button"
             title={messages.stopTracking}
             aria-label={messages.stopTrackingCountry(country.countryName)}
-            onClick={() => { onRemove(country.id) }}
+            onClick={() => {
+              onRemove(country.id)
+            }}
           >
             <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg('trash') }} />
             <span>{messages.remove}</span>
@@ -111,7 +113,10 @@ export function HomeCountryPanel({ countries, messages, onAddCountry, onRemoveCo
         label={messages.country}
         placeholder={messages.searchCountry}
         messages={messages}
-        onSelect={(code, name) => { setCountryCode(code); setCountryName(name) }}
+        onSelect={(code, name) => {
+          setCountryCode(code)
+          setCountryName(name)
+        }}
       />
 
       <div className="grid-fit">
@@ -127,7 +132,9 @@ export function HomeCountryPanel({ countries, messages, onAddCountry, onRemoveCo
             required
             aria-describedby="threshold-help"
             value={thresholdDays}
-            onChange={e => { setThresholdDays(e.target.value) }}
+            onChange={e => {
+              setThresholdDays(e.target.value)
+            }}
           />
         </div>
         <div className="field">
@@ -142,7 +149,9 @@ export function HomeCountryPanel({ countries, messages, onAddCountry, onRemoveCo
             required
             aria-describedby="warning-help"
             value={warningDays}
-            onChange={e => { setWarningDays(e.target.value) }}
+            onChange={e => {
+              setWarningDays(e.target.value)
+            }}
           />
         </div>
       </div>
@@ -152,7 +161,9 @@ export function HomeCountryPanel({ countries, messages, onAddCountry, onRemoveCo
         <span id="warning-help">{messages.warningHelp}</span>
       </p>
 
-      <Button variant="outline" type="submit" disabled={submitting}>{messages.trackCountry}</Button>
+      <Button variant="outline" type="submit" disabled={submitting}>
+        {messages.trackCountry}
+      </Button>
 
       {status && (
         <p className={styles.status} role="status" data-tone={statusTone === 'error' ? 'error' : undefined}>

@@ -21,21 +21,28 @@ await fs.copyFile(darkLogo, path.join(publicDir, 'logo-dark.svg'))
 
 const png = async (file, size) => sharp(mark).resize(size, size).png().toFile(path.join(publicDir, file))
 
-const escapeXml = unsafe => unsafe.replace(/[<>&"']/g, c => {
-  switch (c) {
-    case '<': return '&lt;'
+const escapeXml = unsafe =>
+  unsafe.replace(/[<>&"']/g, c => {
+    switch (c) {
+      case '<':
+        return '&lt;'
 
-    case '>': return '&gt;'
+      case '>':
+        return '&gt;'
 
-    case '&': return '&amp;'
+      case '&':
+        return '&amp;'
 
-    case '"': return '&quot;'
+      case '"':
+        return '&quot;'
 
-    case '\'': return '&apos;'
+      case "'":
+        return '&apos;'
 
-    default: return c
-  }
-})
+      default:
+        return c
+    }
+  })
 
 const generateOgImage = async (filename, title, subtitle) => {
   const safeTitle = escapeXml(title)
@@ -72,16 +79,23 @@ await Promise.all([
   generateOgImage('og-legal.png', 'Legal & Privacy Policy', 'Historical policies for the retired project.')
 ])
 
-await fs.writeFile(path.join(publicDir, 'site.webmanifest'), `${JSON.stringify({
-  name: 'Nomad Counter',
-  short_name: 'Nomad',
-  description: 'Retired travel-day tracking project and historical showcase.',
-  start_url: '/',
-  display: 'standalone',
-  background_color: '#f8fafc',
-  theme_color: '#471aa0',
-  icons: [
-    { src: '/android-chrome-192.png', sizes: '192x192', type: 'image/png' },
-    { src: '/android-chrome-512.png', sizes: '512x512', type: 'image/png' }
-  ]
-}, null, 2)}\n`)
+await fs.writeFile(
+  path.join(publicDir, 'site.webmanifest'),
+  `${JSON.stringify(
+    {
+      name: 'Nomad Counter',
+      short_name: 'Nomad',
+      description: 'Retired travel-day tracking project and historical showcase.',
+      start_url: '/',
+      display: 'standalone',
+      background_color: '#f8fafc',
+      theme_color: '#471aa0',
+      icons: [
+        { src: '/android-chrome-192.png', sizes: '192x192', type: 'image/png' },
+        { src: '/android-chrome-512.png', sizes: '512x512', type: 'image/png' }
+      ]
+    },
+    null,
+    2
+  )}\n`
+)

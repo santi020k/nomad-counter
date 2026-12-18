@@ -2,7 +2,6 @@
 
 > **Project status:** retired. The public website offers a browser-only counter for trip logs and country day totals. Sign-in, sync, and live statistics ended with the original service, and the production database has been deleted. Preserve the original app/API source as project history; do not recreate the database or deploy the API. Publish only `@nomad-counter/web`. The original architecture notes below describe the former app.
 
-
 This file is for AI coding agents working in this repository. Treat it as the fastest source of local context before making changes.
 
 ## Product

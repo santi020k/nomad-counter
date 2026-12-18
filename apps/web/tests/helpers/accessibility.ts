@@ -7,19 +7,12 @@ interface AllowedViolation {
   targetIncludes?: string
 }
 
-const matchesAllowedNode = (
-  node: { html: string, target: readonly unknown[] },
-  allowedViolation: AllowedViolation
-) => {
-  const matchesHtml = allowedViolation.htmlIncludes ?
-    node.html.includes(allowedViolation.htmlIncludes) :
-    true
+const matchesAllowedNode = (node: { html: string; target: readonly unknown[] }, allowedViolation: AllowedViolation) => {
+  const matchesHtml = allowedViolation.htmlIncludes ? node.html.includes(allowedViolation.htmlIncludes) : true
 
   const { targetIncludes } = allowedViolation
 
-  const matchesTarget = targetIncludes ?
-    node.target.some(target => String(target).includes(targetIncludes)) :
-    true
+  const matchesTarget = targetIncludes ? node.target.some(target => String(target).includes(targetIncludes)) : true
 
   return matchesHtml && matchesTarget
 }
@@ -37,13 +30,17 @@ export const expectNoUnexpectedAccessibilityViolations = async (
   configureAxe?: ConfigureAxe
 ) => {
   await page.evaluate(async () => {
-    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
-      resolve()
-    })))
-
-    const finiteAnimations = document.getAnimations().filter(
-      animation => animation.effect?.getTiming().iterations !== Infinity
+    await new Promise<void>(resolve =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          resolve()
+        })
+      )
     )
+
+    const finiteAnimations = document
+      .getAnimations()
+      .filter(animation => animation.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY)
 
     await Promise.all(finiteAnimations.map(animation => animation.finished.catch(() => undefined)))
 
@@ -66,9 +63,10 @@ export const expectNoUnexpectedAccessibilityViolations = async (
 
   const unexpectedViolations = accessibilityScanResults.violations.flatMap(violation => {
     const unexpectedNodes = violation.nodes.filter(
-      node => !allowedViolations.some(
-        allowedViolation => violation.id === allowedViolation.id && matchesAllowedNode(node, allowedViolation)
-      )
+      node =>
+        !allowedViolations.some(
+          allowedViolation => violation.id === allowedViolation.id && matchesAllowedNode(node, allowedViolation)
+        )
     )
 
     if (unexpectedNodes.length === 0) {

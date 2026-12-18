@@ -1,11 +1,10 @@
 import { ConfirmDialog } from './ConfirmDialog'
+import styles from './CounterWorkspace.module.css'
 import { HomeCountryPanel } from './HomeCountryPanel'
 import { SummaryPanel } from './SummaryPanel'
 import { TripFormPanel } from './TripFormPanel'
 import { TripLogPanel } from './TripLogPanel'
 import { useCounterWorkspace } from './useCounterWorkspace'
-
-import styles from './CounterWorkspace.module.css'
 
 export default function CounterWorkspace() {
   const {
@@ -58,7 +57,11 @@ export default function CounterWorkspace() {
           onImportCsv={handleImportCsv}
           messages={messages}
         />
-        {tripFormStatus ? <p className={styles.importStatus} role="status">{tripFormStatus}</p> : null}
+        {tripFormStatus ? (
+          <p className={styles.importStatus} role="status">
+            {tripFormStatus}
+          </p>
+        ) : null}
       </div>
       <div className={styles.thresholds}>
         <HomeCountryPanel

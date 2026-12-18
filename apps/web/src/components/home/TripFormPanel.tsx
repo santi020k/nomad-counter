@@ -2,13 +2,11 @@ import { Button } from '@santi020k/lumen-react/components/button'
 import { Card } from '@santi020k/lumen-react/components/card'
 
 import { type SyntheticEvent, useState } from 'react'
-
-import { CountryCombobox } from './CountryCombobox'
-
-import { iconSvg } from '../../lib/icons'
 import type { Messages } from '../../lib/app/i18n'
 import type { Trip } from '../../lib/app/types'
+import { iconSvg } from '../../lib/icons'
 import { validateTripForm } from '../../lib/tripForm'
+import { CountryCombobox } from './CountryCombobox'
 
 import styles from './TripFormPanel.module.css'
 
@@ -117,10 +115,7 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
   return (
     <Card as="form" id="trip-form" className={`panel form-panel ${styles.panel}`} onSubmit={handleSubmit} noValidate>
       <div className={`${styles.heading}`}>
-        <span
-          className={`${styles.headingIcon}`}
-          dangerouslySetInnerHTML={{ __html: iconSvg('route') }}
-        />
+        <span className={`${styles.headingIcon}`} dangerouslySetInnerHTML={{ __html: iconSvg('route') }} />
         <div>
           <h2 className={styles.headingTitle}>{isEditing ? messages.editTrip : messages.addTrip}</h2>
         </div>
@@ -200,7 +195,9 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
 
       <div className="field">
         <label htmlFor="trip-note">{messages.note}</label>
-        <small id="trip-note-help" className="field-hint">{messages.noteHelp}</small>
+        <small id="trip-note-help" className="field-hint">
+          {messages.noteHelp}
+        </small>
         <textarea
           id="trip-note"
           className="ui-input"
@@ -216,13 +213,16 @@ export function TripFormPanel({ editingTrip, messages, onAddTrip, onCancelEdit, 
       </div>
 
       <div className={styles.footer}>
-        {status ?
-          (
-            <p id="trip-form-status" className={`form-status ${styles.status}`} role="status" data-tone={statusTone === 'error' ? 'error' : undefined}>
-              {status}
-            </p>
-          ) :
-          null}
+        {status ? (
+          <p
+            id="trip-form-status"
+            className={`form-status ${styles.status}`}
+            role="status"
+            data-tone={statusTone === 'error' ? 'error' : undefined}
+          >
+            {status}
+          </p>
+        ) : null}
         {isEditing && (
           <Button
             variant="outline"

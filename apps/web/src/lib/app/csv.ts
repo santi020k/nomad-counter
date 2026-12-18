@@ -1,7 +1,7 @@
+import { getSnapshot, setState } from '../store'
 import { validateTripForm } from '../tripForm'
 import { summarizeLocal } from './dateMath'
 import { saveLocalState } from './localStore'
-import { getSnapshot, setState } from '../store'
 import type { Trip } from './types'
 
 export const exportCsv = (): void => {

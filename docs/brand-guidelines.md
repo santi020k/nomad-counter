@@ -40,20 +40,20 @@ Avoid:
 
 Primary palette:
 
-| Token | Hex | Use |
-|---|---:|---|
-| Primary violet | `#471AA0` | Logo, primary buttons, key labels |
-| Deep violet | `#4C1D95` | Dark accents, high-emphasis UI |
-| Supporting purple | `#804BC4` | Gradients, secondary accents |
-| Lavender | `#B579E6` | Soft surfaces and highlights |
-| Background | `#F8FAFC` | Light app background |
-| Surface | `#FFFFFF` | Cards and panels |
-| Text | `#1F2937` | Primary copy |
-| Muted text | `#6B7280` | Supporting copy |
-| Border | `#E5E7EB` | Dividers and panel outlines |
-| Warning | `#EAB308` | Near-threshold states |
-| Success | `#14B8A6` | Healthy/safe states |
-| Danger | `#DC2626` | Exceeded-threshold states |
+| Token             |       Hex | Use                               |
+| ----------------- | --------: | --------------------------------- |
+| Primary violet    | `#471AA0` | Logo, primary buttons, key labels |
+| Deep violet       | `#4C1D95` | Dark accents, high-emphasis UI    |
+| Supporting purple | `#804BC4` | Gradients, secondary accents      |
+| Lavender          | `#B579E6` | Soft surfaces and highlights      |
+| Background        | `#F8FAFC` | Light app background              |
+| Surface           | `#FFFFFF` | Cards and panels                  |
+| Text              | `#1F2937` | Primary copy                      |
+| Muted text        | `#6B7280` | Supporting copy                   |
+| Border            | `#E5E7EB` | Dividers and panel outlines       |
+| Warning           | `#EAB308` | Near-threshold states             |
+| Success           | `#14B8A6` | Healthy/safe states               |
+| Danger            | `#DC2626` | Exceeded-threshold states         |
 
 Guidance:
 

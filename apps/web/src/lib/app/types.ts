@@ -37,6 +37,6 @@ export interface State {
 }
 
 export type PendingConfirmAction =
-  | { kind: 'summary-country', countryCode: string } |
-  { kind: 'trip', tripId: string } |
-  { kind: 'tracked-country', countryId: string }
+  | { kind: 'summary-country'; countryCode: string }
+  | { kind: 'trip'; tripId: string }
+  | { kind: 'tracked-country'; countryId: string }

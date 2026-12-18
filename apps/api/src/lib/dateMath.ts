@@ -73,7 +73,11 @@ const overlapDays = (trip: Trip, window: SummaryWindow, today = isoToday()) => {
   return countInclusiveDays(start, end)
 }
 
-export const summarizeTrips = (trips: Trip[], trackedCountries: HomeCountry[], window: SummaryWindow): CountrySummary[] => {
+export const summarizeTrips = (
+  trips: Trip[],
+  trackedCountries: HomeCountry[],
+  window: SummaryWindow
+): CountrySummary[] => {
   const thresholds = new Map(trackedCountries.map(country => [country.countryCode, country]))
   const countryNames = new Map<string, string>()
   const counts = new Map<string, number>()
@@ -94,7 +98,8 @@ export const summarizeTrips = (trips: Trip[], trackedCountries: HomeCountry[], w
       const thresholdDays = config?.thresholdDays ?? 183
       const warningDays = config?.warningDays ?? 14
       const daysRemaining = thresholdDays - daysPresent
-      const exposureLevel: CountrySummary['exposureLevel'] = daysRemaining <= 0 ? 'exceeded' : daysRemaining <= warningDays ? 'warning' : 'ok'
+      const exposureLevel: CountrySummary['exposureLevel'] =
+        daysRemaining <= 0 ? 'exceeded' : daysRemaining <= warningDays ? 'warning' : 'ok'
 
       return {
         countryCode,

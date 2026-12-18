@@ -1,58 +1,23 @@
 {
   "version": 1,
   "findings": {
-    ".github/dependabot.yml": {
-      "pawl/format": 1
-    },
-    ".github/workflows/codeql.yml": {
-      "pawl/format": 1
-    },
-    "AGENTS.md": {
-      "pawl/format": 1
-    },
     "apps/api/src/index.ts": {
-      "no-console": 1,
-      "pawl/format": 1
+      "no-console": 1
     },
     "apps/api/src/lib/dateMath.ts": {
-      "no-nested-ternary": 1,
-      "pawl/format": 1
-    },
-    "apps/api/src/lib/db.ts": {
-      "pawl/organize-imports": 1
+      "no-nested-ternary": 1
     },
     "apps/api/src/lib/email.ts": {
       "no-console": 1
     },
-    "apps/api/src/lib/http.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
     "apps/api/src/routes/auth.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1,
       "unicorn/catch-error-name": 1
     },
     "apps/api/src/routes/countries.ts": {
-      "@typescript-eslint/await-thenable": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/api/src/routes/publicStats.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/api/src/routes/summary.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
+      "@typescript-eslint/await-thenable": 1
     },
     "apps/api/src/routes/trips.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1,
       "pawl/zod": 2
-    },
-    "apps/web/astro.config.ts": {
-      "pawl/organize-imports": 1
     },
     "apps/web/playwright.config.ts": {
       "turbo/no-undeclared-env-vars": 1
@@ -60,68 +25,37 @@
     "apps/web/public/safari-pinned-tab.svg": {
       "biome:a11y/noSvgWithoutTitle": 1
     },
-    "apps/web/scripts/generate-assets.mjs": {
-      "pawl/format": 1
-    },
-    "apps/web/scripts/generate-banners.mjs": {
-      "pawl/format": 1
-    },
-    "apps/web/scripts/generate-wallpapers.mjs": {
-      "pawl/format": 1
-    },
     "apps/web/src/components/home/ConfirmDialog.tsx": {
-      "import/no-unresolved": 1,
-      "pawl/format": 1
-    },
-    "apps/web/src/components/home/CounterWorkspace.module.css": {
-      "pawl/format": 1
+      "import/no-unresolved": 1
     },
     "apps/web/src/components/home/CounterWorkspace.tsx": {
-      "import/no-unresolved": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
+      "import/no-unresolved": 1
     },
     "apps/web/src/components/home/CountryCombobox.module.css": {
-      "biome:style/noDescendingSpecificity": 1,
-      "pawl/format": 1
+      "biome:style/noDescendingSpecificity": 1
     },
     "apps/web/src/components/home/CountryCombobox.tsx": {
       "@typescript-eslint/no-non-null-assertion": 1,
       "biome:complexity/useMathMinMax": 1,
-      "import/no-unresolved": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
+      "import/no-unresolved": 1
     },
     "apps/web/src/components/home/HomeCountryPanel.tsx": {
       "import/no-unresolved": 2,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1,
       "react/no-danger": 2,
       "unicorn/catch-error-name": 1
-    },
-    "apps/web/src/components/home/LocaleToggle.module.css": {
-      "pawl/format": 1
     },
     "apps/web/src/components/home/LocaleToggle.tsx": {
       "import/no-unresolved": 1,
       "jsx-a11y/prefer-tag-over-role": 1
     },
     "apps/web/src/components/home/MainNav.astro": {
-      "import/no-unresolved": 2,
-      "pawl/organize-imports": 1
+      "import/no-unresolved": 2
     },
     "apps/web/src/components/home/SummaryPanel.tsx": {
-      "import/no-unresolved": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/web/src/components/home/TripFormPanel.module.css": {
-      "pawl/format": 1
+      "import/no-unresolved": 1
     },
     "apps/web/src/components/home/TripFormPanel.tsx": {
       "import/no-unresolved": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1,
       "react/no-danger": 1,
       "unicorn/catch-error-name": 1
     },
@@ -132,8 +66,6 @@
       "import/no-unresolved": 2,
       "jsx-a11y/prefer-tag-over-role": 2,
       "jsx-a11y/role-supports-aria-props": 2,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1,
       "react/no-danger": 3
     },
     "apps/web/src/components/home/useCounterWorkspace.ts": {
@@ -147,39 +79,11 @@
     "apps/web/src/layouts/LegalPage.astro": {
       "import/no-unresolved": 3
     },
-    "apps/web/src/lib/app/csv.ts": {
-      "pawl/organize-imports": 1
-    },
     "apps/web/src/lib/app/dateMath.ts": {
-      "no-nested-ternary": 1,
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
-    },
-    "apps/web/src/lib/app/i18n.ts": {
-      "pawl/format": 1
-    },
-    "apps/web/src/lib/app/localStore.ts": {
-      "pawl/format": 1
-    },
-    "apps/web/src/lib/app/types.ts": {
-      "pawl/format": 1
-    },
-    "apps/web/src/lib/icons.ts": {
-      "pawl/format": 1
-    },
-    "apps/web/src/lib/store.ts": {
-      "pawl/format": 1
-    },
-    "apps/web/src/lib/tripForm.test.ts": {
-      "pawl/format": 1
-    },
-    "apps/web/src/lib/tripForm.ts": {
-      "pawl/format": 1,
-      "pawl/organize-imports": 1
+      "no-nested-ternary": 1
     },
     "apps/web/src/pages/index.astro": {
-      "import/no-unresolved": 8,
-      "pawl/format": 1
+      "import/no-unresolved": 8
     },
     "apps/web/src/pages/privacy.astro": {
       "import/no-unresolved": 1
@@ -190,38 +94,8 @@
     "apps/web/src/pages/terms.astro": {
       "import/no-unresolved": 1
     },
-    "apps/web/src/styles/global.css": {
-      "pawl/format": 1
-    },
-    "apps/web/tests/accessibility.spec.ts": {
-      "pawl/organize-imports": 1
-    },
     "apps/web/tests/archive.spec.ts": {
-      "no-await-in-loop": 1,
-      "pawl/format": 1
-    },
-    "apps/web/tests/helpers/accessibility.ts": {
-      "pawl/format": 1,
-      "unicorn/prefer-number-properties": 1
-    },
-    "apps/web/tests/home.spec.ts": {
-      "pawl/format": 1
-    },
-    "apps/web/tests/seo.spec.ts": {
-      "pawl/format": 1
-    },
-    "apps/web/tests/trip-form.spec.ts": {
-      "pawl/format": 1,
-      "vitest/consistent-test-it": 7
-    },
-    "docs/brand-guidelines.md": {
-      "pawl/format": 1
-    },
-    "packages/db/src/schema.ts": {
-      "pawl/format": 1
-    },
-    "README.md": {
-      "pawl/format": 1
+      "no-await-in-loop": 1
     }
   },
   "suppressions": {},

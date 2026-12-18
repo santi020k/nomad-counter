@@ -4,15 +4,15 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - '**/*.astro'
-      - '**/*.js'
-      - '**/*.mjs'
-      - '**/*.ts'
-      - '**/*.tsx'
-      - 'pnpm-lock.yaml'
-      - '.github/workflows/codeql.yml'
+      - "**/*.astro"
+      - "**/*.js"
+      - "**/*.mjs"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/codeql.yml"
   schedule:
-    - cron: '17 9 1 * *'
+    - cron: "17 9 1 * *"
   workflow_dispatch:
 
 concurrency:

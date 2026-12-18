@@ -1,9 +1,8 @@
 import { Button } from '@santi020k/lumen-react/components/button'
 import { Card } from '@santi020k/lumen-react/components/card'
-
-import { countryCodeToFlagEmoji } from '../../lib/tripForm'
 import type { Messages } from '../../lib/app/i18n'
 import type { CountrySummary } from '../../lib/app/types'
+import { countryCodeToFlagEmoji } from '../../lib/tripForm'
 import styles from './SummaryPanel.module.css'
 
 interface CountryCardProps {
@@ -13,32 +12,30 @@ interface CountryCardProps {
 }
 
 function CountryCard({ country, messages, onRemove }: CountryCardProps) {
-  const status = country.daysRemaining <= 0 ?
-    messages.daysOverThreshold(Math.abs(country.daysRemaining)) :
-    messages.daysRemaining(country.daysRemaining)
+  const status =
+    country.daysRemaining <= 0
+      ? messages.daysOverThreshold(Math.abs(country.daysRemaining))
+      : messages.daysRemaining(country.daysRemaining)
 
   return (
     <li className={styles.country} data-level={country.exposureLevel}>
       <div className={styles.countryHeading}>
         <h3>
-<span aria-hidden="true">{countryCodeToFlagEmoji(country.countryCode)}</span>
-{' '}
-{country.countryName}
+          <span aria-hidden="true">{countryCodeToFlagEmoji(country.countryCode)}</span> {country.countryName}
         </h3>
         <Button
           variant="ghost"
           size="sm"
           aria-label={`${messages.remove} ${country.countryName}`}
-          onClick={() => { onRemove(country.countryCode) }}
+          onClick={() => {
+            onRemove(country.countryCode)
+          }}
         >
           {messages.remove}
         </Button>
       </div>
       <div className={styles.count} aria-hidden="true">
-        <strong>{country.daysPresent}</strong>
-{' '}
-/
-{messages.daysCount(country.thresholdDays)}
+        <strong>{country.daysPresent}</strong> /{messages.daysCount(country.thresholdDays)}
       </div>
       <progress
         className={styles.progress}
@@ -75,7 +72,9 @@ export function SummaryPanel({ summary, windowLabel, windowMode, messages, onWin
           <select
             id="window-mode"
             value={windowMode}
-            onChange={e => { onWindowChange(e.target.value) }}
+            onChange={e => {
+              onWindowChange(e.target.value)
+            }}
           >
             <option value="calendar-year">{messages.calendarYear}</option>
             <option value="rolling-365">{messages.rolling365}</option>

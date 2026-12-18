@@ -8,7 +8,8 @@ const bannersDir = path.join(root, 'assets/brand/banners')
 const WIDTH = 1584
 const HEIGHT = 396
 
-const renderBanner1 = () => Buffer.from(`
+const renderBanner1 = () =>
+  Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   <defs>
     <pattern id="grid1" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -35,7 +36,8 @@ const renderBanner1 = () => Buffer.from(`
 </svg>
 `)
 
-const renderBanner2 = () => Buffer.from(`
+const renderBanner2 = () =>
+  Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   <defs>
     <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -59,7 +61,8 @@ const renderBanner2 = () => Buffer.from(`
 </svg>
 `)
 
-const renderBanner3 = () => Buffer.from(`
+const renderBanner3 = () =>
+  Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   <defs>
     <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -89,7 +92,8 @@ const renderBanner3 = () => Buffer.from(`
 </svg>
 `)
 
-const renderBanner4 = () => Buffer.from(`
+const renderBanner4 = () =>
+  Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   <rect width="${WIDTH}" height="${HEIGHT}" fill="#1F2937" />
   
@@ -112,7 +116,8 @@ const renderBanner4 = () => Buffer.from(`
 </svg>
 `)
 
-const renderBanner5 = () => Buffer.from(`
+const renderBanner5 = () =>
+  Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   <rect width="${WIDTH}" height="${HEIGHT}" fill="#F8FAFC" />
   

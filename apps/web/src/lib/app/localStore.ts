@@ -8,7 +8,7 @@ const readLocal = <T>(key: string, fallback: T): T => {
   try {
     const raw = localStorage.getItem(key)
     const value: unknown = raw ? JSON.parse(raw) : null
-    return Array.isArray(value) ? value as T : fallback
+    return Array.isArray(value) ? (value as T) : fallback
   } catch {
     return fallback
   }
@@ -22,7 +22,7 @@ interface LocalState {
 export const readLocalState = (): LocalState => {
   try {
     const saved = localStorage.getItem(stateKey)
-    const state = saved ? JSON.parse(saved) as Partial<LocalState> : null
+    const state = saved ? (JSON.parse(saved) as Partial<LocalState>) : null
 
     if (Array.isArray(state?.trips) && Array.isArray(state.countries)) {
       return { trips: state.trips, countries: state.countries }

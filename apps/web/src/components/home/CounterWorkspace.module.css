@@ -12,14 +12,18 @@
   min-width: 0;
 }
 
-.tripForm { grid-area: form; }
+.tripForm {
+  grid-area: form;
+}
 .dashboard {
   grid-area: dashboard;
   display: grid;
   align-content: start;
   gap: inherit;
 }
-.thresholds { grid-area: thresholds; }
+.thresholds {
+  grid-area: thresholds;
+}
 
 .importStatus {
   margin: 0.625rem 0 0;

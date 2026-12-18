@@ -1,8 +1,6 @@
 import { endOfYear, format, parseISO, startOfYear, subDays } from 'date-fns'
-
-import type { CountrySummary, ExposureLevel, HomeCountry, Trip } from './types'
-
 import { formatIsoDisplayDate, inclusiveCalendarDays, todayIsoDate } from '../isoDate'
+import type { CountrySummary, ExposureLevel, HomeCountry, Trip } from './types'
 
 const currentWindow = (mode = 'calendar-year') => {
   const today = todayIsoDate()
@@ -17,7 +15,7 @@ const currentWindow = (mode = 'calendar-year') => {
   }
 }
 
-const todayIsoDateFromDate = (date: Date | string) => typeof date === 'string' ? date : format(date, 'yyyy-MM-dd')
+const todayIsoDateFromDate = (date: Date | string) => (typeof date === 'string' ? date : format(date, 'yyyy-MM-dd'))
 
 export const todayIso = todayIsoDate
 
@@ -33,14 +31,18 @@ const clippedRange = (trip: Trip, startDate: string, endDate: string) => {
   return start <= end ? { start, end } : undefined
 }
 
-export const summarizeLocal = (trips: Trip[], countries: HomeCountry[], windowMode?: string): {
+export const summarizeLocal = (
+  trips: Trip[],
+  countries: HomeCountry[],
+  windowMode?: string
+): {
   summary: CountrySummary[]
   windowLabel: string
 } => {
   const window = currentWindow(windowMode)
   const thresholds = new Map(countries.map(country => [country.countryCode, country]))
   const countryNames = new Map<string, string>()
-  const ranges = new Map<string, { start: string, end: string }[]>()
+  const ranges = new Map<string, { start: string; end: string }[]>()
 
   for (const trip of trips) {
     countryNames.set(trip.countryCode, trip.countryName)
@@ -54,7 +56,6 @@ export const summarizeLocal = (trips: Trip[], countries: HomeCountry[], windowMo
 
   for (const country of countries) {
     countryNames.set(country.countryCode, country.countryName)
-
   }
 
   const summary = [...countryNames.entries()]
@@ -73,7 +74,8 @@ export const summarizeLocal = (trips: Trip[], countries: HomeCountry[], windowMo
       const thresholdDays = config?.thresholdDays ?? 183
       const warningDays = config?.warningDays ?? 14
       const daysRemaining = thresholdDays - daysPresent
-      const exposureLevel: ExposureLevel = daysRemaining <= 0 ? 'exceeded' : daysRemaining <= warningDays ? 'warning' : 'ok'
+      const exposureLevel: ExposureLevel =
+        daysRemaining <= 0 ? 'exceeded' : daysRemaining <= warningDays ? 'warning' : 'ok'
 
       return {
         countryCode,

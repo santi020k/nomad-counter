@@ -1,11 +1,8 @@
-import { isValidIsoDate, todayIsoDate } from './isoDate'
 import type { Messages } from './app/i18n'
+import { isValidIsoDate, todayIsoDate } from './isoDate'
 
-export const escapeHtml = (s: string): string => s
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;')
+export const escapeHtml = (s: string): string =>
+  s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 
 /** Regional-indicator pair for ISO 3166-1 alpha-2 (e.g. AR → 🇦🇷). */
 export const countryCodeToFlagEmoji = (code: string): string => {
@@ -26,7 +23,7 @@ export const countryCodeToFlagEmoji = (code: string): string => {
     return ''
   }
 
-  const base = 0x1F1E6 - 65
+  const base = 0x1f1e6 - 65
 
   return String.fromCodePoint(base + a, base + b)
 }
@@ -38,10 +35,12 @@ interface TripFormInput {
   openEnded: boolean
 }
 
-type TripFormResult = { ok: true, exitDate: string | null, hint?: string } | {
-  ok: false
-  error: string
-}
+type TripFormResult =
+  | { ok: true; exitDate: string | null; hint?: string }
+  | {
+      ok: false
+      error: string
+    }
 
 /**
  * Client-side rules aligned with API `tripSchema` in apps/api/src/routes/trips.ts
@@ -70,7 +69,10 @@ export const validateTripForm = (input: TripFormInput): TripFormResult => {
   }
 
   if (!exitRaw) {
-    return { ok: false, error: messages?.exitDateRequired ?? 'Exit date is required unless "Currently there" is checked.' }
+    return {
+      ok: false,
+      error: messages?.exitDateRequired ?? 'Exit date is required unless "Currently there" is checked.'
+    }
   }
 
   if (!isValidIsoDate(exitRaw)) {

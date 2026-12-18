@@ -74,11 +74,11 @@ pnpm spellcheck
 
 ## What the archive preserves
 
-| Path | Purpose |
-| --- | --- |
-| [`apps/web`](apps/web) | Static Astro site with a React and [Lumen UI](https://lumen.santi020k.com/) counter. |
-| [`apps/api`](apps/api) | Original Hono service for sign-in and account sync. |
-| [`packages/db`](packages/db) | Original Drizzle schema and Cloudflare D1 migrations. |
+| Path                         | Purpose                                                                              |
+| ---------------------------- | ------------------------------------------------------------------------------------ |
+| [`apps/web`](apps/web)       | Static Astro site with a React and [Lumen UI](https://lumen.santi020k.com/) counter. |
+| [`apps/api`](apps/api)       | Original Hono service for sign-in and account sync.                                  |
+| [`packages/db`](packages/db) | Original Drizzle schema and Cloudflare D1 migrations.                                |
 
 Account sign-in, sync, and live statistics ended when the service retired.
 The [original interface](apps/web/public/project-interface.png) documents the

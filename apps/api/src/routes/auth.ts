@@ -1,17 +1,23 @@
+import { zValidator } from '@hono/zod-validator'
+import { loginCodes, sessions, users } from '@nomad-counter/db'
 import { and, eq } from 'drizzle-orm'
 import { Hono } from 'hono'
 import { getCookie } from 'hono/cookie'
 import { z } from 'zod'
-
 import { createDb } from '../lib/db.js'
 import { EmailDeliveryError, sendLoginCode } from '../lib/email.js'
-import { clearSessionCookie, getSessionCookieName, hashSecret, makeId, now, requireUser, setSessionCookie } from '../lib/http.js'
+import {
+  clearSessionCookie,
+  getSessionCookieName,
+  hashSecret,
+  makeId,
+  now,
+  requireUser,
+  setSessionCookie
+} from '../lib/http.js'
 import type { Bindings, Variables } from '../types.js'
 
-import { zValidator } from '@hono/zod-validator'
-import { loginCodes, sessions, users } from '@nomad-counter/db'
-
-export const auth = new Hono<{ Bindings: Bindings, Variables: Variables }>()
+export const auth = new Hono<{ Bindings: Bindings; Variables: Variables }>()
 
 const emailSchema = z.object({
   email: z.email().transform(value => value.toLowerCase().trim())
@@ -70,7 +76,10 @@ auth.post('/request-code', zValidator('json', emailSchema), async c => {
     status = await sendLoginCode({ code, email, env: c.env })
   } catch (err) {
     if (err instanceof EmailDeliveryError) {
-      return c.json({ error: 'We could not send the email code right now. Check the email service configuration and try again.' }, 502)
+      return c.json(
+        { error: 'We could not send the email code right now. Check the email service configuration and try again.' },
+        502
+      )
     }
 
     throw err
@@ -84,8 +93,7 @@ auth.post('/request-code', zValidator('json', emailSchema), async c => {
     createdAt: timestamp
   })
 
-  const devExpose =
-    c.env.NOMAD_DEV_EXPOSE_LOGIN_CODE === 'true'
+  const devExpose = c.env.NOMAD_DEV_EXPOSE_LOGIN_CODE === 'true'
 
   return c.json({
     ok: true,
@@ -129,10 +137,7 @@ auth.post('/login', zValidator('json', legacyLoginSchema), async c => {
 
   const body = c.req.valid('json')
 
-  const [givenHash, expectedHash] = await Promise.all([
-    hashSecret(body.accessCode),
-    hashSecret(configuredSecret)
-  ])
+  const [givenHash, expectedHash] = await Promise.all([hashSecret(body.accessCode), hashSecret(configuredSecret)])
 
   if (givenHash !== expectedHash) {
     return c.json({ error: 'Invalid access code.' }, 401)
@@ -146,12 +151,14 @@ auth.post('/login', zValidator('json', legacyLoginSchema), async c => {
   return c.json({ user: { id: user.id, email: user.email } })
 })
 
-auth.get('/me', requireUser, c => c.json({
-  user: {
-    id: c.get('userId'),
-    email: c.get('userEmail')
-  }
-}))
+auth.get('/me', requireUser, c =>
+  c.json({
+    user: {
+      id: c.get('userId'),
+      email: c.get('userEmail')
+    }
+  })
+)
 
 auth.post('/logout', async c => {
   const sessionId = getCookie(c, getSessionCookieName(c))

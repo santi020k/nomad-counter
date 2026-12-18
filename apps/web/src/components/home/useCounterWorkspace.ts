@@ -26,7 +26,12 @@ type CountryInput = Omit<HomeCountry, 'id'>
 
 const closedConfirm: ConfirmState = { open: false, title: '', description: '', action: null }
 
-function refreshLocalSummary(state: State, trips = state.trips, countries = state.countries, windowMode = state.windowMode) {
+function refreshLocalSummary(
+  state: State,
+  trips = state.trips,
+  countries = state.countries,
+  windowMode = state.windowMode
+) {
   const local = summarizeLocal(trips, countries, windowMode)
   setState(prev => ({ ...prev, summary: local.summary, windowLabel: local.windowLabel }))
 }
@@ -61,10 +66,14 @@ function useScrollReveal() {
     )
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        document.querySelectorAll<HTMLElement>('[data-animate], [data-stagger]').forEach(el => { observer.observe(el) })
+        document.querySelectorAll<HTMLElement>('[data-animate], [data-stagger]').forEach(el => {
+          observer.observe(el)
+        })
       })
     })
-    return () => { observer.disconnect() }
+    return () => {
+      observer.disconnect()
+    }
   }, [])
 }
 
@@ -87,7 +96,9 @@ export function useCounterWorkspace() {
       refreshLocalSummary(s)
     }
     window.addEventListener('nomad-counter:locale-change', handler)
-    return () => { window.removeEventListener('nomad-counter:locale-change', handler) }
+    return () => {
+      window.removeEventListener('nomad-counter:locale-change', handler)
+    }
   }, [])
 
   const openConfirm = useCallback((title: string, description: string, action: PendingConfirmAction) => {
@@ -117,22 +128,28 @@ export function useCounterWorkspace() {
     const trip = getSnapshot().trips.find(t => t.id === tripId)
     if (!trip) return
     setEditingTrip(trip)
-    document.querySelector('#trip-form')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' })
+    document.querySelector('#trip-form')?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'start'
+    })
   }, [])
 
   const handleCancelEdit = useCallback(() => {
     setEditingTrip(null)
   }, [])
 
-  const handleUpdateTrip = useCallback((input: TripInput) => {
-    const current = editingTrip
-    if (!current) return
+  const handleUpdateTrip = useCallback(
+    (input: TripInput) => {
+      const current = editingTrip
+      if (!current) return
 
-    const s = getSnapshot()
-    const newTrips = s.trips.map(trip => trip.id === current.id ? { ...trip, ...input } : trip)
-    persistLocalState(newTrips, s.countries, s.windowMode)
-    setEditingTrip(null)
-  }, [editingTrip])
+      const s = getSnapshot()
+      const newTrips = s.trips.map(trip => (trip.id === current.id ? { ...trip, ...input } : trip))
+      persistLocalState(newTrips, s.countries, s.windowMode)
+      setEditingTrip(null)
+    },
+    [editingTrip]
+  )
 
   const handleAddCountry = useCallback((input: CountryInput) => {
     const country: HomeCountry = { id: `local_${crypto.randomUUID()}`, ...input }
@@ -141,40 +158,48 @@ export function useCounterWorkspace() {
     persistLocalState(s.trips, newCountries, s.windowMode)
   }, [])
 
-  const handleRemoveTrip = useCallback((tripId: string) => {
-    const trip = getSnapshot().trips.find(t => t.id === tripId)
-    if (!trip) return
-    const exitLabel = trip.exitDate ?? messages.present
-    openConfirm(
-      messages.removeTrip,
-      messages.removeTripConfirm(trip.entryDate, exitLabel, trip.countryName),
-      { kind: 'trip', tripId }
-    )
-  }, [messages, openConfirm])
+  const handleRemoveTrip = useCallback(
+    (tripId: string) => {
+      const trip = getSnapshot().trips.find(t => t.id === tripId)
+      if (!trip) return
+      const exitLabel = trip.exitDate ?? messages.present
+      openConfirm(messages.removeTrip, messages.removeTripConfirm(trip.entryDate, exitLabel, trip.countryName), {
+        kind: 'trip',
+        tripId
+      })
+    },
+    [messages, openConfirm]
+  )
 
-  const handleRemoveSummaryCountry = useCallback((countryCode: string) => {
-    const s = getSnapshot()
-    const name = s.summary.find(r => r.countryCode === countryCode)?.countryName ?? countryCode
-    const tripCount = s.trips.filter(t => t.countryCode === countryCode).length
-    const hasTracked = s.countries.some(c => c.countryCode === countryCode)
-    const desc = hasTracked && tripCount > 0 ?
-      messages.deleteCountryTrips(name, tripCount) :
-      hasTracked ?
-        messages.stopTrackingSummary(name) :
-        messages.deleteCountryTripsOnly(name, tripCount)
+  const handleRemoveSummaryCountry = useCallback(
+    (countryCode: string) => {
+      const s = getSnapshot()
+      const name = s.summary.find(r => r.countryCode === countryCode)?.countryName ?? countryCode
+      const tripCount = s.trips.filter(t => t.countryCode === countryCode).length
+      const hasTracked = s.countries.some(c => c.countryCode === countryCode)
+      const desc =
+        hasTracked && tripCount > 0
+          ? messages.deleteCountryTrips(name, tripCount)
+          : hasTracked
+            ? messages.stopTrackingSummary(name)
+            : messages.deleteCountryTripsOnly(name, tripCount)
 
-    openConfirm(messages.removeFromDashboard, desc, { kind: 'summary-country', countryCode })
-  }, [messages, openConfirm])
+      openConfirm(messages.removeFromDashboard, desc, { kind: 'summary-country', countryCode })
+    },
+    [messages, openConfirm]
+  )
 
-  const handleRemoveTrackedCountry = useCallback((countryId: string) => {
-    const country = getSnapshot().countries.find(c => c.id === countryId)
-    if (!country) return
-    openConfirm(
-      messages.stopTracking,
-      messages.stopTrackingConfirm(country.countryName),
-      { kind: 'tracked-country', countryId }
-    )
-  }, [messages, openConfirm])
+  const handleRemoveTrackedCountry = useCallback(
+    (countryId: string) => {
+      const country = getSnapshot().countries.find(c => c.id === countryId)
+      if (!country) return
+      openConfirm(messages.stopTracking, messages.stopTrackingConfirm(country.countryName), {
+        kind: 'tracked-country',
+        countryId
+      })
+    },
+    [messages, openConfirm]
+  )
 
   const handleConfirm = useCallback(() => {
     const { action } = confirm
@@ -203,17 +228,22 @@ export function useCounterWorkspace() {
     }
   }, [closeConfirm, confirm, editingTrip, messages])
 
-  const handleExportCsv = useCallback(() => { exportCsv() }, [])
+  const handleExportCsv = useCallback(() => {
+    exportCsv()
+  }, [])
 
-  const handleImportCsv = useCallback(async (file: File) => {
-    try {
-      const result = await importCsv(file)
-      const [tone, ...parts] = result.split(':')
-      setTripFormStatus(`${tone === 'error' ? messages.warningPrefix : ''}${parts.join(':')}`)
-    } catch {
-      setTripFormStatus(messages.somethingWentWrong)
-    }
-  }, [messages])
+  const handleImportCsv = useCallback(
+    async (file: File) => {
+      try {
+        const result = await importCsv(file)
+        const [tone, ...parts] = result.split(':')
+        setTripFormStatus(`${tone === 'error' ? messages.warningPrefix : ''}${parts.join(':')}`)
+      } catch {
+        setTripFormStatus(messages.somethingWentWrong)
+      }
+    },
+    [messages]
+  )
 
   return {
     confirm,

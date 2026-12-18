@@ -1,10 +1,9 @@
-import { defineConfig } from 'astro/config'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-
 import react from '@astrojs/react'
 import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'astro/config'
 
 const monorepoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const site = 'https://nomad.santi020k.com'
