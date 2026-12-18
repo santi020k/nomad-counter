@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
+# tilde: ignore actionlint knip
+# quality.yml — one code-quality workflow for this repository
+version: 1
+output: pretty
+baseline: .quality-baseline.json
+tools:
+  actionlint:
+    enabled: true
+    required: true
+  astro-check:
+    enabled: true
+    required: true
+  eslint:
+    enabled: false
+  knip:
+    enabled: true
+    required: true
+  prettier:
+    enabled: false
+  santi-og:
+    enabled: true
+    required: true
+  tilde:
+    enabled: true
+    required: true
+tasks:
+  pawl:
+    name: Shared JavaScript and documentation policy
+    command: pnpm
+    args: [--silent, exec, pawl, check, --ci, --format, json]
+    required: true
+    parser: pawl-json
+  astro-doctor:
+    name: Astro Doctor
+    command: pnpm
+    args: [--silent, exec, astro-doctor, --require-files, --format, github, --no-telemetry, --fail-on, warning]
+    working_directory: apps/web
+    required: true
+    extensions: [astro]
+    config_files:
+      - package.json
+      - astro.config.ts
+      - pnpm-lock.yaml
+    parser: github-annotations
+  # astro-check covers apps/web; this covers the archived API and its database schema.
+  typecheck:
+    name: TypeScript (API and database)
+    command: pnpm
+    args: [exec, turbo, run, check, --filter=@nomad-counter/api, --filter=@nomad-counter/db]
+    required: true
+    inputs: [apps/api, packages/db, tsconfig.base.json]
+    parser: generic
+  unit-tests:
+    name: Unit tests
+    command: pnpm
+    args: [--filter, "@nomad-counter/web", run, test:unit]
+    required: true
+    inputs: [apps/web/src, apps/web/vitest.config.ts]
+    parser: generic
+  build:
+    name: Build the site
+    command: pnpm
+    args: [exec, turbo, run, build, --filter=@nomad-counter/web]
+    required: true
+    inputs: [apps/web, assets/brand, tsconfig.base.json]
+    parser: generic
+  og-audit:
+    name: Social image and metadata audit
+    command: pnpm
+    args: [--silent, exec, santi-og, audit, --json]
+    working_directory: apps/web
+    required: true
+    depends_on: [build]
+    inputs: [apps/web, assets/brand, tsconfig.base.json]
+    parser: santi-og-json
+  e2e:
+    name: Browser tests
+    command: pnpm
+    args: [--filter, "@nomad-counter/web", run, test:e2e]
+    required: true
+    inputs: [apps/web, assets/brand, tsconfig.base.json]
+    parser: generic
+hooks:
+  pre-commit:
+    steps:
+      - name: Check changed files with Pawl
+        command: pnpm
+        args: [--silent, exec, pawl, check, --changed, --ci, --format, json]
+        parser: pawl-json
+      - name: Check spelling
+        command: pnpm
+        args: [--silent, exec, tilde, check, --cache, --format, json]
+        parser: tilde-json
+  commit-msg:
+    steps:
+      # Reads .commitlintrc.json, the rules Commitprompt also follows, without starting Node.js.
+      - name: Validate commit message
+        command: quality
+        args: [commit, check]
+        pass_hook_args: true
+  pre-push:
+    steps:
+      - name: Check what this branch changed
+        command: quality
+        args: [check, --changed, origin/main]

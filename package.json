@@ -9,6 +9,7 @@
     "accesslint": "pnpm --filter @nomad-counter/web test tests/accessibility.spec.ts",
     "build": "turbo run build",
     "check": "turbo run check",
+    "check:stack": "quality stack check",
     "commit": "commitprompt",
     "deploy": "pnpm run deploy:web",
     "deploy:api": "pnpm --filter @nomad-counter/api run deploy",
@@ -17,21 +18,13 @@
     "knip": "knip",
     "lighthouse": "pnpm --filter @nomad-counter/web run lighthouse && pnpm --filter @nomad-counter/web run lighthouse:mobile",
     "lint": "pawl check",
+    "lint:commits": "quality commit check --since origin/main",
     "lint:fix": "pawl fix",
-    "pre-commit": "lint-staged --quiet",
-    "pre-push": "pnpm run spellcheck && pnpm run lint && pnpm run knip && pnpm run accesslint && pnpm turbo run check",
-    "prepare": "husky",
+    "pre-push": "quality check --changed origin/main",
+    "prepare": "quality hooks install",
     "spellcheck": "tilde install && tilde check --cache",
     "test": "turbo run test",
-    "verify": "pnpm audit --audit-level high && pnpm run spellcheck && pnpm run build && pnpm run lint && pnpm run check && pnpm run knip && pnpm run test"
-  },
-  "lint-staged": {
-    "*.{js,mjs,cjs,ts,tsx,astro,css,json,jsonc,md}": [
-      "pawl fix"
-    ],
-    "*": [
-      "tilde check"
-    ]
+    "verify": "pnpm audit --audit-level high && quality check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
@@ -39,10 +32,9 @@
     "@santi020k/commitprompt": "2.0.0",
     "@santi020k/pawl": "1.0.0",
     "@santi020k/pawl-policy": "1.0.0",
+    "@santi020k/quality": "4.1.0",
     "@santi020k/tilde": "1.1.0",
-    "husky": "^9.1.7",
     "knip": "^6.55.0",
-    "lint-staged": "^16.4.0",
     "turbo": "^2.11.14",
     "typescript": "^6.0.3"
   },
