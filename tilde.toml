@@ -1,0 +1,59 @@
+# Spelling policy for Tilde, imported from the former CSpell configuration.
+# Accept a project word with `pnpm exec tilde ignore <word>`, or `tilde: ignore <word>` in one file.
+languages = ["en"]
+require-accents = false
+min-word-length = 4
+words = [
+    "accesslint",
+    "Astro",
+    "autorun",
+    "Cloudflare",
+    "Dedupe",
+    "Drizzle",
+    "fenix",
+    "Hono",
+    "iCal",
+    "lhci",
+    "libSQL",
+    "lighthouserc",
+    "llms",
+    "passwordless",
+    "Santi",
+    "Santiago",
+    "SRT",
+    "Supabase",
+    "Turso",
+    "webmanifest",
+    "wordmark",
+    "workerd",
+    "Wrangler",
+    "Lede",
+    "FOUC",
+    "Rica",
+    "Glassmorphic",
+    "gridm",
+]
+
+[files]
+exclude = [
+    "node_modules",
+    "dist",
+    ".astro",
+    ".turbo",
+    ".wrangler",
+    "pnpm-lock.yaml",
+    ".agent",
+    "apps/web/scratch",
+]
+hidden = false
+
+# The Spanish copy of the site lives next to its English source.
+[[overrides]]
+files = [
+    "apps/web/src/lib/app/i18n.ts",
+    "apps/web/src/components/LocaleRuntime.astro",
+    "apps/web/tests/",
+]
+languages = ["en", "es"]
+# Imperatives with an attached pronoun that the Spanish dictionary does not list.
+words = ["Envíate", "revísala"]

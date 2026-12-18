@@ -18,7 +18,7 @@
     "deploy": "pnpm run deploy:web",
     "deploy:api": "pnpm --filter @nomad-counter/api run deploy",
     "deploy:web": "turbo run deploy --filter=@nomad-counter/web",
-    "spellcheck": "cspell --no-progress \"**/*.{md,json}\" --gitignore --no-must-find-files",
+    "spellcheck": "tilde install && tilde check --cache",
     "knip": "knip",
     "lighthouse": "pnpm --filter @nomad-counter/web run lighthouse && pnpm --filter @nomad-counter/web run lighthouse:mobile",
     "prepare": "husky",
@@ -28,7 +28,7 @@
     "verify": "pnpm audit --audit-level high && pnpm run spellcheck && pnpm run build && pnpm run lint && pnpm run check && pnpm run knip && pnpm run test"
   },
   "devDependencies": {
-    "cspell": "^10.7.0",
+    "@santi020k/tilde": "1.1.0",
     "eslint": "^10.17.0",
     "husky": "^9.1.7",
     "knip": "^6.55.0",
@@ -46,8 +46,8 @@
     "packages/db/**/*.{js,ts}": [
       "eslint --config packages/db/eslint.config.js --fix --quiet"
     ],
-    "**/*.{md,json}": [
-      "cspell --no-must-find-files --no-progress"
+    "*": [
+      "tilde check"
     ]
   },
   "pnpm": {
