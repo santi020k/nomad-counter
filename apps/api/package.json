@@ -16,17 +16,17 @@
     "test": "pnpm run check"
   },
   "dependencies": {
-    "@hono/zod-validator": "^0.7.6",
+    "@hono/zod-validator": "^0.9.1",
     "@js-temporal/polyfill": "^0.5.1",
     "@nomad-counter/db": "workspace:^",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.26",
+    "hono": "^5.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20260702.1",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.173.1"
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.0"
   },
   "engines": {
     "node": ">=22"

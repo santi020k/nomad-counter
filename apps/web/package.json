@@ -30,7 +30,7 @@
     "@astrojs/sitemap": "^3.7.8",
     "@santi020k/lumen-react": "^6.1.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "date-fns": "^4.4.0",
     "oxc-transform-react": "~0.156.0",
     "react": "^19.3.1",
@@ -41,16 +41,16 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/ts-plugin": "^1.11.1",
     "@axe-core/playwright": "^4.14.1",
-    "@lhci/cli": "^0.15.1",
-    "@playwright/test": "^1.66.0",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
     "@santi020k/astro-doctor": "2.0.0",
     "@santi020k/og": "2.0.1",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.12",
-    "wrangler": "^4.173.1"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
   },
   "engines": {
     "node": ">=22.23.4"

@@ -34,9 +34,9 @@
     "@santi020k/pawl-policy": "1.0.0",
     "@santi020k/quality": "4.1.0",
     "@santi020k/tilde": "1.1.0",
-    "knip": "^6.55.0",
-    "turbo": "^2.11.14",
-    "typescript": "^6.0.3"
+    "knip": "^6.56.2",
+    "turbo": "^2.11.17",
+    "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@10.32.1",
   "engines": {
