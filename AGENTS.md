@@ -12,7 +12,9 @@ The app is not tax advice. Keep copy clear, practical, and cautious.
 
 ## Current Architecture
 
-- Monorepo using pnpm 10 workspaces and Turborepo.
+- Monorepo using pnpm 12 workspaces and Turborepo.
+- `tsc` is TypeScript 7 (`typescript` 7.1.2 in `apps/api`, `packages/db` and the root). It has no JavaScript API,
+  so `apps/web` keeps TypeScript 6 for `astro check`. Move it to 7 once `astro check` supports it.
 - `apps/web`: Astro 7, Tailwind 4, Lumen React, and static assets served by Cloudflare Workers.
 - `apps/api`: Hono Worker API on Cloudflare Workers.
 - `packages/db`: Drizzle schema for Cloudflare D1.

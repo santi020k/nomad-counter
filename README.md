@@ -50,7 +50,7 @@ Use the totals as a personal record of travel days.
 
 ## Run locally
 
-Use Node.js 22.23.4 or newer and pnpm 10.32.1.
+Use Node.js 22.23.4 or newer and pnpm 12.30.1.
 
 ```sh
 pnpm install --frozen-lockfile
