@@ -42,7 +42,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/setup-quality@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
 
       - name: Find what changed since the last deployment
         id: plan
@@ -55,7 +55,7 @@ jobs:
           fi
           quality "${args[@]}"
 
-      - uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+      - uses: santi020k/quality/actions/setup-pnpm@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
         if: steps.plan.outputs.web == 'true'
         with:
           cache-save: default-branch
@@ -83,7 +83,7 @@ jobs:
       # hold the next deployment back.
       - name: Inspect the live metadata
         if: steps.plan.outputs.web == 'true'
-        uses: santi020k/quality/actions/inspect-metadata@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/inspect-metadata@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
         with:
           urls: https://nomad.santi020k.com/
           sitemap: "true"
