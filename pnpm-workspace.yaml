@@ -2,7 +2,27 @@ packages:
   - "apps/*"
   - "packages/*"
 
-auditConfig:
+audit:
   # extract-zip 2.0.2 is the first patched release, but it is not published yet.
-  ignoreGhsas:
+  ignore:
     - GHSA-jmr9-qjv8-65gv
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+
+overrides:
+  css-what: ^8.1.0
+  # esbuild 0.25.0 fixes GHSA-67mh-4wv8-2f99; raise only the tools that still request an older release.
+  "esbuild@<0.25.0": ^0.25.0
+  sharp: ^0.35.6
+
+minimumReleaseAgeExclude:
+  # The Quality release pinned in .quality-version, with its platform binaries.
+  - "@santi020k/quality@4.5.0"
+  - "@santi020k/quality-darwin-arm64@4.5.0"
+  - "@santi020k/quality-darwin-x64@4.5.0"
+  - "@santi020k/quality-linux-arm64-gnu@4.5.0"
+  - "@santi020k/quality-linux-x64-gnu@4.5.0"
+  - "@santi020k/quality-win32-x64@4.5.0"
