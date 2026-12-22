@@ -108,9 +108,21 @@ hooks:
         args: [diff, --check, HEAD, --]
   pre-push:
     steps:
-      - name: Check what this branch changed
+      - name: Verify the frozen lockfile
+        command: pnpm
+        args: [install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
+      - name: Check tool versions
         command: quality
-        args: [check, --changed, origin/main]
+        args: [stack, check]
+      - name: Ensure Playwright has Chromium
+        command: pnpm
+        args: [--dir, apps/web, exec, playwright, install, chromium]
+      - name: Audit dependencies and verify the full project
+        command: pnpm
+        args: [run, pre-push]
+      - name: Check the Worker bundle without uploading
+        command: pnpm
+        args: [--dir, apps/web, exec, wrangler, deploy, --dry-run, --config, wrangler.worker.jsonc]
 # .github/workflows/release.yml prepares the release pull request and tags merged versions.
 # The site and its archived packages share one product version, tagged as before (v-0.5.0).
 release:

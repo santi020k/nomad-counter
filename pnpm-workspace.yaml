@@ -19,6 +19,9 @@ overrides:
   sharp: ^0.35.6
 
 minimumReleaseAgeExclude:
+  - "@santi020k/pawl@1.1.0"
+  - "@santi020k/pawl-policy@1.1.0"
+  - "@santi020k/pawl-eslint@1.1.0"
   # The Quality release pinned in .quality-version, with its platform binaries.
   - "@santi020k/quality@4.5.0"
   - "@santi020k/quality-darwin-arm64@4.5.0"
@@ -26,3 +29,9 @@ minimumReleaseAgeExclude:
   - "@santi020k/quality-linux-arm64-gnu@4.5.0"
   - "@santi020k/quality-linux-x64-gnu@4.5.0"
   - "@santi020k/quality-win32-x64@4.5.0"
+packageExtensions:
+  # Resolve the plugin peers inside Pawl's TypeScript 6 toolkit while the app uses TypeScript 7.
+  "@santi020k/pawl-eslint@1.1.0":
+    dependencies:
+      "@typescript-eslint/parser": 8.76.0
+      "@typescript-eslint/utils": 8.76.0
