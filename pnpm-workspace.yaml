@@ -23,12 +23,12 @@ minimumReleaseAgeExclude:
   - "@santi020k/pawl-policy@1.1.0"
   - "@santi020k/pawl-eslint@1.1.0"
   # The Quality release pinned in .quality-version, with its platform binaries.
-  - "@santi020k/quality@4.5.0"
-  - "@santi020k/quality-darwin-arm64@4.5.0"
-  - "@santi020k/quality-darwin-x64@4.5.0"
-  - "@santi020k/quality-linux-arm64-gnu@4.5.0"
-  - "@santi020k/quality-linux-x64-gnu@4.5.0"
-  - "@santi020k/quality-win32-x64@4.5.0"
+  - "@santi020k/quality@4.5.1"
+  - "@santi020k/quality-darwin-arm64@4.5.1"
+  - "@santi020k/quality-darwin-x64@4.5.1"
+  - "@santi020k/quality-linux-arm64-gnu@4.5.1"
+  - "@santi020k/quality-linux-x64-gnu@4.5.1"
+  - "@santi020k/quality-win32-x64@4.5.1"
 packageExtensions:
   # Resolve the plugin peers inside Pawl's TypeScript 6 toolkit while the app uses TypeScript 7.
   "@santi020k/pawl-eslint@1.1.0":
