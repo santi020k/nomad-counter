@@ -1,80 +1,63 @@
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { createEncodedRenderer, defineConfig } from '@santi020k/og'
-import sharp from 'sharp'
+import { definePresetConfig } from '@santi020k/og/presets'
+import { ogArtwork } from './og.artwork.mjs'
+import { getCopy } from './src/lib/copy/index.ts'
+import { locales, siteName } from './src/lib/locale.ts'
+import { pageIds, pageMetadata, site } from './src/lib/site.ts'
 
-const root = path.dirname(fileURLToPath(import.meta.url))
-const brandDir = path.resolve(root, '../../assets/brand')
-const lightLogo = path.join(brandDir, 'logo-light.svg')
-const wallpaper = path.join(brandDir, 'wallpapers/wallpaper-3-desktop.webp')
+/** Addresses that earlier versions of the site put in shared links. */
+const oldImages = { home: ['og-image.png'], privacy: ['og-legal.png'], stats: ['og-stats.png'], terms: [] }
 
-const escapeXml = unsafe =>
-  unsafe.replace(/[<>&"']/g, c => {
-    switch (c) {
-      case '<':
-        return '&lt;'
-
-      case '>':
-        return '&gt;'
-
-      case '&':
-        return '&amp;'
-
-      case '"':
-        return '&quot;'
-
-      case "'":
-        return '&apos;'
-
-      default:
-        return c
-    }
-  })
-
-// The brand card: the wallpaper, the logo and two lines of copy, as the site has always rendered it.
-const renderCard = async ({ subtitle, title }, { height, width }) => {
-  const titleFontSize = title.length > 35 ? 42 : 48
-
-  return sharp(wallpaper)
-    .resize(width, height, { fit: 'cover' })
-    .composite([
-      { input: await sharp(lightLogo).resize(520).png().toBuffer(), left: 96, top: 96 },
-      {
-        input: Buffer.from(`<svg width="1008" height="240">
-          <text x="0" y="64" font-family="Inter,Arial,sans-serif" font-size="${titleFontSize}" font-weight="800" fill="#1F2937">${escapeXml(title)}</text>
-          <text x="0" y="120" font-family="Inter,Arial,sans-serif" font-size="28" fill="#6B7280">${escapeXml(subtitle)}</text>
-        </svg>`),
-        left: 96,
-        top: 340
-      }
-    ])
-    .png()
-    .toBuffer()
+const badges = {
+  en: { home: 'Archived project', privacy: 'Privacy', stats: 'Archive', terms: 'Terms' },
+  es: { home: 'Proyecto archivado', privacy: 'Privacidad', stats: 'Archivo', terms: 'Términos' }
 }
 
-export default defineConfig({
-  outputDirectory: 'public',
-  width: 1200,
-  height: 630,
-  cache: {
-    manifest: 'og-manifest.json',
-    // Source identities start at the repository root, so fingerprints match on every machine.
-    sourceRoot: '../..',
-    sources: ['og.config.mjs', lightLogo, wallpaper]
+// Short enough to read in a small preview. The page keeps its own full description.
+const cardText = {
+  en: {
+    home: { title: 'Track your days abroad', description: 'Count your days in each country, in your browser.' },
+    privacy: { title: 'Your trips stay in your browser', description: 'Privacy policy. No accounts, no tracking.' },
+    stats: { title: 'Past statistics', description: 'Live statistics ended when the project retired.' },
+    terms: { title: 'A tracking aid, not advice', description: 'Terms of use for the travel-day counter.' }
   },
-  cards: [
-    {
-      output: 'og-image.png',
-      data: { title: 'Nomad Counter · Project archive', subtitle: 'A retired travel-day tracking project.' }
-    },
-    {
-      output: 'og-stats.png',
-      data: { title: 'Nomad Counter · Past statistics', subtitle: 'Live statistics ended with the retired app.' }
-    },
-    {
-      output: 'og-legal.png',
-      data: { title: 'Legal & Privacy Policy', subtitle: 'Historical policies for the retired project.' }
+  es: {
+    home: { title: 'Cuenta tus días en el extranjero', description: 'Tus días en cada país, en tu navegador.' },
+    privacy: { title: 'Tus viajes se quedan en tu navegador', description: 'Política de privacidad. Sin cuentas.' },
+    stats: { title: 'Estadísticas anteriores', description: 'Terminaron cuando el proyecto se retiró.' },
+    terms: { title: 'Una ayuda, no una asesoría', description: 'Términos de uso del contador de días.' }
+  }
+}
+
+export default definePresetConfig({
+  outputDirectory: 'public',
+  cache: { manifest: 'og-manifest.json', sourceRoot: '../..' },
+  cards: locales.flatMap(locale =>
+    pageIds.map(id => ({
+      ...site.card(pageMetadata(id, locale), {
+        data: () => ({ ...cardText[locale][id], artwork: id, badge: badges[locale][id], layout: 'days' })
+      }),
+      ...(locale === 'en' ? { aliases: oldImages[id] } : {})
+    }))
+  ),
+  icons: {
+    source: '../../assets/brand/logo-mark.svg',
+    background: '#471aa0',
+    manifest: {
+      name: siteName,
+      description: getCopy('en').shell.footerAbout,
+      backgroundColor: '#f8fafc',
+      themeColor: '#471aa0'
     }
-  ],
-  renderer: createEncodedRenderer(renderCard)
+  },
+  preset: {
+    brand: { domain: 'nomad.santi020k.com', logo: '../../assets/brand/logo-mark.svg', name: siteName },
+    layouts: { days: ogArtwork },
+    theme: {
+      accent: '#b579e6',
+      background: '#1b0b45',
+      foreground: '#ffffff',
+      muted: '#d6cbef',
+      panel: '#2a1466'
+    }
+  }
 })

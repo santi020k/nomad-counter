@@ -1,22 +1,120 @@
 {
+  "cacheKey": "preset-v8",
   "entries": {
+    "og/en/home.png": {
+      "baseDirectory": "public",
+      "digest": "7968ff5755c704beacd204e1a7334f1c639e6187e00b12809d5393fab1c452a0",
+      "fingerprint": "ea4436ea64c0cf739c7935ddf4f88fec4a284fb6216439e7304369fed8864565",
+      "output": "og/en/home.png"
+    },
     "og-image.png": {
       "baseDirectory": "public",
-      "digest": "a8c12f25356b45746f3cd1c4f2759f1a06302eb0fab1e33b0d53fd204ef82b4b",
-      "fingerprint": "25fc6ea21f6acb7b88f237804a6a07846319ff3bc113e05aa5e2d000191df627",
+      "digest": "7968ff5755c704beacd204e1a7334f1c639e6187e00b12809d5393fab1c452a0",
+      "fingerprint": "ea4436ea64c0cf739c7935ddf4f88fec4a284fb6216439e7304369fed8864565",
       "output": "og-image.png"
+    },
+    "og/en/stats.png": {
+      "baseDirectory": "public",
+      "digest": "7b6b7d7f9fa006948704eafdf7285c2d114f7b450d4768f3a4c392e9adb6fe79",
+      "fingerprint": "33f29e248389f6880cac5eee3641afbe0c4242c96cf00196087d8206c505d157",
+      "output": "og/en/stats.png"
     },
     "og-stats.png": {
       "baseDirectory": "public",
-      "digest": "2e3e9a7b4dd3942b613393eda9db7accc17ecfd097c702a0c0a55dee5fc266ad",
-      "fingerprint": "71f0509a208261f6cda1899da6c603398be7872a0516a393c373ae6f6c5822d7",
+      "digest": "7b6b7d7f9fa006948704eafdf7285c2d114f7b450d4768f3a4c392e9adb6fe79",
+      "fingerprint": "33f29e248389f6880cac5eee3641afbe0c4242c96cf00196087d8206c505d157",
       "output": "og-stats.png"
+    },
+    "og/en/privacy.png": {
+      "baseDirectory": "public",
+      "digest": "5f91b5e3ccd97ce4e35cf62a1e62c5c0996d3f8dd1c45b774863500cd04a4823",
+      "fingerprint": "e1087e1772a8ab8998dc01ae79e6cce0335a99b084a5a5bb5ad3e356b51c4219",
+      "output": "og/en/privacy.png"
     },
     "og-legal.png": {
       "baseDirectory": "public",
-      "digest": "039415dbaaabe9f3dd1f7b61e0a8d45cadf379d97840424c5edafb1124bd345f",
-      "fingerprint": "727e989a31ffcf3079c7ee7cd7fd1f1721b22d99669421ba448994b30ab486b0",
+      "digest": "5f91b5e3ccd97ce4e35cf62a1e62c5c0996d3f8dd1c45b774863500cd04a4823",
+      "fingerprint": "e1087e1772a8ab8998dc01ae79e6cce0335a99b084a5a5bb5ad3e356b51c4219",
       "output": "og-legal.png"
+    },
+    "og/en/terms.png": {
+      "baseDirectory": "public",
+      "digest": "9da3ac3e783e0df94616d4739599b12a5cfa785e43060582ee54ef3ba1b9b492",
+      "fingerprint": "e176bdc6c65c11e30d6799c359f3a91cceaeb680e09a863224580b52e4f90b31",
+      "output": "og/en/terms.png"
+    },
+    "og/es/home.png": {
+      "baseDirectory": "public",
+      "digest": "cfc3c7482f4905df59bb339e7447cea66c29197d2bb6b02d63cfdf9b9996f2c2",
+      "fingerprint": "0723cb04104d2398432cd8cc88e20e78b55b5495223b72dec51ebe814accd0cb",
+      "output": "og/es/home.png"
+    },
+    "og/es/stats.png": {
+      "baseDirectory": "public",
+      "digest": "488c5a548bc611521e7628841fbe85f48cca3509dc4eedc5b9c8c009068ef71d",
+      "fingerprint": "6b63824d5d43640f22f503bb4b32cea2480f3c2a6835608d43155e779066bf4f",
+      "output": "og/es/stats.png"
+    },
+    "og/es/privacy.png": {
+      "baseDirectory": "public",
+      "digest": "ed404e19206bcfbe065d2dbc54681c1766cefae6766bbb71dbdb5238ecd6fd6e",
+      "fingerprint": "d6c439e06f046cbd60ab507e543e166a6ec7a0974de8d2654c351c1bca6e0c3c",
+      "output": "og/es/privacy.png"
+    },
+    "og/es/terms.png": {
+      "baseDirectory": "public",
+      "digest": "cbf03fb0baf0f3365468627b98b5f20b378594a961bbb87bed1f4df6dd362fc6",
+      "fingerprint": "7f79761433d87093a60e3792f52ef7ce72e69324ec1cc02ed03a40104e10a326",
+      "output": "og/es/terms.png"
+    },
+    "@icons:favicon.ico": {
+      "baseDirectory": "public",
+      "digest": "d4c435fd1fbe268836f2dfa507eac5e1204d5e04e65bc98693bdc38e7ed14b68",
+      "fingerprint": "64f6f84a7e59458fce2cb45d268b3041b08b4a6da0f7491408ad737f104cca07",
+      "directory": "@icons",
+      "output": "favicon.ico"
+    },
+    "@icons:favicon.svg": {
+      "baseDirectory": "public",
+      "digest": "8c4e6e1ee79f3ec88d467bee240dc13784de3ccb69dc088e039c4338ffcfaae7",
+      "fingerprint": "04257aa42fbd16805a630cc3f4f29f4ac06e3da7261d29714a3622fbb5b77d99",
+      "directory": "@icons",
+      "output": "favicon.svg"
+    },
+    "@icons:apple-touch-icon.png": {
+      "baseDirectory": "public",
+      "digest": "c65bfbb7b39bf4cc7c8ce1e3c2cfe600a3193601e2b613b6408c3647978039b8",
+      "fingerprint": "b9ae525c75eccf770733e4a26213d7e05d2736a1e2a456e18ff035073b8c13dd",
+      "directory": "@icons",
+      "output": "apple-touch-icon.png"
+    },
+    "@icons:icon-192.png": {
+      "baseDirectory": "public",
+      "digest": "fa4403e218e0bdcaeabeaa41908b4f219e3c53ed384b7bb3afb210745364c763",
+      "fingerprint": "554efc6ff202f023bdead61fd7ea309e7d26b0ba10bc0accf952e899d15a9d9d",
+      "directory": "@icons",
+      "output": "icon-192.png"
+    },
+    "@icons:icon-512.png": {
+      "baseDirectory": "public",
+      "digest": "394e6222a8dac54b9fc90a6d1980ca8c2fec1aa262dfcff05184b60838b653ac",
+      "fingerprint": "84aaeecd4b89be0fc5f7c4a3456ce71fd087d293c13f6fa9d3ac0ec59a19d217",
+      "directory": "@icons",
+      "output": "icon-512.png"
+    },
+    "@icons:icon-maskable-512.png": {
+      "baseDirectory": "public",
+      "digest": "acf52c187dbf43f4b0558430ef36b2b82ae4ef038f3d9c6787eae6fdaa1af8d4",
+      "fingerprint": "99161e3c27ef33c3d6204a6fc6f547007a95b26d86a88a791350c2d13bf4139c",
+      "directory": "@icons",
+      "output": "icon-maskable-512.png"
+    },
+    "@icons:site.webmanifest": {
+      "baseDirectory": "public",
+      "digest": "c812892befc603929a94839160593f5b365943df51dc5d47b5c335cf19b07bbd",
+      "fingerprint": "3bef888c2fcb9ba79440ac7b4f5ef6b06a9d1b35512b76de871aa5595d85b380",
+      "directory": "@icons",
+      "output": "site.webmanifest"
     }
   },
   "generatorVersion": "2.0.1",
