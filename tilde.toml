@@ -33,6 +33,7 @@ words = [
     "Glassmorphic",
     "gridm",
     "commitprompt",
+    "domutils",
 ]
 
 [files]
