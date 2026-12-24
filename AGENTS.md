@@ -72,6 +72,8 @@ People may have years of trips in their browser, and there is no other copy.
 - Content must be readable without JavaScript. Respect reduced motion.
 - The security policy is in `astro.config.ts` and `public/_headers`. The configuration hashes the script in
   `StartScript.astro`. A new inline script needs a hash there too.
+- Pages send `Cache-Control: no-transform`, so Cloudflare does not add its analytics script. A new page needs a rule in
+  `public/_headers`.
 - Social images and icons come from `og.config.mjs`. `pnpm --filter @nomad-counter/web generate:assets` writes
   them, and a build does it first.
 - Read `.agent/skills/code-standards/SKILL.md` for code conventions and `docs/brand-guidelines.md` for the brand.

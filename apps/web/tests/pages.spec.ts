@@ -200,3 +200,10 @@ test('responses carry the security headers', async ({ request }) => {
   })
   expect(await response.text()).toContain('http-equiv="content-security-policy"')
 })
+
+test('pages ask Cloudflare not to add its analytics script', async ({ request }) => {
+  const responses = await Promise.all(routes.map(route => request.get(route)))
+  const policies = responses.map(response => response.headers()['cache-control'])
+
+  expect(policies).toEqual(routes.map(() => 'public, max-age=0, must-revalidate, no-transform'))
+})
