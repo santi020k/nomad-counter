@@ -56,7 +56,7 @@ People may have years of trips in their browser, and there is no other copy.
 - The counter is a tracking aid, not tax, legal or immigration advice. Say "days", "threshold" and "counts".
   Never say that someone is or is not a tax resident.
 - Be clear that the project is archived and that accounts and sync are gone.
-- Change English and Spanish together: `src/lib/copy`, `src/lib/app/i18n.ts` and `src/content`.
+- Change English and Spanish together: `src/lib/copy`, `src/lib/app/i18n.ts` and `src/legal`.
 
 **Addresses**
 
@@ -70,7 +70,8 @@ People may have years of trips in their browser, and there is no other copy.
 - Use Lumen components and tokens before writing new ones. `src/styles/lumen.css` imports only the component
   styles that the site uses.
 - Content must be readable without JavaScript. Respect reduced motion.
-- The security policy is in `astro.config.ts` and `public/_headers`. A new inline script needs a hash there.
+- The security policy is in `astro.config.ts` and `public/_headers`. The configuration hashes the script in
+  `StartScript.astro`. A new inline script needs a hash there too.
 - Social images and icons come from `og.config.mjs`. `pnpm --filter @nomad-counter/web generate:assets` writes
   them, and a build does it first.
 - Read `.agent/skills/code-standards/SKILL.md` for code conventions and `docs/brand-guidelines.md` for the brand.

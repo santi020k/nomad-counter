@@ -6,7 +6,11 @@ import sitemap from '@astrojs/sitemap'
 import type { AstroIntegration } from 'astro'
 import { defineConfig } from 'astro/config'
 
-const startScript = readFileSync(new URL('src/scripts/start.js', import.meta.url), 'utf8')
+const startComponent = readFileSync(new URL('src/components/site/StartScript.astro', import.meta.url), 'utf8')
+const startScript = /<script is:inline>(?<code>.*)<\/script>/su.exec(startComponent)?.groups?.code
+
+if (!startScript) throw new Error('StartScript.astro has no inline script to hash.')
+
 const startScriptHash = createHash('sha256').update(startScript).digest('base64')
 
 // Cloudflare serves the closest 404.html above a missing address. Astro only writes the root one in that form.
