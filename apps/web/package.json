@@ -1,6 +1,6 @@
 {
   "name": "@nomad-counter/web",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "The Nomad Counter site and browser-only counter, built with Astro and served by a Cloudflare Worker.",
   "license": "MIT",

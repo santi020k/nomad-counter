@@ -1,6 +1,6 @@
 {
   "name": "@nomad-counter/api",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Preserved source of the Nomad Counter API (Hono, D1, Drizzle). It is not deployed.",
   "license": "MIT",
