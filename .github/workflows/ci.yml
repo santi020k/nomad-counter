@@ -30,6 +30,9 @@ jobs:
       # Installs from apps/web, where Playwright is a dependency, so its browsers are cached by
       # the installed version. pnpm installs the whole workspace from there.
       - uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        env:
+          # Outside the checkout, so Pawl and Knip do not read the browser's own files.
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
         with:
           cache-save: default-branch
           node-version-file: .node-version
