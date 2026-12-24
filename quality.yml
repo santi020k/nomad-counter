@@ -27,11 +27,19 @@ tools:
     enabled: true
     required: true
 tasks:
+  # The API imports this package from its build output, which a fresh clone does not have yet.
+  database-build:
+    name: Build the database schema package
+    command: pnpm
+    args: [exec, turbo, run, build, --filter=@nomad-counter/db]
+    required: true
+    parser: generic
   pawl:
     name: Shared JavaScript and documentation policy
     command: pnpm
     args: [--silent, exec, pawl, check, --ci, --format, json]
     required: true
+    depends_on: [database-build]
     parser: pawl-json
   astro-doctor:
     name: Astro Doctor
