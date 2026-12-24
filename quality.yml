@@ -76,11 +76,21 @@ tasks:
     depends_on: [build]
     inputs: [apps/web, assets/brand, tsconfig.base.json]
     parser: santi-og-json
+  site-audit:
+    name: Links and files of the built site
+    command: pnpm
+    args: [--filter, "@nomad-counter/web", run, audit:site]
+    required: true
+    depends_on: [build]
+    inputs: [apps/web, assets/brand, tsconfig.base.json]
+    parser: generic
   e2e:
     name: Browser tests
     command: pnpm
     args: [--filter, "@nomad-counter/web", run, test:e2e]
     required: true
+    # The tests open the built site.
+    depends_on: [build]
     inputs: [apps/web, assets/brand, tsconfig.base.json]
     parser: generic
 hooks:
@@ -156,10 +166,11 @@ deploy:
     - apps/web/lighthouserc.cjs
     - apps/web/lighthouserc.mobile.cjs
     - apps/web/og.audit.config.mjs
+    - apps/web/scripts
   targets:
     web:
       package: "@nomad-counter/web"
-      # The asset scripts read the brand files from the repository root.
+      # The social images and icons use the mark from the repository root.
       inputs: [assets/brand]
       steps:
         # Written at deploy time, so the live check proves this commit is served.
@@ -175,4 +186,6 @@ deploy:
           - https://nomad.santi020k.com/privacy/
           - https://nomad.santi020k.com/terms/
           - https://nomad.santi020k.com/stats/
+          - https://nomad.santi020k.com/es/
+          - https://nomad.santi020k.com/es/stats/
         revision_url: https://nomad.santi020k.com/release.json

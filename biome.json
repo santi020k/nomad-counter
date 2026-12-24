@@ -1,8 +1,5 @@
 {
   "extends": ["@santi020k/pawl/biome", "@santi020k/pawl/biome/turbo"],
-  "files": {
-    "includes": ["!apps/web/scratch"]
-  },
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -184,20 +181,6 @@
       "linter": {
         "domains": {
           "astro": "recommended"
-        },
-        "rules": {}
-      }
-    },
-    {
-      "css": {
-        "parser": {
-          "tailwindDirectives": true
-        }
-      },
-      "includes": ["apps/web/**"],
-      "linter": {
-        "domains": {
-          "tailwind": "recommended"
         },
         "rules": {}
       }

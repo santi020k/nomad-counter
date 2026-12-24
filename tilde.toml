@@ -4,36 +4,26 @@ languages = ["en"]
 require-accents = false
 min-word-length = 4
 words = [
-    "accesslint",
     "Astro",
     "autorun",
     "Cloudflare",
-    "Dedupe",
     "Drizzle",
-    "fenix",
     "Hono",
     "iCal",
     "lhci",
-    "libSQL",
     "lighthouserc",
     "llms",
-    "passwordless",
     "Santi",
     "Santiago",
-    "SRT",
     "Supabase",
-    "Turso",
     "webmanifest",
-    "wordmark",
     "workerd",
     "Wrangler",
     "Lede",
-    "FOUC",
     "Rica",
-    "Glassmorphic",
-    "gridm",
     "commitprompt",
     "domutils",
+    "Kiritimati",
 ]
 
 [files]
@@ -45,17 +35,23 @@ exclude = [
     ".wrangler",
     "pnpm-lock.yaml",
     ".agent",
-    "apps/web/scratch",
 ]
 hidden = false
 
-# The Spanish copy of the site lives next to its English source.
+# Files that hold Spanish copy, or test it.
 [[overrides]]
 files = [
+    "apps/web/og.config.mjs",
+    "apps/web/src/content/privacy.es.md",
+    "apps/web/src/content/terms.es.md",
     "apps/web/src/lib/app/i18n.ts",
-    "apps/web/src/components/LocaleRuntime.astro",
+    "apps/web/src/lib/app/*.test.ts",
+    "apps/web/src/lib/copy/es.ts",
+    "apps/web/src/lib/countries.ts",
+    "apps/web/src/lib/*.test.ts",
+    "apps/web/src/lib/site.ts",
     "apps/web/tests/",
 ]
 languages = ["en", "es"]
-# Imperatives with an attached pronoun that the Spanish dictionary does not list.
-words = ["Envíate", "revísala"]
+# Spanish words that its dictionary does not list.
+words = ["configurables", "defínelos", "EEUU", "impórtalo"]

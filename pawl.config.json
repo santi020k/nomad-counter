@@ -2,7 +2,6 @@
   "extends": ["@santi020k/pawl-policy"],
   "engine": "biome",
   "formatter": "biome",
-  "ignore": ["apps/web/scratch/**"],
   "overrides": [
     {
       "files": ["apps/web/src/**/*.astro"],

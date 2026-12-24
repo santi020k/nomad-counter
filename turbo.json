@@ -4,8 +4,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".astro/**"],
-      "env": ["PUBLIC_API_URL"]
+      "outputs": ["dist/**", ".astro/**"]
     },
     "dev": {
       "cache": false,
@@ -18,6 +17,7 @@
     "test": {
       "dependsOn": ["^build"],
       "cache": false,
+      "passThroughEnv": ["PLAYWRIGHT_PORT", "PORT"],
       "outputs": ["playwright-report/**", "test-results/**", "coverage/**"]
     },
     "deploy": {
