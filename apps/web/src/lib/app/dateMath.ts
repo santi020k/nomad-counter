@@ -1,96 +1,125 @@
-import { endOfYear, format, parseISO, startOfYear, subDays } from 'date-fns'
-import { formatIsoDisplayDate, inclusiveCalendarDays, todayIsoDate } from '../isoDate'
-import type { CountrySummary, ExposureLevel, HomeCountry, Trip } from './types'
+import { fromDayNumber, inclusiveCalendarDays, toDayNumber } from '../isoDate'
+import type { CountrySummary, ExposureLevel, HomeCountry, Trip, WindowMode } from './types'
 
-const currentWindow = (mode = 'calendar-year') => {
-  const today = todayIsoDate()
-  const todayDate = parseISO(today)
-  const startDate = mode === 'rolling-365' ? subDays(todayDate, 364) : startOfYear(todayDate)
-  const endDate = mode === 'rolling-365' ? today : endOfYear(todayDate)
+export const DEFAULT_THRESHOLD_DAYS = 183
+export const DEFAULT_WARNING_DAYS = 14
 
-  return {
-    mode,
-    startDate: todayIsoDateFromDate(startDate),
-    endDate: todayIsoDateFromDate(endDate)
-  }
+const FIRST_LISTED_YEAR = 1900
+
+interface CountingWindow {
+  startDate: string
+  endDate: string
 }
 
-const todayIsoDateFromDate = (date: Date | string) => (typeof date === 'string' ? date : format(date, 'yyyy-MM-dd'))
+const yearOf = (date: string): number => Number(date.slice(0, 4))
 
-export const todayIso = todayIsoDate
+export const countingWindow = (mode: WindowMode, today: string): CountingWindow => {
+  if (mode === 'rolling-365') return { startDate: fromDayNumber(toDayNumber(today) - 364), endDate: today }
 
-export const inclusiveDays = inclusiveCalendarDays
+  const year = mode === 'calendar-year' ? today.slice(0, 4) : mode.slice('year-'.length)
 
-export const formatDisplayDate = formatIsoDisplayDate
+  return { startDate: `${year}-01-01`, endDate: `${year}-12-31` }
+}
 
-const clippedRange = (trip: Trip, startDate: string, endDate: string) => {
-  const exitDate = trip.exitDate ?? todayIso()
-  const start = trip.entryDate > startDate ? trip.entryDate : startDate
-  const end = exitDate < endDate ? exitDate : endDate
+/** The years other than the current one that hold at least one travel day, newest first. */
+export const otherTripYears = (trips: readonly Trip[], today: string): number[] => {
+  const years = new Set<number>()
+
+  for (const trip of trips) {
+    const lastYear = yearOf(trip.exitDate ?? today)
+
+    for (let year = Math.max(yearOf(trip.entryDate), FIRST_LISTED_YEAR); year <= lastYear; year++) years.add(year)
+  }
+
+  years.delete(yearOf(today))
+
+  return [...years].sort((a, b) => b - a)
+}
+
+/** Calendar days in one trip. An open stay runs through today and has no days before it starts. */
+export const tripDays = (trip: Trip, today: string): number =>
+  Math.max(0, inclusiveCalendarDays(trip.entryDate, trip.exitDate ?? today))
+
+interface DayRange {
+  start: number
+  end: number
+}
+
+const clippedRange = (trip: Trip, window: CountingWindow, today: string): DayRange | undefined => {
+  const start = Math.max(toDayNumber(trip.entryDate), toDayNumber(window.startDate))
+  const end = Math.min(toDayNumber(trip.exitDate ?? today), toDayNumber(window.endDate))
 
   return start <= end ? { start, end } : undefined
 }
 
+/** Counts each calendar day once, however many trips cover it. */
+const countDays = (ranges: readonly DayRange[], today: number): { days: number; planned: number } => {
+  let days = 0
+  let planned = 0
+  let lastCounted = Number.NEGATIVE_INFINITY
+
+  for (const range of [...ranges].sort((a, b) => a.start - b.start)) {
+    const start = Math.max(range.start, lastCounted + 1)
+
+    if (start > range.end) continue
+
+    days += range.end - start + 1
+    planned += Math.max(0, range.end - Math.max(start, today + 1) + 1)
+    lastCounted = range.end
+  }
+
+  return { days, planned }
+}
+
+const exposureFor = (daysRemaining: number, warningDays: number): ExposureLevel => {
+  if (daysRemaining < 0) return 'exceeded'
+
+  if (daysRemaining === 0) return 'reached'
+
+  return daysRemaining <= warningDays ? 'warning' : 'ok'
+}
+
+/** Country totals for one window. Trips saved without a country cannot be counted, so they are left out. */
 export const summarizeLocal = (
-  trips: Trip[],
-  countries: HomeCountry[],
-  windowMode?: string
-): {
-  summary: CountrySummary[]
-  windowLabel: string
-} => {
-  const window = currentWindow(windowMode)
-  const thresholds = new Map(countries.map(country => [country.countryCode, country]))
-  const countryNames = new Map<string, string>()
-  const ranges = new Map<string, { start: string; end: string }[]>()
+  trips: readonly Trip[],
+  countries: readonly HomeCountry[],
+  mode: WindowMode,
+  today: string
+): CountrySummary[] => {
+  const window = countingWindow(mode, today)
+  const tracked = new Map(countries.map(country => [country.countryCode, country]))
+  const names = new Map<string, string>()
+  const ranges = new Map<string, DayRange[]>()
 
   for (const trip of trips) {
-    countryNames.set(trip.countryCode, trip.countryName)
+    if (!trip.countryCode) continue
 
-    const range = clippedRange(trip, window.startDate, window.endDate)
-    if (!range) continue
-    const countryRanges = ranges.get(trip.countryCode) ?? []
-    countryRanges.push(range)
-    ranges.set(trip.countryCode, countryRanges)
+    names.set(trip.countryCode, trip.countryName)
+
+    const range = clippedRange(trip, window, today)
+
+    if (range) ranges.set(trip.countryCode, [...(ranges.get(trip.countryCode) ?? []), range])
   }
 
-  for (const country of countries) {
-    countryNames.set(country.countryCode, country.countryName)
-  }
+  for (const country of countries) names.set(country.countryCode, country.countryName)
 
-  const summary = [...countryNames.entries()]
+  return [...names]
     .map(([countryCode, countryName]) => {
-      const countryRanges = ranges.get(countryCode) ?? []
-      let daysPresent = 0
-      let lastEnd = ''
-
-      for (const { start, end } of countryRanges.sort((a, b) => a.start.localeCompare(b.start))) {
-        if (end <= lastEnd) continue
-        daysPresent += start <= lastEnd ? inclusiveDays(lastEnd, end) - 1 : inclusiveDays(start, end)
-        lastEnd = end
-      }
-
-      const config = thresholds.get(countryCode)
-      const thresholdDays = config?.thresholdDays ?? 183
-      const warningDays = config?.warningDays ?? 14
-      const daysRemaining = thresholdDays - daysPresent
-      const exposureLevel: ExposureLevel =
-        daysRemaining <= 0 ? 'exceeded' : daysRemaining <= warningDays ? 'warning' : 'ok'
+      const { days, planned } = countDays(ranges.get(countryCode) ?? [], toDayNumber(today))
+      const thresholdDays = tracked.get(countryCode)?.thresholdDays ?? DEFAULT_THRESHOLD_DAYS
+      const warningDays = tracked.get(countryCode)?.warningDays ?? DEFAULT_WARNING_DAYS
+      const daysRemaining = thresholdDays - days
 
       return {
         countryCode,
         countryName,
-        daysPresent,
+        daysPlanned: planned,
+        daysPresent: days,
         daysRemaining,
-        exposureLevel,
+        exposureLevel: exposureFor(daysRemaining, warningDays),
         thresholdDays,
         warningDays
       }
     })
     .sort((a, b) => b.daysPresent - a.daysPresent || a.countryName.localeCompare(b.countryName))
-
-  return {
-    summary,
-    windowLabel: `${formatDisplayDate(window.startDate)} to ${formatDisplayDate(window.endDate)}`
-  }
 }

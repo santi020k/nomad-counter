@@ -1,0 +1,369 @@
+/* Styles for the counter. The rest of the page is in src/styles/global.css. */
+
+.counter {
+  display: grid;
+  gap: var(--ui-space-lg);
+  scroll-margin-top: var(--ui-space-lg);
+}
+
+.counter-columns {
+  display: grid;
+  gap: var(--ui-space-xl);
+  grid-template-areas:
+    "form"
+    "results"
+    "thresholds";
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.counter-form-column {
+  grid-area: form;
+}
+
+.counter-results-column {
+  display: grid;
+  gap: var(--ui-space-xl);
+  align-content: start;
+  grid-area: results;
+}
+
+.counter-threshold-column {
+  grid-area: thresholds;
+}
+
+@media (min-width: 60rem) {
+  .counter-columns {
+    grid-template-areas:
+      "form results"
+      "thresholds results";
+    grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+}
+
+/* Panel titles sit under the page title, so they stay close to the text size. */
+.counter h2 {
+  font-size: 1.25rem;
+}
+
+.counter h2:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Forms */
+
+.counter-form {
+  display: grid;
+  gap: var(--ui-space-lg);
+}
+
+.counter-form .ui-combobox {
+  width: 100%;
+}
+
+.counter-dates {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  gap: var(--ui-space-md);
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+}
+
+.counter-toggle {
+  display: grid;
+  align-items: center;
+  column-gap: var(--ui-space-md);
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.counter-toggle p {
+  grid-column: 2;
+}
+
+.counter-toggle p,
+.counter-help {
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: var(--ui-text-label);
+  line-height: 1.5;
+}
+
+.counter-optional {
+  color: hsl(var(--ink-muted));
+  font-weight: 400;
+}
+
+.counter-form-actions,
+.counter-csv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-sm);
+}
+
+.counter-form-actions > :first-child {
+  flex: 1 1 10rem;
+}
+
+.counter-status {
+  margin: 0;
+  border-radius: var(--ui-radius-sm);
+  background: hsl(var(--brand-soft));
+  color: hsl(var(--ink));
+  font-size: var(--ui-text-body-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  padding: var(--ui-space-sm) var(--ui-space-md);
+}
+
+.counter-status[data-tone="error"] {
+  background: hsl(var(--danger) / 0.12);
+}
+
+/* The empty region stays in the page for screen readers and takes no room. */
+.counter-status:empty {
+  position: absolute;
+  padding: 0;
+}
+
+.counter-csv-actions {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+/* Panels */
+
+.counter-panel-header {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ui-space-md) var(--ui-space-xl);
+}
+
+.counter-panel-header > :first-child {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.counter-panel-body {
+  display: grid;
+  gap: var(--ui-space-lg);
+  padding-top: var(--ui-space-xs);
+}
+
+.counter-period {
+  display: grid;
+  min-width: 11rem;
+  gap: var(--ui-space-xs);
+}
+
+.counter-rule {
+  margin: 0;
+  border-top: 1px solid hsl(var(--line));
+  color: hsl(var(--ink-soft));
+  font-size: var(--ui-text-body-sm);
+  line-height: 1.55;
+  padding-top: var(--ui-space-lg);
+}
+
+.counter-countries,
+.counter-trips,
+.counter-thresholds {
+  margin: 0;
+  list-style: none;
+  padding: 0;
+}
+
+/* Country totals */
+
+.counter-country {
+  display: grid;
+  align-items: center;
+  border-top: 1px solid hsl(var(--line));
+  gap: var(--ui-space-sm) var(--ui-space-lg);
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: var(--ui-space-lg);
+}
+
+.counter-country:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.counter-country:last-child {
+  padding-bottom: 0;
+}
+
+/* The bar takes the color of the state. The badge says it in words. */
+.counter-country[data-level="warning"] {
+  --brand-solid: var(--warning);
+}
+
+.counter-country:is([data-level="reached"], [data-level="exceeded"]) {
+  --brand-solid: var(--danger);
+}
+
+.counter-country-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-xs) var(--ui-space-md);
+}
+
+.counter-country-heading h3,
+.counter-trip-info h3 {
+  margin: 0;
+  font-size: var(--ui-text-body);
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.counter-total {
+  color: hsl(var(--ink-soft));
+  font-size: var(--ui-text-body-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.counter-total strong {
+  color: hsl(var(--ink));
+  font-size: 1.75rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.counter-bar {
+  grid-column: 1 / -1;
+}
+
+.counter-country-detail {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: var(--ui-text-label);
+  gap: 0 var(--ui-space-lg);
+  line-height: 1.5;
+}
+
+.counter-country button {
+  justify-self: end;
+  margin-inline-end: calc(-1 * var(--ui-space-sm));
+}
+
+/* Travel log */
+
+.counter-trip {
+  display: grid;
+  align-items: start;
+  border-top: 1px solid hsl(var(--line));
+  gap: var(--ui-space-sm) var(--ui-space-lg);
+  grid-template-areas:
+    "info days"
+    "actions actions";
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: var(--ui-space-lg);
+}
+
+.counter-trip:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.counter-trip:last-child {
+  padding-bottom: 0;
+}
+
+.counter-trip-info {
+  display: grid;
+  min-width: 0;
+  gap: var(--ui-space-xs);
+  grid-area: info;
+}
+
+.counter-trip-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: var(--ui-text-body-sm);
+  font-variant-numeric: tabular-nums;
+  gap: var(--ui-space-xs) var(--ui-space-sm);
+}
+
+.counter-trip-problem {
+  margin: 0;
+  color: hsl(var(--danger));
+  font-size: var(--ui-text-body-sm);
+}
+
+.counter-trip-note {
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: var(--ui-text-body-sm);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.counter-trip-days {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  grid-area: days;
+  white-space: nowrap;
+}
+
+.counter-trip-actions {
+  display: flex;
+  gap: var(--ui-space-xs);
+  grid-area: actions;
+  margin-inline-start: calc(-1 * var(--ui-space-sm));
+}
+
+@media (min-width: 42rem) {
+  .counter-trip {
+    grid-template-areas: "info days actions";
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .counter-trip-days {
+    line-height: 2rem;
+  }
+
+  .counter-trip-actions {
+    margin-inline: 0 calc(-1 * var(--ui-space-sm));
+  }
+}
+
+/* Thresholds */
+
+.counter-thresholds li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid hsl(var(--line));
+  gap: var(--ui-space-md);
+  padding-block: var(--ui-space-md);
+}
+
+.counter-thresholds li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.counter-thresholds p {
+  margin: 0;
+  color: hsl(var(--ink-soft));
+  font-size: var(--ui-text-label);
+  line-height: 1.5;
+}
+
+.counter-thresholds button {
+  flex: none;
+}
