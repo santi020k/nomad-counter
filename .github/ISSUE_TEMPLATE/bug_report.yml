@@ -1,12 +1,12 @@
 name: Bug report
-description: Report a reproducible counter, sync, or interface problem.
+description: Report a problem with the counter or the website.
 title: "bug: "
 labels:
   - bug
 body:
   - type: markdown
     attributes:
-      value: Do not include travel history, email codes, session cookies, or Cloudflare credentials.
+      value: This project is archived, so only problems on the live site are fixed. Do not include your travel history.
   - type: textarea
     id: problem
     attributes:

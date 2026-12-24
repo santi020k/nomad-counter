@@ -1,128 +1,103 @@
-# Nomad Counter Agent Guide
+# Nomad Counter agent guide
 
-> **Project status:** retired. The public website offers a browser-only counter for trip logs and country day totals. Sign-in, sync, and live statistics ended with the original service, and the production database has been deleted. Preserve the original app/API source as project history; do not recreate the database or deploy the API. Publish only `@nomad-counter/web`. The original architecture notes below describe the former app.
+Read this before changing anything. It is the source of truth for coding agents in this repository.
 
-This file is for AI coding agents working in this repository. Treat it as the fastest source of local context before making changes.
+## Status
 
-## Product
+Nomad Counter is a retired project. It is kept online as a working, browser-only travel-day counter.
 
-Nomad Counter is a personal travel-day tracker for tax residency exposure. It helps a user count calendar days spent in countries, compare those counts against configurable thresholds, and see when they are close to the common 183-day rule.
+- `apps/web` is the only part that is deployed, at <https://nomad.santi020k.com>.
+- Accounts, email codes, sync and live statistics ended on October 7, 2026. The production database was deleted.
+- `apps/api` and `packages/db` are the preserved source of that service. Keep them compiling.
+  Never deploy them, and never recreate the database.
+- No new features are planned and there is no successor. Do not suggest one in the copy.
 
-The app is not tax advice. Keep copy clear, practical, and cautious.
+## Workspaces
 
-## Current Architecture
+| Path          | What it is                                                                           |
+| ------------- | ------------------------------------------------------------------------------------ |
+| `apps/web`    | Astro 7 static site in English and Spanish, with one React and Lumen UI island.      |
+| `apps/api`    | Preserved Hono Worker: email-code sign-in, trips, country thresholds and statistics. |
+| `packages/db` | Preserved Drizzle schema for the API.                                                |
 
-- Monorepo using pnpm 12 workspaces and Turborepo.
-- `tsc` is TypeScript 7 (`typescript` 7.1.2 in `apps/api`, `packages/db` and the root). It has no JavaScript API,
-  so `apps/web` keeps TypeScript 6 for `astro check`. Move it to 7 once `astro check` supports it.
-- `apps/web`: Astro 7, Tailwind 4, Lumen React, and static assets served by Cloudflare Workers.
-- `apps/api`: Hono Worker API on Cloudflare Workers.
-- `packages/db`: Drizzle schema for Cloudflare D1.
-- Auth is guest-first. The counter works locally without sign-in; email-code auth only saves and syncs data to an account.
-- No Supabase, no Vercel, no external hosted database.
+- pnpm 12 workspaces and Turborepo. `apps/web` stays on TypeScript 6 because `astro check` does not support 7 yet.
+  The root, `apps/api` and `packages/db` use TypeScript 7.
+- A static-assets Worker serves the site from `apps/web/wrangler.worker.jsonc`. An older Pages project is its
+  fallback origin.
+- `@santi020k/edge` is not used. The deployed site has no server code, and the API is history.
+- `@santi020k/site` is used only for its preview server and its audit of the built site. Its page shell needs
+  `@santi020k/lumen-astro` below 7, and this site uses Lumen 7. Consider the shell again when a Site release
+  accepts Lumen 7. Do not force the peer range.
 
-## Working Rules
+## Rules that must not change
 
-- Before making any code adjustment, read and apply `.agent/skills/code-standards/SKILL.md`; it captures the repo ESLint and TypeScript standards agents must follow.
-- Match the conventions from the sibling santi020k repos, especially `fenix`, `private-website`, and `unsaid`.
-- Use `@santi020k/eslint-config-basic`; do not create a new shared lint config.
-- Prefer Cloudflare-native services.
-- Keep date math timezone-safe. Use ISO `YYYY-MM-DD`, Temporal in API code, and established date helpers in web code.
-- Do not use ad hoc JavaScript `Date` arithmetic for residency counts.
-- Keep the app useful in guest mode.
-- Avoid heavy dependencies unless they clearly remove meaningful risk or complexity.
-- Do not ship half-baked integrations. Stub future features in docs or TODOs only when useful.
+**Day counting** (`apps/web/src/lib/app/dateMath.ts`)
 
-## UX Principles
+- Entry and exit days both count. Any day with presence in a country is one full day.
+- A trip without an exit date counts through today.
+- Each calendar day counts once per country, even when trips overlap. A travel day can count in two countries.
+- Trips are cut at the edges of the selected period: a calendar year, or the last 365 days including today.
+- The default threshold is 183 days with a 14-day warning. Each country can have its own.
+- Dates are `YYYY-MM-DD` calendar dates. Use the day numbers in `isoDate.ts`. Never do arithmetic on local-time
+  `Date` values, because time zones and clock changes would add or remove days.
 
-- First screen should be the actual counter experience, not a detached marketing landing page.
-- Marketing copy should support the tool, not interrupt it.
-- UI should feel calm, precise, travel-aware, and trustworthy.
-- Keep panels compact, scannable, and efficient for repeat use.
-- Cards use 8px radius unless a specific brand element needs a pill.
-- Respect `prefers-reduced-motion`.
-- Ensure content is visible without client JavaScript. Animation must enhance, not gate, content.
+**Saved data** (`apps/web/src/lib/app/localStore.ts`)
 
-## Brand Anchors
+People may have years of trips in their browser, and there is no other copy.
 
-- Primary violet: `#471AA0`.
-- Deep violet: `#4C1D95`.
-- Supporting purple: `#804BC4`.
-- Lavender: `#B579E6`.
-- Background: `#F8FAFC`.
-- Text: `#1F2937`.
-- Muted text: `#6B7280`.
-- Warning: `#EAB308`.
-- Success: `#14B8A6`.
-- Danger: `#DC2626`.
-- Font direction: Inter/system sans.
+- `nomad-counter:state` holds the current trips and thresholds.
+- `nomad-counter:trips` and `nomad-counter:home-countries` come from the original app. Read them, never write them.
+- Never drop a record because it looks wrong. Keep it, and tell the visitor.
+- `nomad-counter:locale` and `theme` hold the language and theme that the visitor chose.
+- Keep the CSV columns `countryCode,countryName,entryDate,exitDate,note`. Old exports must still import.
 
-See `docs/brand-guidelines.md` for the fuller brand system.
+**Copy**
 
-## Auth Model
+- The counter is a tracking aid, not tax, legal or immigration advice. Say "days", "threshold" and "counts".
+  Never say that someone is or is not a tax resident.
+- Be clear that the project is archived and that accounts and sync are gone.
+- Change English and Spanish together: `src/lib/copy`, `src/lib/app/i18n.ts` and `src/content`.
 
-The preferred auth flow is passwordless email code:
+**Addresses**
 
-1. User can use the counter without signing in.
-2. User enters email only when they want account sync.
-3. API creates and stores a short-lived one-time code.
-4. If `RESEND_API_KEY` is configured, the code is emailed.
-5. In local development only, missing email configuration may return `devCode` for testing.
-6. Successful verification creates a D1-backed session cookie.
+- Keep `/`, `/stats/`, `/privacy/`, `/terms/` and their `/es/` versions.
+- Keep `/og-image.png`, `/og-stats.png`, `/og-legal.png` and the icon files. Old links and bookmarks use them.
 
-Do not make auth a prerequisite for using core counter features.
+## Working on the site
 
-## Day Counting Rule
+- Pages in `src/pages` are thin. The content is in `src/components/pages`, and the counter in
+  `src/components/counter`.
+- Use Lumen components and tokens before writing new ones. `src/styles/lumen.css` imports only the component
+  styles that the site uses.
+- Content must be readable without JavaScript. Respect reduced motion.
+- The security policy is in `astro.config.ts` and `public/_headers`. A new inline script needs a hash there.
+- Social images and icons come from `og.config.mjs`. `pnpm --filter @nomad-counter/web generate:assets` writes
+  them, and a build does it first.
+- Read `.agent/skills/code-standards/SKILL.md` for code conventions and `docs/brand-guidelines.md` for the brand.
 
-Nomad Counter uses inclusive calendar-day counting:
-
-- Any calendar day with presence in a country counts as one full day.
-- Entry and exit dates both count.
-- Open-ended trips count through today.
-- The default threshold is 183 days, but each tracked country can override it.
-
-## Quality Gate
-
-Before considering work complete, run:
+## Quality gate
 
 ```sh
-pnpm lint
-pnpm check
-pnpm test
-pnpm build
-pnpm knip
-pnpm spellcheck
+quality doctor
+quality check
 ```
 
-For UI changes, also inspect at mobile and desktop widths.
+`quality check` runs Pawl, types, spelling, unused code, unit tests, the build, the social image and link audits,
+and the browser tests. For UI changes, also look at the pages at 360, 768 and 1440 pixels in both themes.
 
-## Project Skills
+| Command                                      | Use                                               |
+| -------------------------------------------- | ------------------------------------------------- |
+| `pnpm dev`                                   | Work on the site at `http://localhost:4321`.      |
+| `pnpm --filter @nomad-counter/web test:unit` | Counting, CSV, storage and form tests.            |
+| `pnpm --filter @nomad-counter/web test:e2e`  | Browser tests of the built site. Build first.     |
+| `pnpm --filter @nomad-counter/web preview`   | Serve the built site with its production headers. |
+| `pnpm lighthouse`                            | Desktop and phone Lighthouse audits. Build first. |
 
-Project-local skills live in `.agent/skills/`. They were copied from the `unsaid` workflow and adapted for Nomad Counter where the app differs:
+## Releases and deployment
 
-- `code-standards` for the mandatory ESLint, TypeScript, and package convention workflow before code adjustments.
-- `seo`, `accessibility`, `testing`, and `maintenance` for quality workflows.
-- `web-design`, `ui-ux-pro-max`, `creating-components`, and accessibility lint skills for UI implementation and review.
-- `adding-pages`, `add-content`, and `content-collections` for future static pages or structured content.
-- `automation-scripts` for generated assets and project utilities.
-
-Prefer these local skills before inventing a new workflow.
-
-## Deployment Notes
-
-- The public web subdomain is served by a static Worker route. The original Pages project is the fallback origin.
-- API deploys to Cloudflare Workers.
-- DB is Cloudflare D1.
-- Production email-code auth requires `RESEND_API_KEY`.
-- Do not deploy a production auth flow that relies on local `devCode` behavior.
-
-## Useful Files
-
-- `README.md`: project setup and deployment.
-- `docs/brand-guidelines.md`: brand, palette, tone, logo use.
-- `docs/ai-collaboration.md`: AI workflow and prompting notes.
-- `.agent/skills/`: project-local workflows copied from `unsaid` and adapted for this app.
-- `llms.txt`: compact LLM-readable project brief.
+- Describe a change for visitors in `.changeset/`. `quality release` prepares the version and `CHANGELOG.md`.
+- `.github/workflows/deploy.yml` deploys `apps/web` from `main` and checks the live revision in `/release.json`.
+- Deploy only when the user asks.
 
 ## Code quality
 
