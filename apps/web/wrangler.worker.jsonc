@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nomad-counter-web",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "nomad.santi020k.com/*", "zone_name": "santi020k.com" }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

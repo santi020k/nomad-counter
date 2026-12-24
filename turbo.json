@@ -4,15 +4,11 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".astro/**"],
-      "env": ["PUBLIC_API_URL"]
+      "outputs": ["dist/**", ".astro/**"]
     },
     "dev": {
       "cache": false,
       "persistent": true
-    },
-    "lint": {
-      "inputs": ["**/*.{ts,tsx,js,mjs,cjs,astro}", "eslint.config.js", "tsconfig.json"]
     },
     "check": {
       "dependsOn": ["^build"],
@@ -21,6 +17,7 @@
     "test": {
       "dependsOn": ["^build"],
       "cache": false,
+      "passThroughEnv": ["PLAYWRIGHT_PORT", "PORT"],
       "outputs": ["playwright-report/**", "test-results/**", "coverage/**"]
     },
     "deploy": {

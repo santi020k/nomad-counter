@@ -1,0 +1,57 @@
+# Spelling policy for Tilde, imported from the former CSpell configuration.
+# Accept a project word with `pnpm exec tilde ignore <word>`, or `tilde: ignore <word>` in one file.
+languages = ["en"]
+require-accents = false
+min-word-length = 4
+words = [
+    "Astro",
+    "autorun",
+    "Cloudflare",
+    "Drizzle",
+    "Hono",
+    "iCal",
+    "lhci",
+    "lighthouserc",
+    "llms",
+    "Santi",
+    "Santiago",
+    "Supabase",
+    "webmanifest",
+    "workerd",
+    "Wrangler",
+    "Lede",
+    "Rica",
+    "commitprompt",
+    "domutils",
+    "Kiritimati",
+]
+
+[files]
+exclude = [
+    "node_modules",
+    "dist",
+    ".astro",
+    ".turbo",
+    ".wrangler",
+    "pnpm-lock.yaml",
+    ".agent",
+]
+hidden = false
+
+# Files that hold Spanish copy, or test it.
+[[overrides]]
+files = [
+    "apps/web/og.config.mjs",
+    "apps/web/src/legal/privacy.es.md",
+    "apps/web/src/legal/terms.es.md",
+    "apps/web/src/lib/app/i18n.ts",
+    "apps/web/src/lib/app/*.test.ts",
+    "apps/web/src/lib/copy/es.ts",
+    "apps/web/src/lib/countries.ts",
+    "apps/web/src/lib/*.test.ts",
+    "apps/web/src/lib/site.ts",
+    "apps/web/tests/",
+]
+languages = ["en", "es"]
+# Spanish words that its dictionary does not list.
+words = ["configurables", "defínelos", "EEUU", "impórtalo"]

@@ -1,0 +1,91 @@
+name: Deploy production
+
+on:
+  # Every main update runs the plan. `quality deploy` compares the site with its last recorded
+  # deployment, so a commit that no site input uses installs and builds nothing, and a change
+  # whose deployment failed stays pending until a run deploys it. Do not add path filters: the
+  # `deploy` section of quality.yml lists the site inputs.
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy even if the site has not changed since its last deployment, for example after rotating a secret.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # The retired API and its database are not deployed; only the static site is.
+    name: Deploy web
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: read
+      deployments: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The last deployed commit can be many commits back.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Quality
+        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+
+      - name: Find what changed since the last deployment
+        id: plan
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=(deploy plan --target web --github-output)
+          if [ "$FORCE" = true ]; then
+            args+=(--force)
+          fi
+          quality "${args[@]}"
+
+      - uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        if: steps.plan.outputs.web == 'true'
+        with:
+          cache-save: default-branch
+          node-version-file: .node-version
+          task-cache-path: .turbo/cache
+          task-cache-key: deploy
+
+      - name: Build the site
+        if: steps.plan.outputs.web == 'true'
+        run: quality deploy build --target web
+
+      # Runs the steps of the `web` target in quality.yml: writes release.json, deploys the Worker
+      # route, checks that the pages answer and serve this commit, and records the deployment.
+      - name: Deploy and check the live site
+        if: steps.plan.outputs.web == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          quality deploy run --target web --skip-build --force
+
+      # The deployment is already recorded, so a failure here reports the live site and does not
+      # hold the next deployment back.
+      - name: Inspect the live metadata
+        if: steps.plan.outputs.web == 'true'
+        uses: santi020k/quality/actions/inspect-metadata@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        with:
+          urls: https://nomad.santi020k.com/
+          sitemap: "true"
+          og-version: 2.0.1
+          node-version: ""

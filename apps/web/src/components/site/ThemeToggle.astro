@@ -1,0 +1,62 @@
+---
+interface Props {
+  label: string
+}
+
+const { label } = Astro.props
+---
+
+<button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label={label} title={label} hidden>
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path
+      d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+    ></path>
+  </svg>
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"></path>
+  </svg>
+</button>
+
+<script>
+  import { themeStorageKey } from '@/lib/locale'
+
+  const root = document.documentElement
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle')
+
+  const readTheme = (): string | null => {
+    try {
+      return localStorage.getItem(themeStorageKey)
+    } catch {
+      return null
+    }
+  }
+
+  const showTheme = (isDark: boolean): void => {
+    root.dataset.theme = isDark ? 'dark' : 'light'
+    button?.setAttribute('aria-checked', String(isDark))
+  }
+
+  button?.addEventListener('click', () => {
+    const isDark = root.dataset.theme !== 'dark'
+
+    try {
+      localStorage.setItem(themeStorageKey, isDark ? 'dark' : 'light')
+    } catch {
+      // The theme still changes for this visit.
+    }
+
+    if (reducedMotion.matches || !('startViewTransition' in document)) showTheme(isDark)
+    else document.startViewTransition(() => showTheme(isDark))
+  })
+
+  // Follow the system until the visitor picks a theme.
+  systemDark.addEventListener('change', event => {
+    if (!readTheme()) showTheme(event.matches)
+  })
+
+  button?.setAttribute('aria-checked', String(root.dataset.theme === 'dark'))
+  button?.removeAttribute('hidden')
+</script>

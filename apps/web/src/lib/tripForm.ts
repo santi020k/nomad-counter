@@ -1,89 +1,84 @@
-import { isValidIsoDate, todayIsoDate } from './isoDate'
 import type { Messages } from './app/i18n'
+import type { HomeCountryInput } from './app/types'
+import { isValidIsoDate, todayIsoDate } from './isoDate'
 
-export const escapeHtml = (s: string): string => s
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;')
+const EARLIEST_DATE = '1900-01-01'
+const LATEST_DATE = '2100-12-31'
 
-/** Regional-indicator pair for ISO 3166-1 alpha-2 (e.g. AR → 🇦🇷). */
-export const countryCodeToFlagEmoji = (code: string): string => {
-  const normalized = code.trim().toUpperCase()
-
-  if (normalized.length !== 2) {
-    return ''
-  }
-
-  const a = normalized.codePointAt(0)
-  const b = normalized.codePointAt(1)
-
-  if (a === undefined || b === undefined) {
-    return ''
-  }
-
-  if (a < 65 || a > 90 || b < 65 || b > 90) {
-    return ''
-  }
-
-  const base = 0x1F1E6 - 65
-
-  return String.fromCodePoint(base + a, base + b)
-}
-
-interface TripFormInput {
+export interface TripFormValues {
+  countryCode: string
   entryDate: string
   exitDate: string
-  messages?: Messages
   openEnded: boolean
 }
 
-type TripFormResult = { ok: true, exitDate: string | null, hint?: string } | {
-  ok: false
-  error: string
+export type TripField = 'country' | 'entryDate' | 'exitDate'
+
+type TripFormResult =
+  { ok: true; exitDate: string | null; startsLater: boolean } | { ok: false; error: string; field: TripField }
+
+const isSupportedDate = (value: string): boolean =>
+  isValidIsoDate(value) && value >= EARLIEST_DATE && value <= LATEST_DATE
+
+/** The rules shared by the trip form and CSV rows: real dates, in order, with an exit unless the stay is open. */
+export const validateTripForm = (
+  values: TripFormValues,
+  messages: Messages,
+  today = todayIsoDate()
+): TripFormResult => {
+  const entryDate = values.entryDate.trim()
+  const exitDate = values.exitDate.trim()
+
+  if (!values.countryCode) return { ok: false, error: messages.countryRequired, field: 'country' }
+
+  if (!entryDate) return { ok: false, error: messages.entryDateRequired, field: 'entryDate' }
+
+  if (!isSupportedDate(entryDate)) return { ok: false, error: messages.entryDateInvalid, field: 'entryDate' }
+
+  const startsLater = entryDate > today
+
+  if (values.openEnded) return { ok: true, exitDate: null, startsLater }
+
+  if (!exitDate) return { ok: false, error: messages.exitDateRequired, field: 'exitDate' }
+
+  if (!isSupportedDate(exitDate)) return { ok: false, error: messages.exitDateInvalid, field: 'exitDate' }
+
+  if (exitDate < entryDate) return { ok: false, error: messages.exitDateBeforeEntry, field: 'exitDate' }
+
+  return { ok: true, exitDate, startsLater }
 }
 
-/**
- * Client-side rules aligned with API `tripSchema` in apps/api/src/routes/trips.ts
- * (exit on or after entry when exit is set).
- */
-export const validateTripForm = (input: TripFormInput): TripFormResult => {
-  const messages = input.messages
-  const entryDate = input.entryDate.trim()
-  const exitRaw = input.exitDate.trim()
-  const openEnded = input.openEnded
+export const MAX_THRESHOLD_DAYS = 366
+export const MAX_WARNING_DAYS = 90
 
-  if (!entryDate) {
-    return { ok: false, error: messages?.entryDateRequired ?? 'Entry date is required.' }
-  }
+export type ThresholdField = 'country' | 'threshold' | 'warning'
 
-  if (!isValidIsoDate(entryDate)) {
-    return { ok: false, error: messages?.entryDateInvalid ?? 'Entry date is not a valid calendar date.' }
-  }
+interface ThresholdFormValues {
+  countryCode: string
+  thresholdDays: string
+  warningDays: string
+}
 
-  if (openEnded) {
-    if (entryDate > todayIsoDate()) {
-      return { ok: true, exitDate: null, hint: messages?.futureEntryHint ?? 'Future entry; double-check.' }
-    }
+type ThresholdFormResult =
+  | { ok: true; days: Pick<HomeCountryInput, 'thresholdDays' | 'warningDays'> }
+  | { ok: false; error: string; field: ThresholdField }
 
-    return { ok: true, exitDate: null }
-  }
+const readWholeDays = (value: string, minimum: number, maximum: number): number | undefined => {
+  const days = /^\d+$/.test(value.trim()) ? Number(value) : Number.NaN
 
-  if (!exitRaw) {
-    return { ok: false, error: messages?.exitDateRequired ?? 'Exit date is required unless "Currently there" is checked.' }
-  }
+  return days >= minimum && days <= maximum ? days : undefined
+}
 
-  if (!isValidIsoDate(exitRaw)) {
-    return { ok: false, error: messages?.exitDateInvalid ?? 'Exit date is not a valid calendar date.' }
-  }
+export const validateThresholdForm = (values: ThresholdFormValues, messages: Messages): ThresholdFormResult => {
+  if (!values.countryCode) return { ok: false, error: messages.countryRequired, field: 'country' }
 
-  if (exitRaw < entryDate) {
-    return { ok: false, error: messages?.exitDateBeforeEntry ?? 'Exit date must be on or after entry date.' }
-  }
+  const thresholdDays = readWholeDays(values.thresholdDays, 1, MAX_THRESHOLD_DAYS)
 
-  if (entryDate > todayIsoDate()) {
-    return { ok: true, exitDate: exitRaw, hint: messages?.futureEntryHint ?? 'Future entry; double-check.' }
-  }
+  if (thresholdDays === undefined) return { ok: false, error: messages.thresholdInvalid, field: 'threshold' }
 
-  return { ok: true, exitDate: exitRaw }
+  const warningDays = readWholeDays(values.warningDays, 0, MAX_WARNING_DAYS)
+
+  if (warningDays === undefined) return { ok: false, error: messages.warningInvalid, field: 'warning' }
+
+  return { ok: true, days: { thresholdDays, warningDays } }
 }

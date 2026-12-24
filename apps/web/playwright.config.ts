@@ -1,22 +1,28 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const port = process.env.PLAYWRIGHT_PORT ?? '4322'
+const port = process.env.PLAYWRIGHT_PORT ?? '4398'
 const baseURL = `http://127.0.0.1:${port}`
+const isCi = Boolean(process.env.CI)
 
 export default defineConfig({
   testDir: './tests',
   timeout: 30_000,
   fullyParallel: true,
-  reporter: [['html', { open: 'never' }]],
+  forbidOnly: isCi,
+  retries: isCi ? 2 : 0,
+  workers: isCi ? 1 : '50%',
+  reporter: isCi ? [['github'], ['line']] : [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL,
     trace: 'on-first-retry'
   },
+  // Tests the built site, so run `pnpm build` first. quality.yml does that before this task.
   webServer: {
-    command: `pnpm run dev --host 127.0.0.1 --port ${port}`,
+    command: 'node scripts/serve-static.mjs',
+    env: { PORT: port },
     url: baseURL,
     reuseExistingServer: false,
-    timeout: 120_000
+    timeout: 30_000
   },
   projects: [
     {

@@ -1,0 +1,46 @@
+---
+import { type Locale, locales, localizedPath } from '@/lib/locale'
+
+interface Props {
+  label: string
+  locale: Locale
+  /** The page's address in the default language. */
+  path: string
+}
+
+const { label, locale, path } = Astro.props
+const names: Record<Locale, string> = { en: 'English', es: 'Español' }
+---
+
+<ul class="languages" aria-label={label}>
+  {locales.map(target => (
+    <li>
+      <a
+        class="languages__link"
+        href={localizedPath(path, target)}
+        hreflang={target}
+        lang={target}
+        title={names[target]}
+        data-locale={target}
+        aria-current={target === locale ? 'true' : undefined}
+      ><span aria-hidden="true">{target.toUpperCase()}</span><span class="sr-only">{names[target]}</span></a>
+    </li>
+  ))}
+</ul>
+
+<script>
+  import { localeStorageKey } from '@/lib/locale'
+
+  // Remembers the choice, so the next visit opens in the same language.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-locale]')) {
+    link.addEventListener('click', () => {
+      link.hash = window.location.hash
+
+      try {
+        localStorage.setItem(localeStorageKey, link.dataset.locale ?? 'en')
+      } catch {
+        // The link still works without the preference.
+      }
+    })
+  }
+</script>

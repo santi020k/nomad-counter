@@ -1,3 +1,5 @@
+# Preserved source. The Worker was turned off and its database was deleted in October 2026.
+# Use this file for `wrangler dev` with a local database only. Do not deploy it.
 name = "nomad-counter-api"
 main = "src/index.ts"
 compatibility_date = "2026-04-26"
@@ -6,7 +8,8 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "nomad-counter-db"
-database_id = "8d8d0917-8c69-4b53-8875-dcbabd640aaf"
+# The original database no longer exists. Local development needs an ID, but any value works.
+database_id = "00000000-0000-0000-0000-000000000000"
 migrations_dir = "migrations"
 
 [vars]
@@ -16,9 +19,7 @@ AUTH_EMAIL_FROM = "Nomad Counter <login@nomad.santi020k.com>"
 
 # Local development values are loaded from apps/api/.dev.vars.
 # Optional: NOMAD_DEV_EXPOSE_LOGIN_CODE=true in .dev.vars to return the OTP in JSON when
-# email is skipped (missing RESEND). Never set this in production.
-# Production secret is set with:
-#   pnpm --filter @nomad-counter/api exec wrangler secret put RESEND_API_KEY
+# email is skipped (missing RESEND).
 
 [dev]
 port = 8787

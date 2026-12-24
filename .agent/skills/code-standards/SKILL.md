@@ -1,80 +1,37 @@
 ---
 name: Code Standards
-description: Use this before making code adjustments in Nomad Counter. It summarizes the repository ESLint setup, TypeScript expectations, package-specific conventions, and verification commands agents must follow for web, API, DB, and test changes.
+description: Use this before changing code in Nomad Counter. It covers linting, TypeScript, components, styles and tests.
 ---
 
-# Code Standards Skill
+# Code standards
 
-Use this skill at the start of any implementation, refactor, bug fix, or test change. Treat the local ESLint configs as the source of truth:
+[`AGENTS.md`](../../../AGENTS.md) has the product rules. This file covers how the code is written.
 
-- `apps/web/eslint.config.js`
-- `apps/api/eslint.config.js`
-- `packages/db/eslint.config.js`
-- `package.json` and the relevant workspace `package.json`
+## Tools
 
-## Baseline
+- [Pawl](https://pawl.santi020k.com) runs the shared rules and formatting through Biome. The settings are in
+  `pawl.config.json` and `biome.json`. Do not add another linter or formatter.
+- Fix the code before you change a rule. An override must cover few files and say why it exists.
+- Run `pnpm lint` to check and `pnpm lint:fix` to fix.
 
-- Use the existing flat ESLint configs. Do not introduce a new shared lint config.
-- Keep `@santi020k/eslint-config-basic` as the base standard.
-- Add framework rules only through the existing package adapters:
-  - Web: `@santi020k/eslint-config-astro`, `@santi020k/eslint-config-react`, and Playwright rules from `@santi020k/eslint-config-basic`.
-  - API: `@santi020k/eslint-config-hono`.
-  - DB: `@santi020k/eslint-config-basic`.
-- Keep TypeScript project-aware linting enabled with the package `tsconfigRootDir`.
-- Prefer fixing code to relaxing rules. Any rule override must be narrow, named, and justified by the surrounding package pattern.
+## TypeScript
 
-## Coding Standards
+- Describe data at its edges: storage, CSV files and forms. Data that comes from outside is `unknown` until a
+  function checks it.
+- Avoid `any`, casts that hide a problem, promises that nobody handles, and errors that disappear.
+- Keep calculations in `src/lib` as plain functions that take `today` as a value. Components only call them.
+- Read the current time in one place, `todayIsoDate()`, so tests can set the date.
 
-- Write TypeScript-first code with explicit data shapes at module boundaries.
-- Avoid `any`, unsafe casts, floating promises, unused exports, dead code, and broad exception swallowing.
-- Keep imports tidy and use workspace packages instead of relative cross-package reaches.
-- Keep functions small enough that validation, data mapping, and side effects are easy to inspect.
-- Prefer existing helpers and local patterns before adding abstractions or dependencies.
-- Do not add heavy dependencies unless they clearly reduce meaningful risk or complexity.
-- Use ISO `YYYY-MM-DD` strings for calendar data. In API code, use Temporal helpers for date math. Do not use ad hoc JavaScript `Date` arithmetic for residency counts.
+## Components and styles
 
-## Package Notes
+- React is only for the counter. Everything else is Astro without client JavaScript.
+- Use Lumen components, then CSS modules for the counter and the page's own `<style>` block in Astro files.
+- Use the tokens in `src/styles/global.css` for colors. Check both themes.
+- Corners have an 8px radius. Do not put cards inside cards.
+- Text for visitors goes in the English and Spanish copy files, never in a component.
 
-### Web
+## Tests
 
-- Astro pages should stay thin and compose components, shared controls, and `src/lib` behavior.
-- Tailwind 4 class linting is configured through `better-tailwindcss`; unknown-class checking is currently disabled, so manually verify class names and responsive states.
-- `.astro` files intentionally allow `@typescript-eslint/no-unsafe-return` because Astro template typing can be noisy. Do not expand that exception to other files.
-- Playwright lint rules apply to `apps/web/tests/**/*.ts`.
-- Run `astro sync` through the existing `prelint` flow before web linting.
-
-### API
-
-- Route code should match the Hono Worker style already in `apps/api/src`.
-- Keep Cloudflare-native primitives, D1 persistence, and email-code auth behavior.
-- Never return local `devCode` behavior from production paths.
-- Validate request and response data at route boundaries.
-
-### DB
-
-- Keep Drizzle schema and migration source focused in `packages/db`.
-- Use `packages/db/tsconfig.eslint.json` for project-aware linting.
-- Avoid runtime dependencies in the DB package unless they belong in schema/query helpers.
-
-## Verification
-
-Use the narrowest relevant command while iterating:
-
-```sh
-pnpm --filter @nomad-counter/web lint
-pnpm --filter @nomad-counter/api lint
-pnpm --filter @nomad-counter/db lint
-```
-
-Before substantial work is complete, run the repo quality gate from `AGENTS.md`:
-
-```sh
-pnpm lint
-pnpm check
-pnpm test
-pnpm build
-pnpm knip
-pnpm spellcheck
-```
-
-For UI changes, also inspect mobile and desktop widths.
+- Put unit tests next to the code as `*.test.ts`. Cover period edges, leap days, overlaps and broken input.
+- Browser tests are in `apps/web/tests` and open the built site. Find elements by role and name.
+- A bug fix needs a test that fails without it.

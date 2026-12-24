@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { getCopy } from '@/lib/copy'
+import { type Locale, localizedPath } from '@/lib/locale'
+import { notFoundMetadata } from '@/lib/site'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const { notFound } = getCopy(locale)
+---
+
+<BaseLayout locale={locale} metadata={notFoundMetadata(locale)} path="/">
+  <article class="shell document">
+    <h1>{notFound.title}</h1>
+    <p class="lead">{notFound.body}</p>
+    <p><a class="action-link" href={localizedPath('/', locale)}>{notFound.home}</a></p>
+  </article>
+</BaseLayout>

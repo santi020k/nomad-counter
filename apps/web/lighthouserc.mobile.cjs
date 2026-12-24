@@ -1,20 +1,11 @@
+const { ci } = require('./lighthouserc.cjs')
+
+// Without a preset, Lighthouse emulates a mid-range phone on a slow connection.
 module.exports = {
   ci: {
-    collect: {
-      url: ['http://localhost:4321/'],
-      startServerCommand: 'pnpm run dev --host 127.0.0.1',
-      startServerReadyPattern: 'Local',
-      settings: {
-        preset: 'desktop',
-        emulatedFormFactor: 'mobile'
-      },
-      numberOfRuns: 1
-    },
+    collect: { ...ci.collect, settings: {} },
     assert: {
-      assertions: {
-        'categories:accessibility': ['error', { minScore: 0.9 }],
-        'categories:seo': ['error', { minScore: 0.9 }]
-      }
+      assertions: { ...ci.assert.assertions, 'categories:performance': ['error', { minScore: 0.9 }] }
     }
   }
 }

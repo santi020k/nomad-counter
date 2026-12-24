@@ -1,35 +1,36 @@
 {
   "name": "@nomad-counter/db",
-  "version": "1.0.0",
-  "description": "Drizzle schema and D1 helpers for Nomad Counter.",
+  "version": "1.1.0",
   "private": true,
+  "description": "Preserved Drizzle schema of the Nomad Counter API. The production database was deleted.",
   "license": "MIT",
-  "type": "module",
   "sideEffects": false,
-  "engines": {
-    "node": ">=22"
-  },
-  "types": "./dist/index.d.ts",
+  "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist", "drizzle"],
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "drizzle"
+  ],
   "scripts": {
     "build": "tsc",
     "check": "tsc --noEmit",
-    "lint": "eslint . --quiet",
-    "lint:fix": "eslint . --fix --quiet",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
-    "drizzle-orm": "^0.45.2"
+    "drizzle-orm": "^0.45.4"
   },
   "devDependencies": {
-    "@santi020k/eslint-config-basic": "^1.5.0",
-    "drizzle-kit": "^0.31.10",
-    "typescript": "^6.0.3"
+    "@cloudflare/workers-types": "5.20261217.1",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

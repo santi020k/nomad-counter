@@ -1,12 +1,9 @@
-import { getCookie, setCookie } from 'hono/cookie'
-import type { Context, Env, MiddlewareHandler } from 'hono'
-
-import { and, eq, gt } from 'drizzle-orm'
-
-import { createDb } from './db.js'
-import type { Bindings, Variables } from '../types.js'
-
 import { sessions, users } from '@nomad-counter/db'
+import { and, eq, gt } from 'drizzle-orm'
+import type { Context, Env, MiddlewareHandler } from 'hono'
+import { getCookie, setCookie } from 'hono/cookie'
+import type { Bindings, Variables } from '../types.js'
+import { createDb } from './db.js'
 
 const encoder = new TextEncoder()
 
@@ -48,7 +45,7 @@ export const clearSessionCookie = <T extends BoundEnv>(c: Context<T>) => {
   })
 }
 
-export const requireUser: MiddlewareHandler<{ Bindings: Bindings, Variables: Variables }> = async (c, next) => {
+export const requireUser: MiddlewareHandler<{ Bindings: Bindings; Variables: Variables }> = async (c, next) => {
   const sessionId = getCookie(c, getSessionCookieName(c))
 
   if (!sessionId) {

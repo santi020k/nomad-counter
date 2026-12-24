@@ -1,149 +1,106 @@
-# Nomad Counter
+<h1 align="center">
+  <a href="https://nomad.santi020k.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
+      <img src="docs/assets/readme/hero-light.svg" alt="Nomad Counter. Count the days you spend in each country." width="1200">
+    </picture>
+  </a>
+</h1>
 
-> **Project status:** retired. The public website is a read-only showcase. Account tracking, sign-in, sync, and live statistics are unavailable, and the production database has been deleted. Preserve the original app/API source as project history; do not recreate the database or deploy the API. Publish only `@nomad-counter/web`. The original architecture notes below describe the former app.
+<p align="center">
+  <a href="https://nomad.santi020k.com/">Open the counter</a>
+  ·
+  <a href="https://nomad.santi020k.com/es/">En español</a>
+  ·
+  <a href="#how-days-are-counted">How days are counted</a>
+  ·
+  <a href="#run-it-locally">Run it locally</a>
+  ·
+  <a href="https://santi020k.com/projects/">More projects</a>
+</p>
 
+> [!NOTE]
+> This project is archived. The counter stays online at
+> [nomad.santi020k.com](https://nomad.santi020k.com/) and works in your browser. Accounts, sync and
+> live statistics ended in October 2026, and no new features are planned.
 
-Personal web app for tracking calendar days spent in countries where tax residency exposure matters.
+I built Nomad Counter while living as a digital nomad. I needed a simple record of where I had stayed
+and how many calendar days I had spent in each country. When I left nomad life and started a family,
+I retired the service and kept the counter that solved the original problem.
 
-## Stack
+<a href="https://nomad.santi020k.com/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/counter-dark.webp">
+    <img src="docs/assets/readme/counter-light.webp" alt="The counter with an add-trip form, day totals for Colombia, Spain and Portugal, and a travel log." width="1200">
+  </picture>
+</a>
 
-- pnpm 10 workspaces + Turborepo
-- Node 22+, TypeScript 6, ESLint 10
-- `apps/web`: Astro 6, Tailwind 4, Cloudflare Pages
-- `apps/api`: Hono on Cloudflare Workers
-- `packages/db`: Drizzle schema for Cloudflare D1
-- Auth: guest-first local mode plus first-party email-code sessions backed by D1
+## What it does
 
-The app intentionally has no Supabase and no Vercel. You can use the counter without signing in; trips stay in local browser storage. Email-code sign-in exists only to save that data to an account and sync it across devices.
+- **Keeps a travel log.** Add, edit or remove trips. Leave a trip open while you are still in the country.
+- **Counts days by country.** See the current year, an earlier year or the last 365 days.
+- **Compares days with a threshold.** The default is 183 days. Each country can have its own, with an early warning.
+- **Moves your trips.** Export a CSV and import it in another browser. Importing it twice does not duplicate trips.
+- **Speaks English and Spanish**, in light and dark themes.
 
-## Architecture
+Your trips stay in the browser you use. Nothing is sent to a server, so clearing the browser's site data
+deletes them. Export a CSV if you want a copy.
 
-```text
-nomad-counter/
-├── apps/
-│   ├── web/                 # Astro frontend deployed to Cloudflare Pages
-│   │   ├── src/pages/       # Route files; pages compose focused components
-│   │   ├── src/components/  # Shared UI plus feature components
-│   │   ├── src/lib/         # Browser behavior, validation, and country data
-│   │   ├── src/styles/      # Global tokens and page-level CSS
-│   │   └── tests/           # Playwright SEO, accessibility, and flow tests
-│   └── api/                 # Hono Worker API deployed to Cloudflare Workers
-│       ├── src/routes/      # Auth, countries, trips, and summary endpoints
-│       └── src/lib/         # D1, email, HTTP, and timezone-safe date helpers
-├── packages/
-│   └── db/                  # Drizzle schema and D1 migration source
-├── docs/                    # Brand and AI collaboration notes
-└── .agent/skills/           # Project-local AI workflow guides
-```
+## How days are counted
 
-The frontend is guest-first. `apps/web/src/pages/index.astro` is deliberately thin: it imports the home feature components in `apps/web/src/components/home/`, the shared form controls in `apps/web/src/components/forms/`, and the behavior bootstrap in `apps/web/src/lib/app.ts`. The first screen remains the usable counter experience, with marketing sections kept secondary.
+- Entry and exit days both count. May 10 to May 12 is three days.
+- Each date counts once per country, even when two trips overlap.
+- A travel day can count in two countries, because you were in both.
+- An open trip counts through today.
+- Dates are calendar dates. Time zones and clock changes never add or remove a day.
 
-The API owns persistence and account sync. Route handlers use the shared Drizzle schema from `packages/db`, Cloudflare D1 for storage, and passwordless email-code sessions. Date-sensitive residency counting stays ISO-string based; API date math uses Temporal helpers, while frontend display and local summaries avoid ad hoc timezone-sensitive arithmetic.
+The counter is a tracking aid. It cannot tell you where you are a tax resident, and some rules do not
+count days at all. Confirm the rules that apply to you with a qualified advisor.
 
-## Local Dev
+## Run it locally
+
+You need Node.js 22.23.4 or newer and pnpm 12.
 
 ```sh
 pnpm install
-cp .env.example .env
-cp apps/api/.dev.vars.example apps/api/.dev.vars
 pnpm dev
 ```
 
-The web app runs on `http://localhost:4321`; the API runs on `http://localhost:8787`.
+Open [localhost:4321](http://localhost:4321/). The website is all you need to run the counter.
 
-## Environment
+### Check a change
 
-Root `.env`:
-
-```sh
-PUBLIC_API_URL=http://localhost:8787
-```
-
-`apps/api/.dev.vars`:
+The repository uses [Quality](https://quality.santi020k.com/) to run every check: lint, types, spelling,
+unused code, tests, the build, links, social images and accessibility.
 
 ```sh
-ALLOWED_ORIGINS=http://localhost:4321
-RESEND_API_KEY=
+pnpm --filter @nomad-counter/web test:install
+pnpm exec quality check
 ```
 
-Production secrets:
+## What is in the repository
+
+| Path                         | What it is                                                                                     |
+| ---------------------------- | ---------------------------------------------------------------------------------------------- |
+| [`apps/web`](apps/web)       | The website and counter, built with Astro, React and [Lumen UI](https://lumen.santi020k.com/). |
+| [`apps/api`](apps/api)       | Preserved source of the API for sign-in and sync. It is not deployed.                          |
+| [`packages/db`](packages/db) | Preserved database schema. The production database was deleted.                                |
+
+The [project history](https://nomad.santi020k.com/#history) shows the original interface. The
+[AGENTS.md](AGENTS.md) guide has the rules for changing the code, and the
+[brand guidelines](docs/brand-guidelines.md) cover the logo, colors and voice.
+
+### Deploy the website
+
+A push to `main` deploys the site through [`deploy.yml`](.github/workflows/deploy.yml). To deploy from a
+computer that is signed in to Cloudflare, run:
 
 ```sh
-pnpm --filter @nomad-counter/api exec wrangler secret put RESEND_API_KEY
+pnpm deploy:web
 ```
 
-If `RESEND_API_KEY` is missing in local development, `/api/auth/request-code` returns a `devCode` in the JSON response so the auth flow can be tested without sending email.
+The address is set in [`wrangler.worker.jsonc`](apps/web/wrangler.worker.jsonc). Do not deploy the API.
 
-Cloudflare deploy variables/secrets:
+## License
 
-- `CLOUDFLARE_ACCOUNT_ID`
-- `CLOUDFLARE_API_TOKEN` (requires: `Account.Pages:Edit`, `Account.Worker Scripts:Edit`, `Account.D1:Edit`, `User.User Details:Read`, `User.Memberships:Read`)
-- `CLOUDFLARE_D1_DATABASE_ID`
-- `PUBLIC_API_URL=https://api.nomad.santi020k.com`
-- `RESEND_API_KEY`
-- `AUTH_EMAIL_FROM`
-
-## Day Counting Rule
-
-Nomad Counter uses an inclusive calendar-day rule: any calendar day with presence in a country counts as one full day. Entry and exit dates both count. Open-ended trips count through today.
-
-Date math uses `Temporal` in the API and ISO `YYYY-MM-DD` strings end to end, avoiding timezone-sensitive JavaScript `Date` arithmetic for residency counts.
-
-## Features
-
-- Track one or more home/exposure countries
-- Per-country threshold and warning range
-- Trips with entry date, exit date, country, and open-ended “currently there” support
-- Current calendar-year and rolling-365-day views
-- CSV import and export
-- Guest mode with local browser storage
-- Email-code sign-in for account sync
-- `/stats` placeholder for future non-PII aggregate stats
-
-Deferred: iCal/Google Calendar import, map heatmap, PWA offline sync, and richer “what if?” planning.
-
-## Deploy
-
-Create D1 once:
-
-```sh
-pnpm --filter @nomad-counter/api exec wrangler d1 create nomad-counter-db
-```
-
-Put the returned database id into `apps/api/wrangler.toml` or provide it to CI as `CLOUDFLARE_D1_DATABASE_ID`.
-
-Deploy both API and web:
-
-```sh
-pnpm run deploy
-```
-
-Cloudflare targets:
-
-- Web: `nomad.santi020k.com` via Cloudflare Pages project `nomad-counter`
-- API: Worker `nomad-counter-api`, route such as `api.nomad.santi020k.com/*`
-- DB: Cloudflare D1 `nomad-counter-db`
-
-Production operations assume Cloudflare-managed HTTPS, edge availability, and Workers/Pages latency. Validate the
-200 ms p95 API target with Cloudflare Analytics or an external monitor after deployment; the repository enforces code
-quality and deployment shape, while the live SLO must be measured in production.
-
-## Quality
-
-```sh
-pnpm lint
-pnpm check
-pnpm test
-pnpm build
-pnpm spellcheck
-pnpm knip
-```
-
-## Project Guides
-
-- `AGENTS.md`: canonical instructions for AI coding agents.
-- `CLAUDE.md`: Claude-compatible pointer to the agent rules.
-- `llms.txt`: compact LLM-readable project brief.
-- `docs/brand-guidelines.md`: brand identity, voice, color, logo, UI, SEO, and accessibility guidance.
-- `docs/ai-collaboration.md`: practical workflow for using AI on this project.
-- `.agent/skills/seo/SKILL.md`: SEO skill adapted from the `unsaid` workflow.
+[MIT](LICENSE) © [Santiago Molina](https://santi020k.com/)

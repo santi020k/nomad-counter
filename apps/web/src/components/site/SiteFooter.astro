@@ -1,0 +1,36 @@
+---
+import { getCopy } from '@/lib/copy'
+import { authorUrl, type Locale, localizedPath, repositoryUrl, siteName } from '@/lib/locale'
+
+import BrandMark from './BrandMark.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const { shell } = getCopy(locale)
+const links = [
+  { href: localizedPath('/stats/', locale), label: shell.stats },
+  { href: localizedPath('/privacy/', locale), label: shell.privacy },
+  { href: localizedPath('/terms/', locale), label: shell.terms },
+  { href: repositoryUrl, label: shell.source }
+]
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="site-footer__about">
+      <p class="brand"><BrandMark /><span>{siteName}</span></p>
+      <p>{shell.footerAbout}</p>
+      <p>
+        {shell.footerBuiltBy}{' '}<a href={authorUrl(locale)} rel="me">Santiago Molina</a>.{' '}{shell.footerRights}
+      </p>
+    </div>
+    <nav aria-label={shell.footerMeta}>
+      <ul>
+        {links.map(({ href, label }) => <li><a class="site-footer__link" href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</footer>

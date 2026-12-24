@@ -7,5 +7,5 @@
     }
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["dist", "node_modules", "eslint.config.js"]
+  "exclude": ["dist", "node_modules"]
 }

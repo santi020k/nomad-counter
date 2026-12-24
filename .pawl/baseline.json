@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "findings": {
+    "apps/api/src/index.ts": {
+      "no-console": 1
+    },
+    "apps/api/src/lib/dateMath.ts": {
+      "no-nested-ternary": 1
+    },
+    "apps/api/src/lib/email.ts": {
+      "no-console": 1
+    },
+    "apps/api/src/routes/auth.ts": {
+      "unicorn/catch-error-name": 1
+    },
+    "apps/api/src/routes/countries.ts": {
+      "@typescript-eslint/await-thenable": 1
+    },
+    "apps/api/src/routes/trips.ts": {
+      "pawl/zod": 2
+    }
+  },
+  "suppressions": {},
+  "tests": {
+    "apps/web/src/lib/tripForm.test.ts": {
+      "assertions": 13,
+      "skipped": 0,
+      "masks": 0
+    },
+    "apps/web/tests/accessibility.spec.ts": {
+      "assertions": 3,
+      "skipped": 0,
+      "masks": 0
+    },
+    "apps/web/tests/archive.spec.ts": {
+      "assertions": 15,
+      "skipped": 0,
+      "masks": 0
+    },
+    "apps/web/tests/home.spec.ts": {
+      "assertions": 6,
+      "skipped": 0,
+      "masks": 0
+    },
+    "apps/web/tests/seo.spec.ts": {
+      "assertions": 12,
+      "skipped": 0,
+      "masks": 0
+    },
+    "apps/web/tests/trip-form.spec.ts": {
+      "assertions": 18,
+      "skipped": 0,
+      "masks": 0
+    }
+  }
+}

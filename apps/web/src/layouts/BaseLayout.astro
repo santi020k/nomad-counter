@@ -1,0 +1,46 @@
+---
+import '@santi020k/lumen-react/styles/foundation.css'
+import '@/styles/global.css'
+
+import MetadataHead from '@santi020k/og/astro/head'
+import type { PageMetadata } from '@santi020k/og/metadata'
+import { type JsonLdDocument, serializeJsonLd } from '@santi020k/og/schema'
+
+import SiteFooter from '@/components/site/SiteFooter.astro'
+import SiteHeader from '@/components/site/SiteHeader.astro'
+import StartScript from '@/components/site/StartScript.astro'
+import { getCopy } from '@/lib/copy'
+import { type Locale, siteName } from '@/lib/locale'
+import { site } from '@/lib/site'
+
+interface Props {
+  locale: Locale
+  metadata: PageMetadata
+  /** The page's address in the default language, for the language links. */
+  path: string
+  structuredData?: JsonLdDocument
+}
+
+const { locale, metadata, path, structuredData } = Astro.props
+const { shell } = getCopy(locale)
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <StartScript />
+    <MetadataHead page={metadata} site={site.options} noindexPolicy="minimal" />
+    <meta name="application-name" content={siteName} />
+    {structuredData && <script is:inline type="application/ld+json" set:html={serializeJsonLd(structuredData)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{shell.skip}</a>
+    <SiteHeader locale={locale} path={path} />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+  </body>
+</html>

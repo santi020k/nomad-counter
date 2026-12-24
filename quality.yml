@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
+# tilde: ignore actionlint knip
+# quality.yml — one code-quality workflow for this repository
+version: 1
+stack:
+  required: [quality, pawl, commitprompt, tilde, og, lumen, astro-doctor]
+output: pretty
+baseline: .quality-baseline.json
+tools:
+  actionlint:
+    enabled: true
+    required: true
+  astro-check:
+    enabled: true
+    required: true
+  eslint:
+    enabled: false
+  knip:
+    enabled: true
+    required: true
+  prettier:
+    enabled: false
+  santi-og:
+    enabled: true
+    required: true
+  tilde:
+    enabled: true
+    required: true
+tasks:
+  # The API imports this package from its build output, which a fresh clone does not have yet.
+  database-build:
+    name: Build the database schema package
+    command: pnpm
+    args: [exec, turbo, run, build, --filter=@nomad-counter/db]
+    required: true
+    parser: generic
+  pawl:
+    name: Shared JavaScript and documentation policy
+    command: pnpm
+    args: [--silent, exec, pawl, check, --ci, --format, json]
+    required: true
+    depends_on: [database-build]
+    parser: pawl-json
+  astro-doctor:
+    name: Astro Doctor
+    command: pnpm
+    args: [--silent, exec, astro-doctor, --require-files, --format, github, --no-telemetry, --fail-on, warning]
+    working_directory: apps/web
+    required: true
+    extensions: [astro]
+    config_files:
+      - package.json
+      - astro.config.ts
+      - pnpm-lock.yaml
+    parser: github-annotations
+  # astro-check covers apps/web; this covers the archived API and its database schema.
+  typecheck:
+    name: TypeScript (API and database)
+    command: pnpm
+    args: [exec, turbo, run, check, --filter=@nomad-counter/api, --filter=@nomad-counter/db]
+    required: true
+    inputs: [apps/api, packages/db, tsconfig.base.json]
+    parser: generic
+  unit-tests:
+    name: Unit tests
+    command: pnpm
+    args: [--filter, "@nomad-counter/web", run, test:unit]
+    required: true
+    inputs: [apps/web/src, apps/web/vitest.config.ts]
+    parser: generic
+  build:
+    name: Build the site
+    command: pnpm
+    args: [exec, turbo, run, build, --filter=@nomad-counter/web]
+    required: true
+    inputs: [apps/web, assets/brand, tsconfig.base.json]
+    parser: generic
+  og-audit:
+    name: Social image and metadata audit
+    command: pnpm
+    args: [--silent, exec, santi-og, audit, --json]
+    working_directory: apps/web
+    required: true
+    depends_on: [build]
+    inputs: [apps/web, assets/brand, tsconfig.base.json]
+    parser: santi-og-json
+  site-audit:
+    name: Links and files of the built site
+    command: pnpm
+    args: [--filter, "@nomad-counter/web", run, audit:site]
+    required: true
+    depends_on: [build]
+    inputs: [apps/web, assets/brand, tsconfig.base.json]
+    parser: generic
+  e2e:
+    name: Browser tests
+    command: pnpm
+    args: [--filter, "@nomad-counter/web", run, test:e2e]
+    required: true
+    # The tests open the built site.
+    depends_on: [build]
+    inputs: [apps/web, assets/brand, tsconfig.base.json]
+    parser: generic
+hooks:
+  pre-commit:
+    steps:
+      - name: Check changed files with Pawl
+        command: pnpm
+        args: [--silent, exec, pawl, check, --changed, --ci, --format, json]
+        parser: pawl-json
+      - name: Check spelling
+        command: pnpm
+        args: [--silent, exec, tilde, check, --cache, --format, json]
+        parser: tilde-json
+  commit-msg:
+    steps:
+      # Reads .commitlintrc.json, the rules Commitprompt also follows, without starting Node.js.
+      - name: Validate commit message
+        command: quality
+        args: [commit, check]
+        pass_hook_args: true
+  pre-pull:
+    steps:
+      - name: Check local changes for whitespace errors
+        command: git
+        args: [diff, --check, HEAD, --]
+  pre-push:
+    steps:
+      - name: Verify the frozen lockfile
+        command: pnpm
+        args: [install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
+      - name: Check tool versions
+        command: quality
+        args: [stack, check]
+      - name: Ensure Playwright has Chromium
+        command: pnpm
+        args: [--dir, apps/web, exec, playwright, install, chromium]
+      - name: Audit dependencies and verify the full project
+        command: pnpm
+        args: [run, pre-push]
+      - name: Check the Worker bundle without uploading
+        command: pnpm
+        args: [--dir, apps/web, exec, wrangler, deploy, --dry-run, --config, wrangler.worker.jsonc]
+# .github/workflows/release.yml prepares the release pull request and tags merged versions.
+# The site and its archived packages share one product version, tagged as before (v-0.5.0).
+release:
+  repository: santi020k/nomad-counter
+  checks: [ci.yml, pr-title.yml]
+  packages:
+    nomad-counter:
+      version:
+        file: package.json
+      sync:
+        - file: apps/web/package.json
+        - file: apps/api/package.json
+        - file: packages/db/package.json
+      paths: [apps, packages, assets, package.json, pnpm-lock.yaml]
+      changelog: CHANGELOG.md
+      tag: v-{version}
+      title: Nomad Counter {version}
+  after_version:
+    - command: pnpm
+      args: [install, --lockfile-only]
+# .github/workflows/deploy.yml deploys the site when it changed since its last recorded deployment.
+# The retired API and its database are not targets: do not deploy them.
+deploy:
+  # Tests and their settings never reach the site.
+  ignore:
+    - "**/*.spec.ts"
+    - "**/*.test.ts"
+    - apps/web/tests
+    - apps/web/playwright.config.ts
+    - apps/web/vitest.config.ts
+    - apps/web/lighthouserc.cjs
+    - apps/web/lighthouserc.mobile.cjs
+    - apps/web/og.audit.config.mjs
+    - apps/web/scripts
+  targets:
+    web:
+      package: "@nomad-counter/web"
+      # The social images and icons use the mark from the repository root.
+      inputs: [assets/brand]
+      steps:
+        # Written at deploy time, so the live check proves this commit is served.
+        - name: Write the deployed revision
+          command: sh
+          args: [-c, 'printf ''{"revision":"%s"}\n'' "$QUALITY_DEPLOY_REVISION" > apps/web/dist/release.json']
+        - name: Deploy the Worker route
+          command: pnpm
+          args: [--filter, "@nomad-counter/web", exec, wrangler, deploy, --config, wrangler.worker.jsonc]
+      check:
+        urls:
+          - https://nomad.santi020k.com/
+          - https://nomad.santi020k.com/privacy/
+          - https://nomad.santi020k.com/terms/
+          - https://nomad.santi020k.com/stats/
+          - https://nomad.santi020k.com/es/
+          - https://nomad.santi020k.com/es/stats/
+        revision_url: https://nomad.santi020k.com/release.json

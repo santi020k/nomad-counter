@@ -9,27 +9,31 @@ import { summary } from './routes/summary.js'
 import { tripsRoute } from './routes/trips.js'
 import type { Bindings, Variables } from './types.js'
 
-const app = new Hono<{ Bindings: Bindings, Variables: Variables }>()
+const app = new Hono<{ Bindings: Bindings; Variables: Variables }>()
 
-const parseOrigins = (raw: string | undefined): string[] => raw?.split(',').map(origin => origin.trim()).filter(Boolean) ?? []
+const parseOrigins = (raw: string | undefined): string[] =>
+  raw
+    ?.split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean) ?? []
 
 const resolveCorsOrigin = (origin: string, c: Context<{ Bindings: Bindings }>): string | null => {
-  const allowedOrigins = [
-    ...parseOrigins(c.env.ALLOWED_ORIGINS),
-    ...parseOrigins(c.env.ALLOWED_ORIGIN)
-  ]
+  const allowedOrigins = [...parseOrigins(c.env.ALLOWED_ORIGINS), ...parseOrigins(c.env.ALLOWED_ORIGIN)]
 
   return allowedOrigins.includes(origin) ? origin : null
 }
 
 app.use('*', logger())
-app.use('/api/*', cors({
-  origin: resolveCorsOrigin,
-  allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowHeaders: ['Content-Type'],
-  credentials: true,
-  maxAge: 86400
-}))
+app.use(
+  '/api/*',
+  cors({
+    origin: resolveCorsOrigin,
+    allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowHeaders: ['Content-Type'],
+    credentials: true,
+    maxAge: 86400
+  })
+)
 
 app.get('/api/health', c => c.json({ status: 'ok' }))
 app.route('/api/auth', auth)
