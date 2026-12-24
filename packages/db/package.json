@@ -2,7 +2,7 @@
   "name": "@nomad-counter/db",
   "version": "1.0.0",
   "private": true,
-  "description": "Drizzle schema and D1 helpers for Nomad Counter.",
+  "description": "Preserved Drizzle schema of the Nomad Counter API. The production database was deleted.",
   "license": "MIT",
   "sideEffects": false,
   "type": "module",

@@ -2,16 +2,13 @@
   "name": "@nomad-counter/api",
   "version": "1.0.0",
   "private": true,
-  "description": "Nomad Counter HTTP API (Hono on Cloudflare Workers, D1, Drizzle).",
+  "description": "Preserved source of the Nomad Counter API (Hono, D1, Drizzle). It is not deployed.",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "wrangler deploy --dry-run --outdir dist",
     "check": "tsc --noEmit",
     "db:migrate": "wrangler d1 migrations apply nomad-counter-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply nomad-counter-db --remote",
-    "deploy": "pnpm run db:migrate:remote && pnpm run deploy:worker",
-    "deploy:worker": "pnpm --filter @nomad-counter/db run build && wrangler deploy",
     "dev": "wrangler dev",
     "test": "pnpm run check"
   },
