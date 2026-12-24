@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { getCopy } from '@/lib/copy'
+import { type Locale, localizedPath, repositoryUrl } from '@/lib/locale'
+import { pageMetadata, pagePaths, pageStructuredData } from '@/lib/site'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const { stats } = getCopy(locale)
+const home = localizedPath('/', locale)
+---
+
+<BaseLayout
+  locale={locale}
+  metadata={pageMetadata('stats', locale)}
+  path={pagePaths.stats}
+  structuredData={pageStructuredData('stats', locale)}
+>
+  <article class="shell document">
+    <header>
+      <h1>{stats.title}</h1>
+      <p class="lead">{stats.lead}</p>
+    </header>
+    <h2>{stats.endedTitle}</h2>
+    <p>{stats.endedBody}</p>
+    <h2>{stats.nextTitle}</h2>
+    <ul>
+      <li><a href={`${home}#counter`}>{stats.counter}</a></li>
+      <li><a href={`${home}#history`}>{stats.history}</a></li>
+      <li><a href={repositoryUrl}>{stats.source}</a></li>
+    </ul>
+  </article>
+</BaseLayout>

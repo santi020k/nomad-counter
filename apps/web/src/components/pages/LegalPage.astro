@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { getCopy } from '@/lib/copy'
+import type { Locale } from '@/lib/locale'
+import { pageMetadata, pagePaths, pageStructuredData } from '@/lib/site'
+
+interface Props {
+  locale: Locale
+  page: 'privacy' | 'terms'
+}
+
+const { locale, page } = Astro.props
+const { legal } = getCopy(locale)
+---
+
+<BaseLayout
+  locale={locale}
+  metadata={pageMetadata(page, locale)}
+  path={pagePaths[page]}
+  structuredData={pageStructuredData(page, locale)}
+>
+  <article class="shell document">
+    <header>
+      <h1>{page === 'privacy' ? legal.privacyTitle : legal.termsTitle}</h1>
+      <p class="lead">{page === 'privacy' ? legal.privacyLead : legal.termsLead}</p>
+      <p class="document__note">{legal.note}</p>
+    </header>
+    <slot />
+  </article>
+</BaseLayout>

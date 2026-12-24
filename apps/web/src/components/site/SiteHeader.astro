@@ -1,0 +1,46 @@
+---
+import { getCopy } from '@/lib/copy'
+import { authorUrl, type Locale, localizedPath, siteName } from '@/lib/locale'
+
+import BrandMark from './BrandMark.astro'
+import LanguageLinks from './LanguageLinks.astro'
+import ThemeToggle from './ThemeToggle.astro'
+
+interface Props {
+  locale: Locale
+  path: string
+}
+
+const { locale, path } = Astro.props
+const { shell } = getCopy(locale)
+const home = localizedPath('/', locale)
+const links = [
+  { href: `${home}#counting`, label: shell.counting },
+  { href: `${home}#history`, label: shell.history },
+  { href: `${home}#faq`, label: shell.faq }
+]
+---
+
+<header class="site-header">
+  <div class="archive-notice">
+    <div class="shell">
+      <p>{shell.archiveNotice}</p>
+      <a href={authorUrl(locale)}>{shell.archiveLink}</a>
+    </div>
+  </div>
+  <div class="shell site-bar">
+    <a class="brand" href={home}>
+      <BrandMark />
+      <span>{siteName}</span>
+    </a>
+    <nav class="site-nav" aria-label={shell.main}>
+      <ul>
+        {links.map(({ href, label }) => <li><a class="site-nav__link" href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-tools">
+      <LanguageLinks label={shell.language} locale={locale} path={path} />
+      <ThemeToggle label={shell.theme} />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,39 @@
+---
+import type { Copy } from '@/lib/copy/en'
+
+interface Props {
+  example: Copy['home']['counting']['example']
+}
+
+const { example } = Astro.props
+const days = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const stays = [
+  { days: example.firstDays, end: 6, name: example.first, start: 3 },
+  { days: example.secondDays, end: 9, name: example.second, start: 6 }
+]
+const sharedDay = 6
+---
+
+<figure class="example">
+  <div class="example__grid" aria-hidden="true">
+    <span class="example__label">{example.month}</span>
+    {days.map(day => <span class="example__date">{day}</span>)}
+    {stays.map(stay => (
+      <>
+        <span class="example__label">{stay.name}</span>
+        {days.map(day => (
+          <span
+            class:list={[
+              'example__day',
+              { 'is-counted': day >= stay.start && day <= stay.end, 'is-shared': day === sharedDay }
+            ]}
+          />
+        ))}
+      </>
+    ))}
+  </div>
+  <figcaption>
+    <span class="sr-only">{stays.map(stay => `${stay.name}: ${stay.days}.`).join(' ')}</span>
+    {example.caption}
+  </figcaption>
+</figure>

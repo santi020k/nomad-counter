@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets'
+
+import projectInterface from '@/assets/project-interface.png'
+import Counter from '@/components/counter/Counter'
+import CountingExample from '@/components/pages/CountingExample.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { getCopy } from '@/lib/copy'
+import { type Locale, localizedPath, repositoryUrl } from '@/lib/locale'
+import { pageMetadata, pageStructuredData } from '@/lib/site'
+
+import '@/styles/lumen.css'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const { home } = getCopy(locale)
+const { counting, faq, history } = home
+---
+
+<BaseLayout
+  locale={locale}
+  metadata={pageMetadata('home', locale)}
+  path="/"
+  structuredData={pageStructuredData('home', locale)}
+>
+  <div class="shell intro">
+    <h1>{home.title}</h1>
+    <p class="lead">{home.lead}</p>
+    <p class="status-note">{home.status}</p>
+  </div>
+
+  <div class="shell">
+    <Counter client:load locale={locale} />
+  </div>
+
+  <section id="counting" class="shell page-section counting" aria-labelledby="counting-title">
+    <h2 id="counting-title">{counting.title}</h2>
+    <CountingExample example={counting.example} />
+    <dl class="rules">
+      {counting.rules.map(({ body, title }) => (
+        <div>
+          <dt>{title}</dt>
+          <dd>{body}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section id="history" class="shell page-section history" aria-labelledby="history-title">
+    <div class="history__story">
+      <h2 id="history-title">{history.title}</h2>
+      <p>{history.body}</p>
+      <ol class="timeline">
+        {history.events.map(({ body, date, label }) => (
+          <li>
+            <time datetime={date}>{label}</time>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="link-row">
+        <a href={repositoryUrl}>{history.source}</a>
+        <a href={localizedPath('/stats/', locale)}>{history.stats}</a>
+      </p>
+    </div>
+    <figure>
+      <Image
+        src={projectInterface}
+        alt={history.imageAlt}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 60rem) 30rem, 100vw"
+      />
+      <figcaption>{history.imageCaption}</figcaption>
+    </figure>
+  </section>
+
+  <section id="faq" class="shell page-section faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">{faq.title}</h2>
+    <div>
+      {faq.items.map(({ answer, question }, index) => (
+        <details open={index === 0}>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

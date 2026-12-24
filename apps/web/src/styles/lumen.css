@@ -1,0 +1,26 @@
+/* The styles of the Lumen components the counter uses. The foundation loads in BaseLayout.astro. */
+@import "@santi020k/lumen-react/styles/components/alert.css";
+@import "@santi020k/lumen-react/styles/components/alert-dialog.css";
+@import "@santi020k/lumen-react/styles/components/badge.css";
+@import "@santi020k/lumen-react/styles/components/button.css";
+@import "@santi020k/lumen-react/styles/components/card.css";
+@import "@santi020k/lumen-react/styles/components/card-content.css";
+@import "@santi020k/lumen-react/styles/components/card-description.css";
+@import "@santi020k/lumen-react/styles/components/card-header.css";
+@import "@santi020k/lumen-react/styles/components/card-title.css";
+@import "@santi020k/lumen-react/styles/components/combobox.css";
+@import "@santi020k/lumen-react/styles/components/dialog-body.css";
+@import "@santi020k/lumen-react/styles/components/dialog-close.css";
+@import "@santi020k/lumen-react/styles/components/dialog-footer.css";
+@import "@santi020k/lumen-react/styles/components/dialog-header.css";
+@import "@santi020k/lumen-react/styles/components/dialog-title.css";
+@import "@santi020k/lumen-react/styles/components/empty.css";
+@import "@santi020k/lumen-react/styles/components/field.css";
+@import "@santi020k/lumen-react/styles/components/field-error.css";
+@import "@santi020k/lumen-react/styles/components/icon.css";
+@import "@santi020k/lumen-react/styles/components/input.css";
+@import "@santi020k/lumen-react/styles/components/label.css";
+@import "@santi020k/lumen-react/styles/components/native-select.css";
+@import "@santi020k/lumen-react/styles/components/progress.css";
+@import "@santi020k/lumen-react/styles/components/switch.css";
+@import "@santi020k/lumen-react/styles/components/textarea.css";
